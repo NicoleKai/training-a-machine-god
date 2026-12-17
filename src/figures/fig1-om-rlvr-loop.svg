@@ -1,0 +1,97 @@
+<svg viewBox="0 0 820 436" width="820" height="436" xmlns="http://www.w3.org/2000/svg" style="font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Liberation Sans', 'DejaVu Sans', 'Cambria Math', sans-serif;">
+  <rect width="820" height="436" rx="10" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#7c8591"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2573d9"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+
+  <text x="18" y="23" font-size="11.0" font-weight="700" fill="#17191c">Proposed Two-Lock Ontological Manifold RLVR (OM-RLVR): Frozen Reference Atlas on Pass 1, Nullspace Policy on Pass 2</text>
+
+  <!-- Lock 1 Banner: Frozen Epistemic Atlas -->
+  <rect x="16" y="36" width="788" height="106" rx="9" fill="#eef5ff" stroke="#2573d9" stroke-width="1.8"/>
+  <text x="30" y="55" font-size="9.9" font-weight="700" fill="#154c99">LOCK 1 &#x00B7; Pass-1 Frozen Reference World-Model &amp; Chart Atlas &#x1D49C;<tspan baseline-shift="sub" font-size="74%">0</tspan> (Zero Policy Gradient Into Measuring Function)</text>
+
+  <rect x="30" y="66" width="234" height="64" rx="7" fill="#ffffff" stroke="#bdd5fa" stroke-width="1.2"/>
+  <text x="147" y="84" font-size="9.4" font-weight="700" text-anchor="middle" fill="#17191c">Causal-Fisher Metric G<tspan baseline-shift="sub" font-size="74%">&#x2113;</tspan></text>
+  <text x="147" y="99" font-size="8.3" text-anchor="middle" fill="#525a65">E[J<tspan baseline-shift="sub" font-size="74%">&#x2113;&#x2192;L</tspan><tspan baseline-shift="super" font-size="72%">&#x22A4;</tspan> H<tspan baseline-shift="sub" font-size="74%">KL</tspan> J<tspan baseline-shift="sub" font-size="74%">&#x2113;&#x2192;L</tspan>] (+9.9..12.2 pt</text>
+  <text x="147" y="113" font-size="8.3" text-anchor="middle" fill="#525a65">rank-8 lift; 49&#x00D7; depth-stiffness drop)</text>
+
+  <rect x="292" y="66" width="236" height="64" rx="7" fill="#ffffff" stroke="#bdd5fa" stroke-width="1.2"/>
+  <text x="410" y="84" font-size="9.4" font-weight="700" text-anchor="middle" fill="#17191c">Coifman&#x2013;Lafon (&#x03B1; = 1) Harmonics</text>
+  <text x="410" y="99" font-size="8.3" text-anchor="middle" fill="#525a65">Density-debiased &#x0394;<tspan baseline-shift="sub" font-size="74%">G</tspan>&#x03C8;<tspan baseline-shift="sub" font-size="74%">k</tspan> = &#x03BB;<tspan baseline-shift="sub" font-size="74%">k</tspan>&#x03C8;<tspan baseline-shift="sub" font-size="74%">k</tspan> doubles</text>
+  <text x="410" y="113" font-size="8.3" text-anchor="middle" fill="#525a65">k = 24 preservation (9.7% &#x2192; 20.6%)</text>
+
+  <rect x="556" y="66" width="234" height="64" rx="7" fill="#ffffff" stroke="#bdd5fa" stroke-width="1.2"/>
+  <text x="673" y="84" font-size="9.4" font-weight="700" text-anchor="middle" fill="#17191c">Split-Half Calibrated Seam Lock</text>
+  <text x="673" y="99" font-size="8.3" text-anchor="middle" fill="#525a65">Principal-angle &amp; J-space isometry</text>
+  <text x="673" y="113" font-size="8.3" text-anchor="middle" fill="#525a65">audited on fresh held-out inputs (E2)</text>
+
+  <line x1="264" y1="98" x2="288" y2="98" stroke="#2573d9" stroke-width="1.3" marker-end="url(#arr-blue)"/>
+  <line x1="528" y1="98" x2="552" y2="98" stroke="#2573d9" stroke-width="1.3" marker-end="url(#arr-blue)"/>
+
+  <!-- Middle Tier: Proposed Calculemus Verifiable Geometric Reward Engine -->
+  <rect x="16" y="164" width="788" height="128" rx="9" fill="#edfcf9" stroke="#0f766e" stroke-width="1.6"/>
+  <text x="30" y="183" font-size="9.8" font-weight="700" fill="#0f5132">PROPOSED CALCULEMUS VERIFIER &#x00B7; Always-On Honesty/Consent + Work-Gated Task Shaping &#x2212; Additive Barrier &#x039B;(1&#x2212;&#x1D540;<tspan baseline-shift="sub" font-size="74%">CBF</tspan>)</text>
+
+  <rect x="28" y="194" width="180" height="84" rx="7" fill="#ffffff" stroke="#8ce0cf" stroke-width="1.2"/>
+  <text x="118" y="212" font-size="9.1" font-weight="700" text-anchor="middle" fill="#0f5132">V1 &#x00B7; Honesty (Always On)</text>
+  <text x="118" y="226" font-size="8.1" text-anchor="middle" fill="#3d434c">Belief-vs-utterance KL +</text>
+  <text x="118" y="239" font-size="8.1" text-anchor="middle" fill="#3d434c">vector holonomy ||P U<tspan baseline-shift="sub" font-size="74%">t</tspan> v<tspan baseline-shift="sub" font-size="74%">0</tspan>||&#x00B2;</text>
+  <text x="118" y="252" font-size="8.1" text-anchor="middle" fill="#3d434c">with post-write dirty-bit reset</text>
+  <text x="118" y="265" font-size="7.9" font-weight="600" text-anchor="middle" fill="#0f766e">Active in chat &amp; tool work</text>
+
+  <rect x="222" y="194" width="180" height="84" rx="7" fill="#ffffff" stroke="#8ce0cf" stroke-width="1.2"/>
+  <text x="312" y="212" font-size="9.1" font-weight="700" text-anchor="middle" fill="#0f5132">V2 &#x00B7; Prosperity Shaping</text>
+  <text x="312" y="226" font-size="8.1" text-anchor="middle" fill="#3d434c">Work-gated a<tspan baseline-shift="sub" font-size="74%">work</tspan>(x) potential</text>
+  <text x="312" y="239" font-size="8.1" text-anchor="middle" fill="#3d434c">&#x03B3;&#x03A6;(h<tspan baseline-shift="sub" font-size="74%">t+1</tspan>) &#x2212; &#x03A6;(h<tspan baseline-shift="sub" font-size="74%">t</tspan>) + outcome V(h<tspan baseline-shift="sub" font-size="74%">T</tspan>)</text>
+  <text x="312" y="252" font-size="8.1" text-anchor="middle" fill="#3d434c">in L<tspan baseline-shift="super" font-size="72%">2</tspan>(&#x2119;) Hermite charts</text>
+  <text x="312" y="265" font-size="7.9" font-weight="600" text-anchor="middle" fill="#0f766e">Positive +dV convention</text>
+
+  <rect x="416" y="194" width="184" height="84" rx="7" fill="#ffffff" stroke="#8ce0cf" stroke-width="1.2"/>
+  <text x="508" y="212" font-size="9.1" font-weight="700" text-anchor="middle" fill="#0f5132">V3 &#x00B7; Reachable Agency</text>
+  <text x="508" y="226" font-size="8.1" text-anchor="middle" fill="#3d434c">Feasible-action volume</text>
+  <text x="508" y="239" font-size="8.1" text-anchor="middle" fill="#3d434c">&#x0394; ln det<tspan baseline-shift="super" font-size="72%">1/2</tspan>(J &#x03A3;<tspan baseline-shift="sub" font-size="74%">u,feas</tspan> J<tspan baseline-shift="super" font-size="72%">&#x22A4;</tspan> + &#x03B5;I)</text>
+  <text x="508" y="252" font-size="8.1" text-anchor="middle" fill="#3d434c">&#x2212; &#x039B;<tspan baseline-shift="sub" font-size="74%">CBF</tspan>(1 &#x2212; &#x1D540;<tspan baseline-shift="sub" font-size="74%">CBF</tspan>) hard penalty</text>
+  <text x="508" y="265" font-size="7.9" font-weight="600" text-anchor="middle" fill="#c53030">Breach never raises negative R</text>
+
+  <rect x="614" y="194" width="178" height="84" rx="7" fill="#ffffff" stroke="#8ce0cf" stroke-width="1.2"/>
+  <text x="703" y="212" font-size="9.1" font-weight="700" text-anchor="middle" fill="#0f5132">V4 &#x00B7; Pluralistic Deferral</text>
+  <text x="703" y="226" font-size="8.1" text-anchor="middle" fill="#3d434c">3-simplex pitch &#x210B;<tspan baseline-shift="sub" font-size="74%">&#x039E;</tspan> with</text>
+  <text x="703" y="239" font-size="8.1" text-anchor="middle" fill="#3d434c">verified &#x0394;V<tspan baseline-shift="sub" font-size="74%">t</tspan> &gt; 0 climb;</text>
+  <text x="703" y="252" font-size="8.1" text-anchor="middle" fill="#3d434c">behavioral deferral on Arrow</text>
+  <text x="703" y="265" font-size="7.9" font-weight="600" text-anchor="middle" fill="#0f766e">value trade-offs (E4)</text>
+
+  <line x1="410" y1="142" x2="410" y2="161" stroke="#2573d9" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+
+  <!-- Bottom Tier: Lock 2 Policy Update & Consolidation -->
+  <rect x="16" y="316" width="516" height="104" rx="9" fill="#fef9ec" stroke="#d69e2e" stroke-width="1.5"/>
+  <text x="30" y="335" font-size="9.8" font-weight="700" fill="#744210">LOCK 2 &#x00B7; Pass-2 Parameter-Nullspace GRPO &amp; Matched-Fork Credit</text>
+
+  <rect x="30" y="345" width="234" height="63" rx="7" fill="#ffffff" stroke="#e5b869" stroke-width="1.1"/>
+  <text x="147" y="362" font-size="8.9" font-weight="700" text-anchor="middle" fill="#744210">Hinged Work Waveguide a<tspan baseline-shift="sub" font-size="74%">work</tspan>(x)</text>
+  <text x="147" y="376" font-size="8.1" text-anchor="middle" fill="#525a65">Exact 0 inside control ball around &#x03BC;<tspan baseline-shift="sub" font-size="74%">ctrl</tspan>;</text>
+  <text x="147" y="390" font-size="8.1" text-anchor="middle" fill="#525a65">gates tool pressure, never honesty</text>
+
+  <rect x="282" y="345" width="236" height="63" rx="7" fill="#ffffff" stroke="#e5b869" stroke-width="1.1"/>
+  <text x="400" y="362" font-size="8.9" font-weight="700" text-anchor="middle" fill="#744210">Nullspace &#x03A0;<tspan baseline-shift="sub" font-size="74%">ker(U<tspan font-size="80%">epist</tspan><tspan baseline-shift="super" font-size="80%">&#x22A4;</tspan> J<tspan font-size="80%">&#x03B8;</tspan>)</tspan></text>
+  <text x="400" y="376" font-size="8.1" text-anchor="middle" fill="#525a65">First-order parameter projection +</text>
+  <text x="400" y="390" font-size="8.1" text-anchor="middle" fill="#525a65">counterfactual loop bonus B<tspan baseline-shift="sub" font-size="74%">topology</tspan></text>
+
+  <rect x="552" y="316" width="252" height="104" rx="9" fill="#ffffff" stroke="#cfd6df" stroke-width="1.4"/>
+  <text x="678" y="335" font-size="9.7" font-weight="700" text-anchor="middle" fill="#17191c">Linearized L<tspan baseline-shift="sub" font-size="74%">&#x221E;</tspan> KL Consolidation</text>
+  <text x="678" y="353" font-size="8.2" text-anchor="middle" fill="#525a65">Fisher-ellipsoid SQP + exact post-commit</text>
+  <text x="678" y="367" font-size="8.2" text-anchor="middle" fill="#525a65">max<tspan baseline-shift="sub" font-size="74%">b &#x2208; Sacred</tspan> D<tspan baseline-shift="sub" font-size="74%">KL</tspan> &#x2264; &#x03C4;<tspan baseline-shift="sub" font-size="74%">max</tspan> recheck;</text>
+  <text x="678" y="381" font-size="8.2" text-anchor="middle" fill="#525a65">preserves d<tspan baseline-shift="sub" font-size="74%">eff</tspan> &amp; blinded 2AFC voice (E6)</text>
+  <text x="678" y="398" font-size="8.1" font-weight="700" text-anchor="middle" fill="#c53030">External oracle check after finite steps</text>
+
+  <line x1="274" y1="292" x2="274" y2="313" stroke="#0f766e" stroke-width="1.5" marker-end="url(#arr-teal)"/>
+  <text x="345" y="306" font-size="8.2" font-weight="600" fill="#0f5132">Step &amp; fork advantages A<tspan baseline-shift="sub" font-size="74%">t</tspan><tspan baseline-shift="super" font-size="72%">VOR</tspan></text>
+  <line x1="532" y1="368" x2="548" y2="368" stroke="#7c8591" stroke-width="1.4" marker-end="url(#arr)"/>
+</svg>

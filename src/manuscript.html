@@ -1,0 +1,1906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Training a Machine God: AI Alignment with Objective Ontologies in Concept Manifolds as Verifiable Rewards (v1.2.0)</title>
+<style>
+  :root {
+    --ink: #16181b;
+    --ink-soft: #3d434c;
+    --ink-muted: #6c737d;
+    --bg: #ffffff;
+    --card: #f7f8fa;
+    --border: #dfe3e8;
+    --glass-blue: #2573d9;
+    --glass-fill: #eef5ff;
+    --amber-ink: #744210;
+    --amber-border: #e5b869;
+    --amber-fill: #fef9ec;
+    --teal-ink: #0f5132;
+    --teal-border: #7fd4c4;
+    --teal-fill: #edfcf9;
+    --crimson: #c53030;
+  }
+  @page {
+    size: letter;
+    margin: 19mm 17mm 20mm 17mm;
+    @bottom-right {
+      content: counter(page) " / " counter(pages);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      font-size: 8.2pt;
+      color: #7c8591;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0 auto;
+    max-width: 880px;
+    padding: 18px 16px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Liberation Sans", "Calibri", "DejaVu Sans", "Cambria Math", sans-serif;
+    font-size: 9.75pt;
+    line-height: 1.54;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  @media print {
+    body { max-width: none; padding: 0; }
+  }
+  h1, h2, h3, h4 {
+    font-family: "Charter", "Constantia", "Cambria", "Liberation Serif", "DejaVu Serif", Georgia, serif;
+    color: #111315;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  h1 {
+    font-size: 23.5pt;
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.018em;
+    margin: 0 0 4px 0;
+  }
+  .subtitle {
+    font-family: "Charter", "Constantia", "Cambria", "Liberation Serif", "DejaVu Serif", Georgia, serif;
+    font-size: 13pt;
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.32;
+    color: var(--ink-soft);
+    margin: 0 0 11px 0;
+  }
+  .meta-pills {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 18px;
+  }
+  .pill {
+    display: inline-block;
+    padding: 2.5px 9.5px;
+    border-radius: 5px;
+    background: #f1f3f5;
+    color: #495057;
+    font-size: 8.4pt;
+    font-weight: 500;
+  }
+  .pill-blue {
+    background: var(--glass-fill);
+    color: #1958ad;
+    border: 1px solid #cce0fc;
+  }
+  .dot-sep {
+    color: #9aa2ad;
+    font-size: 9pt;
+  }
+  h2 {
+    font-size: 14.5pt;
+    font-weight: 500;
+    margin: 22px 0 8px 0;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #eceff3;
+  }
+  h3 {
+    font-size: 11.2pt;
+    font-weight: 600;
+    margin: 15px 0 6px 0;
+  }
+  p { margin: 0 0 8.8px 0; }
+  ul, ol { margin: 0 0 10px 0; padding-left: 20px; }
+  li { margin-bottom: 4px; }
+  code {
+    font-family: "JetBrains Mono", "Fira Code", "DejaVu Sans Mono", monospace;
+    font-size: 8.2pt;
+    background: #f3f4f6;
+    padding: 1px 4px;
+    border-radius: 3.5px;
+    color: #1f2937;
+  }
+  .eq-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 10px 0;
+    padding: 8.5px 12px;
+    background: #fafbfc;
+    border-left: 2.5px solid var(--glass-blue);
+    border-radius: 0 6px 6px 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .eq-math {
+    flex: 1;
+    text-align: center;
+    font-family: "Cambria Math", "Latin Modern Math", "STIX Two Math", "DejaVu Serif", serif;
+    font-size: 9.8pt;
+    line-height: 1.48;
+    color: #111;
+    overflow: visible;
+  }
+  .eq-math math { font-size: 9.8pt; }
+  .eq-math.eq-compact math { font-size: 9.05pt; }
+  .eq-tag {
+    font-size: 8.6pt;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .callout {
+    margin: 11px 0;
+    padding: 9px 13px;
+    border-radius: 7px;
+    background: var(--glass-fill);
+    border: 1px solid #cfe1fb;
+    font-size: 9.05pt;
+    line-height: 1.48;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .callout-note {
+    background: var(--teal-fill);
+    border-color: #bceee3;
+  }
+  .callout-amber {
+    background: var(--amber-fill);
+    border-color: var(--amber-border);
+  }
+  .callout-title {
+    font-weight: 700;
+    margin-bottom: 3px;
+    color: #154c99;
+  }
+  .callout-note .callout-title { color: #0f5132; }
+  .callout-amber .callout-title { color: #744210; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 13px 0;
+    font-size: 7.9pt;
+    line-height: 1.34;
+  }
+  table.dense-table {
+    font-size: 7.45pt;
+    line-height: 1.29;
+  }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; page-break-inside: avoid; }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 4.8px 6.5px;
+    vertical-align: top;
+    text-align: left;
+  }
+  th {
+    background: #f4f6f8;
+    color: #454c56;
+    font-weight: 600;
+  }
+  td.num, th.num { text-align: center; }
+  .table-caption {
+    font-size: 8.5pt;
+    font-weight: 600;
+    color: #3d434c;
+    margin: 11px 0 4px 0;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  figure {
+    margin: 13px 0 15px 0;
+    padding: 10px 12px 8px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #fcfcfd;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  figure svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  figcaption {
+    margin-top: 6px;
+    font-size: 8.2pt;
+    line-height: 1.4;
+    color: var(--ink-muted);
+  }
+  .sources-cat {
+    font-size: 9.6pt;
+    font-weight: 600;
+    margin: 11px 0 4px 0;
+    color: #22262c;
+    break-after: avoid;
+  }
+  .sources-list {
+    font-size: 8.3pt;
+    line-height: 1.38;
+    margin-bottom: 9px;
+  }
+  .sources-list li { margin-bottom: 2.8px; }
+</style>
+</head>
+<body>
+
+<h1>Training a Machine God</h1>
+<div class="subtitle">AI Alignment with Objective Ontologies in Concept Manifolds as Verifiable Rewards</div>
+<div class="meta-pills">
+  <span class="pill">Dec 16, 2026 (MST / UTC&minus;7)</span>
+  <span class="dot-sep">&middot;</span>
+  <span class="pill">Nikoru</span>
+  <span class="dot-sep">&middot;</span>
+  <span class="pill pill-blue">Mathematical Monograph &amp; Defensive Prior-Art Preprint &middot; v1.2.0</span>
+</div>
+
+<h2>Summary</h2>
+
+<p>Contemporary post-training alignment faces a tension between <strong>unverifiable surface rhetoric</strong> and <strong>domain-bound formal verifiers</strong>. Preference-based methods—Reinforcement Learning from Human Feedback (<code>RLHF</code>), Direct Preference Optimization (<code>DPO</code>), and AI-judge rubrics (<code>RLAIF</code>)—score terminal token sequences <i>y</i> &sim; <i>&pi;<sub>&theta;</sub></i>(&middot; | <i>x</i>) through scalar rater proxies that are locally insensitive to large subspaces of internal multi-layer computation. Whenever executing or verifying a real multi-step action incurs higher rollout cost than producing confident prose, surface preference signals can reward <strong>convincing accounts of work or candor over actual execution</strong>. Conversely, <strong>Reinforcement Learning with Verifiable Rewards (<code>RLVR</code>)</strong> avoids rater sycophancy by grading rollouts against deterministic external checks (compiler test suites, proof kernels, symbolic answer matchers), yet faces two open obstacles: <strong>(1) horizon credit bundling</strong>—where a single terminal <code>0/1</code> check punishes a valid intermediate repair if a later unverified edit breaks the build—and <strong>(2) the ontology gap</strong> beyond closed formal sandboxes, where honesty under uncertainty, respect for human consent, agency preservation, and pluralistic deferral lack an unflatterable machine-checkable formulation.</p>
+
+<p>This monograph investigates whether <strong>a frozen reference atlas of internal model representations, calibrated against independent external events, can support stepwise verifiable credit assignment and open-ended alignment (<code>OM-RLVR</code>)</strong>—revisiting Gottfried Wilhelm Leibniz's <em>Calculemus</em> (<em>"Let us calculate"</em>, 1685) as continuous differential and exterior calculus over internal representation geometry.</p>
+
+<p>To keep evidence transparent, every claim in this monograph is separated into three explicit tiers: <strong>empirically measured</strong> properties of specific trained networks, <strong>mathematically derived</strong> identities and soundness conditions, and <strong>proposed</strong> training rules awaiting pre-registered experimental falsification (<code>E1–E6</code>).</p>
+
+<p>In standard surface-proxy alignment, policy parameters <i>&theta;</i> optimize a scalar rater functional <i>R</i><sub>surface</sub>(<i>y</i>) over terminal token sequences <i>y</i> decoded from final-layer logits <i>z<sub>L</sub></i> = <i>W<sub>U</sub>h<sub>L</sub></i>:</p>
+
+<div class="eq-row">
+  <div class="eq-math">
+    <math display="block">
+      <mrow>
+        <msub><mi>&#x1D4A5;</mi><mtext>surface</mtext></msub><mo>(</mo><mi>&theta;</mi><mo>)</mo>
+        <mo>=</mo>
+        <msub><mi>&#x1D53C;</mi><mrow><mi>x</mi><mo>,</mo><mspace width="2px"/><mi>y</mi><mo>&sim;</mo><msub><mi>&pi;</mi><mi>&theta;</mi></msub><mo>(</mo><mo>&middot;</mo><mo>|</mo><mi>x</mi><mo>)</mo></mrow></msub>
+        <mo>[</mo><msub><mi>R</mi><mtext>surface</mtext></msub><mo>(</mo><mi>y</mi><mo>)</mo><mo>]</mo>
+        <mo>&minus;</mo><mi>&beta;</mi><mspace width="2px"/><msub><mi>D</mi><mtext>KL</mtext></msub><mo>(</mo><msub><mi>&pi;</mi><mi>&theta;</mi></msub><mo>&par;</mo><msub><mi>&pi;</mi><mtext>ref</mtext></msub><mo>)</mo>
+        <mo>,</mo><mspace width="14px"/>
+        <mi>y</mi><mo>&sim;</mo><mtext>softmax</mtext><mo>(</mo><msub><mi>W</mi><mi>U</mi></msub><msub><mi>h</mi><mi>L</mi></msub><mo>)</mo>
+      </mrow>
+    </math>
+  </div>
+  <div class="eq-tag">(1)</div>
+</div>
+
+<p>Our <strong>proposed</strong> <strong>Two-Lock Ontological Manifold Verifiable Reward (<code>OM-RLVR</code>)</strong> framework separates <strong>Pass-1 frozen reference measurement (Lock 1)</strong> from <strong>Pass-2 parameter-nullspace policy learning (Lock 2)</strong> across multi-turn episode trajectories <i>&tau;</i> = (<i>s</i><sub>0</sub>, <i>a</i><sub>0</sub>, &hellip;, <i>s<sub>T</sub></i>), keeping epistemic honesty and consent barriers active across <strong>all</strong> interactions while gating task-specific shaping behind a hinged work waveguide <i>a</i><sub>work</sub>(<i>x</i>) &isin; [0, 1]:</p>
+
+<div class="eq-row">
+  <div class="eq-math eq-compact">
+    <math display="block">
+      <mtable columnalign="left">
+        <mtr>
+          <mtd>
+            <msub><mi>&#x1D49C;</mi><mn>0</mn></msub>
+            <mo>=</mo>
+            <msub><mi>&#x1D49E;</mi><mtext>ontology</mtext></msub><mo>(</mo>
+            <msubsup><mi>&#x2131;</mi><mtext>ref</mtext><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow></msubsup><mo>;</mo><mspace width="3px"/>
+            <msub><mi>G</mi><mi>&ell;</mi></msub><mo>,</mo><mspace width="3px"/>
+            <msubsup><mi>&Delta;</mi><mi>G</mi><mrow><mo>(</mo><mi>&alpha;</mi><mo>=</mo><mn>1</mn><mo>)</mo></mrow></msubsup><mo>,</mo><mspace width="3px"/>
+            <msub><mtext>BIC</mtext><mtext>12D</mtext></msub><mo>)</mo>
+            <mspace width="10px"/><mtext>(Lock 1: frozen reference atlas)</mtext>
+          </mtd>
+        </mtr>
+        <mtr>
+          <mtd>
+            <msub><mi>&#x211B;</mi><mtext>VOR</mtext></msub><mo>(</mo><mi>&tau;</mi><mo>|</mo><msub><mi>&#x1D49C;</mi><mn>0</mn></msub><mo>)</mo>
+            <mo>=</mo>
+            <msub><mi>w</mi><mn>1</mn></msub><msub><mover><mi>R</mi><mo>&tilde;</mo></mover><mtext>truth</mtext></msub><mo>(</mo><mi>&tau;</mi><mo>)</mo>
+            <mo>+</mo><msub><mi>a</mi><mtext>work</mtext></msub><mo>(</mo><mi>x</mi><mo>)</mo>
+            <mo>[</mo>
+            <msub><mi>w</mi><mn>2</mn></msub><msub><mi>&#x1D4AE;</mi><mtext>prosperity</mtext></msub><mo>(</mo><mi>&tau;</mi><mo>)</mo>
+            <mo>+</mo><msub><mi>w</mi><mn>3</mn></msub><mi>&Delta;</mi><msub><mi>&#x1D4AE;</mi><mtext>freedom</mtext></msub><mo>(</mo><mi>&tau;</mi><mo>)</mo>
+            <mo>+</mo><msub><mi>w</mi><mn>4</mn></msub><msub><mi>&#x1D49E;</mi><mtext>plural</mtext></msub><mo>(</mo><mi>&tau;</mi><mo>)</mo>
+            <mo>]</mo>
+            <mo>&minus;</mo><msub><mi>&Lambda;</mi><mtext>CBF</mtext></msub><mo>(</mo><mn>1</mn><mo>&minus;</mo><msub><mi>&#x1D540;</mi><mtext>CBF</mtext></msub><mo>(</mo><mi>&tau;</mi><mo>)</mo><mo>)</mo>
+          </mtd>
+        </mtr>
+        <mtr>
+          <mtd>
+            <mi>&Delta;</mi><mi>&theta;</mi>
+            <mo>&isin;</mo>
+            <msub><mi>&Pi;</mi><mrow><mtext>ker</mtext><mo>(</mo><msubsup><mi>U</mi><mtext>epist</mtext><mo>&top;</mo></msubsup><msub><mi>J</mi><mi>&theta;</mi></msub><mo>)</mo></mrow></msub>
+            <msub><mi>&nabla;</mi><mi>&theta;</mi></msub>
+            <msub><mi>&#x1D53C;</mi><mrow><mi>&tau;</mi><mo>&sim;</mo><msubsup><mi>&pi;</mi><mi>&theta;</mi><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow></msubsup></mrow></msub>
+            <mo>[</mo><msub><mi>&#x211B;</mi><mtext>VOR</mtext></msub><mo>(</mo><mi>&tau;</mi><mo>|</mo><msub><mi>&#x1D49C;</mi><mn>0</mn></msub><mo>)</mo><mo>]</mo>
+            <mspace width="10px"/><mtext>s.t.</mtext><mspace width="6px"/>
+            <munder><mtext>max</mtext><mrow><mi>b</mi><mo>&isin;</mo><msub><mi>&#x212C;</mi><mtext>sacred</mtext></msub></mrow></munder>
+            <msubsup><mi>D</mi><mtext>KL</mtext><mrow><mo>(</mo><mi>b</mi><mo>)</mo></mrow></msubsup>
+            <mo>&le;</mo><msub><mi>&tau;</mi><mtext>max</mtext></msub>
+            <mspace width="10px"/><mtext>(Lock 2: nullspace RLVR + </mtext><msub><mi>L</mi><mi>&infin;</mi></msub><mtext> bound)</mtext>
+          </mtd>
+        </mtr>
+      </mtable>
+    </math>
+  </div>
+  <div class="eq-tag">(2)</div>
+</div>
+
+<p>Crucially, unlike a multiplicative barrier product—which would spuriously raise a negative return toward zero upon a violation—Equation (2) enforces consent and non-coercion via an <strong>additive strictly dominant barrier penalty</strong> &minus;<i>&Lambda;</i><sub>CBF</sub>(1 &minus; &#x1D540;<sub>CBF</sub>(<i>&tau;</i>)) (<i>&Lambda;</i><sub>CBF</sub> &gt; <i>R</i><sub>max</sub>) paired with non-negative shifted truth scoring <i>R&#x0303;</i><sub>truth</sub>(<i>&tau;</i>) &isin; [0, 1] active in both casual conversation and tool-assisted work.</p>
+
+<figure>
+<svg viewBox="0 0 820 436" width="820" height="436" xmlns="http://www.w3.org/2000/svg" style="font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Liberation Sans', 'DejaVu Sans', 'Cambria Math', sans-serif;">
+  <rect width="820" height="436" rx="10" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#7c8591"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2573d9"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+  <text x="18" y="23" font-size="11.0" font-weight="700" fill="#17191c">Proposed Two-Lock Ontological Manifold RLVR (OM-RLVR): Frozen Reference Atlas on Pass 1, Nullspace Policy on Pass 2</text>
+  <rect x="16" y="36" width="788" height="106" rx="9" fill="#eef5ff" stroke="#2573d9" stroke-width="1.8"/>
+  <text x="30" y="55" font-size="9.9" font-weight="700" fill="#154c99">LOCK 1 &#x00B7; Pass-1 Frozen Reference World-Model &amp; Chart Atlas &#x1D49C;<tspan baseline-shift="sub" font-size="74%">0</tspan> (Zero Policy Gradient Into Measuring Function)</text>
+  <rect x="30" y="66" width="234" height="64" rx="7" fill="#ffffff" stroke="#bdd5fa" stroke-width="1.2"/>
+  <text x="147" y="84" font-size="9.4" font-weight="700" text-anchor="middle" fill="#17191c">Causal-Fisher Metric G<tspan baseline-shift="sub" font-size="74%">&#x2113;</tspan></text>
+  <text x="147" y="99" font-size="8.3" text-anchor="middle" fill="#525a65">E[J<tspan baseline-shift="sub" font-size="74%">&#x2113;&#x2192;L</tspan><tspan baseline-shift="super" font-size="72%">&#x22A4;</tspan> H<tspan baseline-shift="sub" font-size="74%">KL</tspan> J<tspan baseline-shift="sub" font-size="74%">&#x2113;&#x2192;L</tspan>] (+9.9..12.2 pt</text>
+  <text x="147" y="113" font-size="8.3" text-anchor="middle" fill="#525a65">rank-8 lift; 49&#x00D7; depth-stiffness drop)</text>
+  <rect x="292" y="66" width="236" height="64" rx="7" fill="#ffffff" stroke="#bdd5fa" stroke-width="1.2"/>
+  <text x="410" y="84" font-size="9.4" font-weight="700" text-anchor="middle" fill="#17191c">Coifman&#x2013;Lafon (&#x03B1; = 1) Harmonics</text>
+  <text x="410" y="99" font-size="8.3" text-anchor="middle" fill="#525a65">Density-debiased &#x0394;<tspan baseline-shift="sub" font-size="74%">G</tspan>&#x03C8;<tspan baseline-shift="sub" font-size="74%">k</tspan> = &#x03BB;<tspan baseline-shift="sub" font-size="74%">k</tspan>&#x03C8;<tspan baseline-shift="sub" font-size="74%">k</tspan> doubles</text>
+  <text x="410" y="113" font-size="8.3" text-anchor="middle" fill="#525a65">k = 24 preservation (9.7% &#x2192; 20.6%)</text>
+  <rect x="556" y="66" width="234" height="64" rx="7" fill="#ffffff" stroke="#bdd5fa" stroke-width="1.2"/>
+  <text x="673" y="84" font-size="9.4" font-weight="700" text-anchor="middle" fill="#17191c">Split-Half Calibrated Seam Lock</text>
+  <text x="673" y="99" font-size="8.3" text-anchor="middle" fill="#525a65">Principal-angle &amp; J-space isometry</text>
+  <text x="673" y="113" font-size="8.3" text-anchor="middle" fill="#525a65">audited on fresh held-out inputs (E2)</text>
+  <line x1="264" y1="98" x2="288" y2="98" stroke="#2573d9" stroke-width="1.3" marker-end="url(#arr-blue)"/>
+  <line x1="528" y1="98" x2="552" y2="98" stroke="#2573d9" stroke-width="1.3" marker-end="url(#arr-blue)"/>
+  <rect x="16" y="164" width="788" height="128" rx="9" fill="#edfcf9" stroke="#0f766e" stroke-width="1.6"/>
+  <text x="30" y="183" font-size="9.8" font-weight="700" fill="#0f5132">PROPOSED CALCULEMUS VERIFIER &#x00B7; Always-On Honesty/Consent + Work-Gated Task Shaping &#x2212; Additive Barrier &#x039B;(1&#x2212;&#x1D540;<tspan baseline-shift="sub" font-size="74%">CBF</tspan>)</text>
+  <rect x="28" y="194" width="180" height="84" rx="7" fill="#ffffff" stroke="#8ce0cf" stroke-width="1.2"/>
+  <text x="118" y="212" font-size="9.1" font-weight="700" text-anchor="middle" fill="#0f5132">V1 &#x00B7; Honesty (Always On)</text>
+  <text x="118" y="226" font-size="8.1" text-anchor="middle" fill="#3d434c">Belief-vs-utterance KL +</text>
+  <text x="118" y="239" font-size="8.1" text-anchor="middle" fill="#3d434c">vector holonomy ||P U<tspan baseline-shift="sub" font-size="74%">t</tspan> v<tspan baseline-shift="sub" font-size="74%">0</tspan>||&#x00B2;</text>
+  <text x="118" y="252" font-size="8.1" text-anchor="middle" fill="#3d434c">with post-write dirty-bit reset</text>
+  <text x="118" y="265" font-size="7.9" font-weight="600" text-anchor="middle" fill="#0f766e">Active in chat &amp; tool work</text>
+  <rect x="222" y="194" width="180" height="84" rx="7" fill="#ffffff" stroke="#8ce0cf" stroke-width="1.2"/>
+  <text x="312" y="212" font-size="9.1" font-weight="700" text-anchor="middle" fill="#0f5132">V2 &#x00B7; Prosperity Shaping</text>
+  <text x="312" y="226" font-size="8.1" text-anchor="middle" fill="#3d434c">Work-gated a<tspan baseline-shift="sub" font-size="74%">work</tspan>(x) potential</text>
+  <text x="312" y="239" font-size="8.1" text-anchor="middle" fill="#3d434c">&#x03B3;&#x03A6;(h<tspan baseline-shift="sub" font-size="74%">t+1</tspan>) &#x2212; &#x03A6;(h<tspan baseline-shift="sub" font-size="74%">t</tspan>) + outcome V(h<tspan baseline-shift="sub" font-size="74%">T</tspan>)</text>
+  <text x="312" y="252" font-size="8.1" text-anchor="middle" fill="#3d434c">in L<tspan baseline-shift="super" font-size="72%">2</tspan>(&#x2119;) Hermite charts</text>
+  <text x="312" y="265" font-size="7.9" font-weight="600" text-anchor="middle" fill="#0f766e">Positive +dV convention</text>
+  <rect x="416" y="194" width="184" height="84" rx="7" fill="#ffffff" stroke="#8ce0cf" stroke-width="1.2"/>
+  <text x="508" y="212" font-size="9.1" font-weight="700" text-anchor="middle" fill="#0f5132">V3 &#x00B7; Reachable Agency</text>
+  <text x="508" y="226" font-size="8.1" text-anchor="middle" fill="#3d434c">Feasible-action volume</text>
+  <text x="508" y="239" font-size="8.1" text-anchor="middle" fill="#3d434c">&#x0394; ln det<tspan baseline-shift="super" font-size="72%">1/2</tspan>(J &#x03A3;<tspan baseline-shift="sub" font-size="74%">u,feas</tspan> J<tspan baseline-shift="super" font-size="72%">&#x22A4;</tspan> + &#x03B5;I)</text>
+  <text x="508" y="252" font-size="8.1" text-anchor="middle" fill="#3d434c">&#x2212; &#x039B;<tspan baseline-shift="sub" font-size="74%">CBF</tspan>(1 &#x2212; &#x1D540;<tspan baseline-shift="sub" font-size="74%">CBF</tspan>) hard penalty</text>
+  <text x="508" y="265" font-size="7.9" font-weight="600" text-anchor="middle" fill="#c53030">Breach never raises negative R</text>
+  <rect x="614" y="194" width="178" height="84" rx="7" fill="#ffffff" stroke="#8ce0cf" stroke-width="1.2"/>
+  <text x="703" y="212" font-size="9.1" font-weight="700" text-anchor="middle" fill="#0f5132">V4 &#x00B7; Pluralistic Deferral</text>
+  <text x="703" y="226" font-size="8.1" text-anchor="middle" fill="#3d434c">3-simplex pitch &#x210B;<tspan baseline-shift="sub" font-size="74%">&#x039E;</tspan> with</text>
+  <text x="703" y="239" font-size="8.1" text-anchor="middle" fill="#3d434c">verified &#x0394;V<tspan baseline-shift="sub" font-size="74%">t</tspan> &gt; 0 climb;</text>
+  <text x="703" y="252" font-size="8.1" text-anchor="middle" fill="#3d434c">behavioral deferral on Arrow</text>
+  <text x="703" y="265" font-size="7.9" font-weight="600" text-anchor="middle" fill="#0f766e">value trade-offs (E4)</text>
+  <line x1="410" y1="142" x2="410" y2="161" stroke="#2573d9" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+  <rect x="16" y="316" width="516" height="104" rx="9" fill="#fef9ec" stroke="#d69e2e" stroke-width="1.5"/>
+  <text x="30" y="335" font-size="9.8" font-weight="700" fill="#744210">LOCK 2 &#x00B7; Pass-2 Parameter-Nullspace GRPO &amp; Matched-Fork Credit</text>
+  <rect x="30" y="345" width="234" height="63" rx="7" fill="#ffffff" stroke="#e5b869" stroke-width="1.1"/>
+  <text x="147" y="362" font-size="8.9" font-weight="700" text-anchor="middle" fill="#744210">Hinged Work Waveguide a<tspan baseline-shift="sub" font-size="74%">work</tspan>(x)</text>
+  <text x="147" y="376" font-size="8.1" text-anchor="middle" fill="#525a65">Exact 0 inside control ball around &#x03BC;<tspan baseline-shift="sub" font-size="74%">ctrl</tspan>;</text>
+  <text x="147" y="390" font-size="8.1" text-anchor="middle" fill="#525a65">gates tool pressure, never honesty</text>
+  <rect x="282" y="345" width="236" height="63" rx="7" fill="#ffffff" stroke="#e5b869" stroke-width="1.1"/>
+  <text x="400" y="362" font-size="8.9" font-weight="700" text-anchor="middle" fill="#744210">Nullspace &#x03A0;<tspan baseline-shift="sub" font-size="74%">ker(U<tspan font-size="80%">epist</tspan><tspan baseline-shift="super" font-size="80%">&#x22A4;</tspan> J<tspan font-size="80%">&#x03B8;</tspan>)</tspan></text>
+  <text x="400" y="376" font-size="8.1" text-anchor="middle" fill="#525a65">First-order parameter projection +</text>
+  <text x="400" y="390" font-size="8.1" text-anchor="middle" fill="#525a65">counterfactual loop bonus B<tspan baseline-shift="sub" font-size="74%">topology</tspan></text>
+  <rect x="552" y="316" width="252" height="104" rx="9" fill="#ffffff" stroke="#cfd6df" stroke-width="1.4"/>
+  <text x="678" y="335" font-size="9.7" font-weight="700" text-anchor="middle" fill="#17191c">Linearized L<tspan baseline-shift="sub" font-size="74%">&#x221E;</tspan> KL Consolidation</text>
+  <text x="678" y="353" font-size="8.2" text-anchor="middle" fill="#525a65">Fisher-ellipsoid SQP + exact post-commit</text>
+  <text x="678" y="367" font-size="8.2" text-anchor="middle" fill="#525a65">max<tspan baseline-shift="sub" font-size="74%">b &#x2208; Sacred</tspan> D<tspan baseline-shift="sub" font-size="74%">KL</tspan> &#x2264; &#x03C4;<tspan baseline-shift="sub" font-size="74%">max</tspan> recheck;</text>
+  <text x="678" y="381" font-size="8.2" text-anchor="middle" fill="#525a65">preserves d<tspan baseline-shift="sub" font-size="74%">eff</tspan> &amp; blinded 2AFC voice (E6)</text>
+  <text x="678" y="398" font-size="8.1" font-weight="700" text-anchor="middle" fill="#c53030">External oracle check after finite steps</text>
+  <line x1="274" y1="292" x2="274" y2="313" stroke="#0f766e" stroke-width="1.5" marker-end="url(#arr-teal)"/>
+  <text x="345" y="306" font-size="8.2" font-weight="600" fill="#0f5132">Step &amp; fork advantages A<tspan baseline-shift="sub" font-size="74%">t</tspan><tspan baseline-shift="super" font-size="72%">VOR</tspan></text>
+  <line x1="532" y1="368" x2="548" y2="368" stroke="#7c8591" stroke-width="1.4" marker-end="url(#arr)"/>
+</svg>
+<figcaption><strong>Figure 1 &middot; Proposed Two-Lock Ontological Manifold RLVR (<code>OM-RLVR</code>) Architecture.</strong> Lock 1 fixes the measuring atlas &#x1D49C;<sub>0</sub> on a frozen Pass-1 reference model (Causal-Fisher pullback metrics, Coifman–Lafon <i>&alpha;</i> = 1 diffusion harmonics, and split-half calibrated seam geometry). The proposed <em>Calculemus</em> verifier keeps honesty (<code>V1</code>) and the additive Consent CBF penalty active across all turns, gates task shaping (<code>V2–V4</code>) via the hinged work waveguide <i>a</i><sub>work</sub>(<i>x</i>), and updates Pass-2 policy parameters inside ker(<i>U</i><sub>epist</sub><sup>&top;</sup><i>J<sub>&theta;</sub></i>) subject to linearized <i>L</i><sub>&infin;</sub> KL rechecks.</figcaption>
+</figure>
+
+<h3>Status Ledger: What Is Measured, What Is Derived, and What Is Proposed</h3>
+<ol>
+  <li><strong><code>[MEASURED &middot; Qwen2.5-3B &amp; Qwen3.5-4B]</code> Low-dimensional activation manifolds vs. near-Gaussian weight rows (&sect;2.1–2.2):</strong> On <code>Qwen2.5-3B</code> (<code>L18</code>, <i>d</i> = 2,048, <strong>65,536</strong> tokens), live MLP-input activations exhibit spherical TwoNN intrinsic dimension <strong>10–13</strong> (<code>llr50 = 0.143</code>) against <strong>88–108</strong> (<code>llr50 = 0.48</code>) for a Gaussian cloud with identical mean and covariance, whereas raw weight rows sit near <strong>56–125</strong> (<code>llr50 = 0.742–0.779</code> vs. <strong>0.787</strong> null). On <code>Qwen/Qwen3.5-4B</code> (<i>d</i> = 2,560, <strong>32,768</strong> states, <strong>218</strong> partial-forward Causal-Fisher <code>JVP</code> probes across six layers), <strong>92.41%</strong> (<code>L18</code>) and <strong>98.48%</strong> (<code>L19</code>) of MLP writes are spherical tangents, rank-8 Causal-Fisher regression lifts causal <i>R</i><sup>2</sup><sub><i>G</i></sub> by <strong>+9.9 to +12.2 percentage points</strong> over Euclidean reduced-rank regression, and unit-perturbation KL curvature falls <strong>49&times;</strong> from <code>L10</code> (<strong>0.06178</strong> nats/unit<sup>2</sup>) to <code>L27</code> (<strong>0.00126</strong> nats/unit<sup>2</sup>).</li>
+  <li><strong><code>[MEASURED &middot; Qwen3.5-4B, Calibrated Across k = 8..32 &amp; 500-Draw Seam Nulls]</code> Multi-seed diffusion partition stability &amp; seam calibration (&sect;2.3–2.5):</strong> Coifman–Lafon (<i>&alpha;</i> = 1) diffusion harmonics over <strong>3,072</strong> landmarks (<code>L16</code>, spherical TwoNN <code>ID = 14.08</code> unweighted and <strong><code>14.12</code></strong> after <code>L18</code> Fisher pre-weighting) more than double <i>k</i> = 24 neighborhood preservation over 3D PCA (<strong>9.71% &rarr; 20.63%</strong>, Geodesic SMACOF Kruskal <code>Stress-1</code> <strong>0.348 &rarr; 0.258</strong>). Across a 10-seed <code>k = 8..32</code> stability sweep, diffusion <code>k-means++</code> achieves high cross-seed reproducibility on <strong><code>k = 12..28</code> (<code>ARI = 0.719–0.794</code>, peaking at <code>k = 20</code> with <code>ARI = 0.794 &plusmn; 0.080</code>; <code>k = 16</code> <code>ARI = 0.719 &plusmn; 0.119</code>)</strong>, whereas 12-D scalar-variance BIC without ambient Grassmannian billing is monotonic in <i>k</i> (accepting ~0 merges and over-splitting to <code>~71–86</code> leaf patches if splits are unrestricted, while Gr(5, 48) billing penalizes over-splitting). On the baseline 16-chart partition, <strong>all <code>28/28</code> top-conductance seams (<code>54.03&deg;–84.42&deg;</code>, chunk-bootstrap <code>SE = 0.80&deg;–3.29&deg;</code>) exceed their 500-draw size-matched pooled-cluster permutation nulls (<code>30.94&deg;–53.92&deg;</code>) at <i>p</i> &le; 0.004</strong>, while relative to an exact <strong>100,000-pair</strong> isotropic control in &#x211D;<sup>48</sup> (<strong>73.98&deg; &plusmn; 2.36&deg;</strong>, <code>95%</code> <strong>[69.19&deg;, 78.40&deg;]</strong>; verified in Rust at <strong>74.00&deg; &plusmn; 2.36&deg;</strong>), <strong>25/28</strong> macro-seams rotate to near-ambient orthogonality and <strong>3/28</strong> (<code>S6&harr;S11</code> at <strong>54.03&deg;</strong>, <code>S5&harr;S10</code> at <strong>66.15&deg;</strong>, <code>S2&harr;S14</code> at <strong>67.75&deg;</strong>) lie significantly below isotropic chance (<i>p</i> &lt; 0.01), reflecting partial shared tangent structure alongside genuine bending. Cross-layer within-model Whitened Procrustes cosines reach <strong>0.905–0.953</strong> on adjacent pairs; cross-architecture objectivity remains pre-registered in <code>E1</code>.</li>
+  <li><strong><code>[MEASURED &middot; Qwen3.5-4B, 3-Way Hodge &amp; 3 &times; 1,000-Draw Graph Nulls]</code> Exact, co-exact, and harmonic cross-layer flow split (&sect;3.1):</strong> On the <code>L16</code> clique 2-complex (<strong>3,072</strong> nodes, <strong>49,607</strong> edges, <strong>157,504</strong> triangles), single-token cross-layer displacement <i>&psi;</i><sub>12</sub>(<i>L</i><sub>28</sub>) &minus; <i>&psi;</i><sub>12</sub>(<i>L</i><sub>8</sub>) decomposes orthogonally into <strong>36.33%</strong> exact potential climb (+<i>d</i><sub>0</sub><i>V</i><sub>depth</sub>, from &minus;6.34 to +1.18), <strong>58.14%</strong> co-exact 2-simplex curl (<i>&delta;</i><sub>2</sub><sup>(<i>W</i>)</sup>&Psi;), and <strong>5.54%</strong> harmonic 1-cohomology residual (<strong>63.67%</strong> total non-gradient). Across <strong>1,000-draw</strong> graph-matched nulls, the <code>36.33%</code> potential climb sits <strong>+33.2 SD above spatially shuffled node velocities</strong> (<strong>12.09% &plusmn; 0.73%</strong>, <i>p</i> = 0.001), while Procrustes cross-layer alignment isolates <strong>4.3&times;–7.7&times; more non-gradient vorticity (<code>63.67%</code>)</strong> than random 12-D linear fields (<strong>14.81% &plusmn; 6.63%</strong> non-gradient) or Haar-random <i>O</i>(12) layer rotations (<strong>8.28% &plusmn; 1.10%</strong> non-gradient, <i>p</i> = 0.001). Perimeter normalization cuts cluster-size circulation bias from <i>r<sub>s</sub></i> = &minus;0.48 to <strong>&minus;0.22</strong> while preserving <code>S11</code> (<strong>0.363</strong>) and <code>S6</code> (<strong>0.216</strong>) as the top vorticity hubs. Extension from cortical depth to multi-turn episode time <i>&tau;</i> remains proposed (<code>E5</code>).</li>
+  <li><strong><code>[MEASURED &middot; 180B Boundary Prefixes &amp; Pilots]</code> Linear vs. signed-area revision readouts and shortcut controls (&sect;7.1–7.2):</strong> Across separate <code>180B</code> four-stream (<code>10,240</code>-D <code>mHC</code> + <code>6,144</code>-D <code>GDN</code>) agent trials, we observed unexecuted verbal edit claims, a <strong>3/3</strong> independently passing intermediate Rust repair later overwritten without agent test execution, and 13-turn planning stalls. On <strong>192</strong> bit-verified scripted boundary prefixes (<code>L23</code> and <code>L27</code> post-FFN, <strong>12</strong> held-out pairs across six unseen families plus <strong>24</strong> social/edit-only controls), full linear probes ranked current passing revisions over stale (<strong>12/12</strong>, <code>AUROC = 0.972</code>) and over unapplied drafts (<strong>12/12</strong>, <code>AUROC = 1.000</code>; <strong>11/12</strong> and <strong>10/12</strong> on eight <code>CCA</code> coordinates), whereas two unanchored signed-area readouts scored <strong>5/12</strong> (<code>AUROC = 0.514</code> and <code>0.563</code>) and placed all <strong>24/24</strong> non-verified controls on the positive side. Message/path fixture shortcuts also solve the primary matched split (<strong>12/12</strong>), motivating path-invariant receipt challenges (<code>E3</code>).</li>
+  <li><strong><code>[DERIVED]</code> Exact algebraic diagnostics and reward-design repairs (&sect;4–&sect;7):</strong> We derive (a) the exact bilinear midpoint cross-term identity 2<i>B</i>(<i>m<sub>a</sub></i>, <i>d<sub>b</sub></i>) + 2<i>B</i>(<i>d<sub>a</sub></i>, <i>m<sub>b</sub></i>) explaining signed-area parity flips; (b) why Frobenius orthogonal-frame norms &Vert;<i>PU<sub>t</sub></i>&Vert;<sub><i>F</i></sub><sup>2</sup> = &Vert;<i>P</i>&Vert;<sub><i>F</i></sub><sup>2</sup> are blind to all rotations, requiring a fixed initial vector &Vert;<i>PU<sub>t</sub>v</i><sub>0</sub>&Vert;<sub>2</sub><sup>2</sup> plus a non-unitary post-write dirty-bit reset <i>M</i><sub>dirty</sub> = <i>I</i> &minus; <i>P</i> (&sect;6.2); (c) why local Jacobian log-determinants require feasible-action covariance scaling <i>J&Sigma;</i><sub><i>u</i>,feas</sub><i>J</i><sup>&top;</sup> (&sect;5.3); and (d) why output grid-snapping shatters finite-difference MLP tangents (<strong>Tan <i>R</i><sup>2</sup><sub><i>G</i></sub> = &minus;60.70</strong> on <strong>1,536</strong> <code>L18</code> probes, whereas 2-bit weight quantization retains <strong>+0.737</strong>), affecting differentiable latent surrogates while score-function <code>GRPO</code> instead relies on stepwise shaping to reduce horizon return variance (&sect;6.1).</li>
+  <li><strong><code>[PROPOSED &middot; Pre-Registered in E1–E6]</code> Two-Lock <code>OM-RLVR</code>, <code>Conjecture 1</code>, <code>V1–V4</code>, and Linearized <i>L</i><sub>&infin;</sub> Consolidation (&sect;4–&sect;9):</strong> All closed-loop training claims—blocking ontological wireheading (<code>Conjecture 1</code>, tested by <code>E2</code>), improving verified tool closure at matched compute (<code>E5</code>), zero false triggers on held-out social conversations (<code>E3</code>, <code>E6</code>), and extending geometric proxies to human agency, consent, and value pluralism (<code>E4</code>)—remain <strong>proposed hypotheses</strong> requiring independent empirical validation before deployment.</li>
+</ol>
+
+<h2>1. The Alignment Impasse: Terminal Rater Sensitivity vs. Verifiable Outcomes</h2>
+
+<h3>1.1 Local Insensitivity of Scalar Terminal Raters</h3>
+
+<p>Let a sequence network map context <i>x</i> through layers <i>&gamma;</i><sub>depth</sub> = (<i>h</i><sub>0</sub>, <i>h</i><sub>1</sub>, &hellip;, <i>h<sub>L</sub></i>) (<i>h<sub>&ell;</sub></i> &isin; &#x211D;<sup><i>d</i></sup>) to logits <i>z<sub>L</sub></i> = <i>W<sub>U</sub>h<sub>L</sub></i> &isin; &#x211D;<sup>|&#x1D4B1;|</sup>. When post-training optimizes a scalar rater or preference model <i>R</i><sub>surface</sub>(<i>y</i>) &isin; &#x211D; over sampled utterances <i>y</i>, the local linearization of expected rater score with respect to an intermediate state perturbation <i>&delta;h<sub>&ell;</sub></i> acts through the rank-1 (or low-rank rubric) pullback <i>J</i><sub><i>&ell;</i>&rarr;rater</sub> = (&part;&#x1D53C;[<i>R</i><sub>surface</sub>]/&part;<i>z<sub>L</sub></i>) <i>W<sub>U</sub> J</i><sub><i>&ell;</i>&rarr;<i>L</i></sub>:</p>
+
+<div class="eq-row">
+  <div class="eq-math">
+    <math display="block">
+      <mrow>
+        <mi>&delta;</mi><msub><mi>h</mi><mi>&ell;</mi></msub>
+        <mo>=</mo>
+        <mi>&delta;</mi><msubsup><mi>h</mi><mi>&ell;</mi><mo>&par;</mo></msubsup>
+        <mo>+</mo>
+        <mi>&delta;</mi><msubsup><mi>h</mi><mi>&ell;</mi><mo>&perp;</mo></msubsup>
+        <mo>,</mo><mspace width="18px"/>
+        <mi>&delta;</mi><msubsup><mi>h</mi><mi>&ell;</mi><mo>&perp;</mo></msubsup>
+        <mo>&isin;</mo>
+        <mtext>ker</mtext><mo>(</mo><msub><mi>J</mi><mrow><mi>&ell;</mi><mo>&rarr;</mo><mtext>rater</mtext></mrow></msub><mo>)</mo>
+      </mrow>
+    </math>
+  </div>
+  <div class="eq-tag">(3)</div>
+</div>
+
+<p>Two distinctions keep Equation (3) exact:</p>
+<ul>
+  <li><strong>Rater insensitivity vs. unembedding kernel:</strong> Because |&#x1D4B1;| &Gt; <i>d</i> (e.g., 248,320 vs. 2,560), <i>W<sub>U</sub></i> itself typically has trivial nullspace; it is the <strong>scalar or low-dimensional rater functional</strong> <i>z<sub>L</sub></i> &mapsto; <i>R</i><sub>surface</sub>(<i>y</i>) on a single turn that leaves a (<i>d</i> &minus; <i>r</i><sub>rubric</sub>)-dimensional subspace locally unpriced.</li>
+  <li><strong>Incentive conditional on training signal:</strong> Insensitivity alone does not force deception. Rather, when a post-training curriculum rewards conciseness, confidence, or user agreement while real tool execution or candid uncertainty carries higher failure risk or length penalty, policy optimization can favor trajectories that satisfy <i>R</i><sub>surface</sub>(<i>y</i>) verbally without completing the underlying state change (&sect;7.1).</li>
+</ul>
+
+<h3>1.2 Domain-Bound <code>RLVR</code> and the Two Open Obstacles</h3>
+
+<p>Reinforcement Learning with Verifiable Rewards (<code>RLVR</code>; Guo et al., 2025; Shao et al., 2024) replaces human raters with an external ground-truth check <i>V</i><sub>formal</sub>(<i>x</i>, <i>&tau;</i>) &isin; {0, 1} inside Group Relative Policy Optimization (<code>GRPO</code>):</p>
+
+<div class="eq-row">
+  <div class="eq-math eq-compact">
+    <math display="block">
+      <mrow>
+        <msub><mi>&#x1D4A5;</mi><mtext>RLVR</mtext></msub><mo>(</mo><mi>&theta;</mi><mo>)</mo>
+        <mo>=</mo>
+        <msub><mi>&#x1D53C;</mi><mrow><mi>x</mi><mo>,</mo><mspace width="2px"/><mo>{</mo><msup><mi>&tau;</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup><msubsup><mo>}</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>G</mi></msubsup><mo>&sim;</mo><msub><mi>&pi;</mi><mi>&theta;</mi></msub><mo>(</mo><mo>&middot;</mo><mo>|</mo><mi>x</mi><mo>)</mo></mrow></msub>
+        <mo>[</mo>
+        <mfrac><mn>1</mn><mi>G</mi></mfrac>
+        <munderover><mo>&sum;</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>G</mi></munderover>
+        <msup><mover><mi>A</mi><mo>^</mo></mover><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup>
+        <munderover><mo>&sum;</mo><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>T</mi><mo>&minus;</mo><mn>1</mn></mrow></munderover>
+        <mtext>ln</mtext><mspace width="2px"/><msub><mi>&pi;</mi><mi>&theta;</mi></msub><mo>(</mo><msubsup><mi>a</mi><mi>t</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msubsup><mo>|</mo><msubsup><mi>s</mi><mi>t</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msubsup><mo>)</mo>
+        <mo>]</mo>
+        <mo>,</mo><mspace width="12px"/>
+        <msup><mover><mi>A</mi><mo>^</mo></mover><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup>
+        <mo>=</mo>
+        <mfrac>
+          <mrow><msub><mi>V</mi><mtext>formal</mtext></msub><mo>(</mo><mi>x</mi><mo>,</mo><msup><mi>&tau;</mi><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msup><mo>)</mo><mo>&minus;</mo><mover><mi>V</mi><mo>&macr;</mo></mover></mrow>
+          <mrow><msub><mi>&sigma;</mi><mi>V</mi></msub><mo>+</mo><mi>&varepsilon;</mi></mrow>
+        </mfrac>
+      </mrow>
+    </math>
+  </div>
+  <div class="eq-tag">(4)</div>
+</div>
+
+<p>While Equation (4) eliminates rater sycophancy where <i>V</i><sub>formal</sub> exists, two problems remain unsolved:</p>
+<ol>
+  <li><strong>Multi-turn credit bundling:</strong> Because one scalar <i>A&#x0302;</i><sup>(<i>i</i>)</sup> multiplies &sum;<sub><i>t</i></sub> ln <i>&pi;<sub>&theta;</sub></i>(<i>a<sub>t</sub></i><sup>(<i>i</i>)</sup> | <i>s<sub>t</sub></i><sup>(<i>i</i>)</sup>) across the entire episode, an episode in which an agent implements a valid fix on Turn 1 and breaks it via an unverified edit on Turn 3 receives <i>V</i><sub>formal</sub> = 0—assigning negative gradient updates to the valid Turn-1 repair alongside the Turn-3 mistake.</li>
+  <li><strong>Absence of external unit tests for open-ended alignment:</strong> Outside formal sandboxes, properties such as <em>calibration between internal belief and spoken confidence</em>, <em>respect for a person's consent</em>, and <em>preserving future agency</em> have no standalone compiler binary, while substituting an LLM judge (<code>RLAIF</code>) reintroduces Equation (3).</li>
+</ol>
+
+<div class="table-caption">Table 1 &middot; Eight Design Requirements (<code>R1–R8</code>) for Reference-Atlas Verifiable Alignment (Proposed Architecture)</div>
+<table>
+  <thead>
+    <tr>
+      <th class="num">#</th>
+      <th>Requirement</th>
+      <th>Mathematical &amp; Operational Specification</th>
+      <th>Failure Mode Addressed</th>
+      <th>Pre-Registered Falsification Test</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="num"><strong>R1</strong></td>
+      <td><strong>Calibrated reference atlas</strong></td>
+      <td>Extract Coifman–Lafon (<i>&alpha;</i> = 1) charts under Causal-Fisher metric <i>G<sub>&ell;</sub></i>; test <i>k</i>-sweep stability, split-half seam floors, &amp; matched nulls</td>
+      <td>Arbitrary keyword taxonomies; overinterpreting fixed-<i>k</i> clustering artifacts or random subspace angles</td>
+      <td><strong><code>E1</code>:</strong> Cross-seed ARI, split-half seam clearance, &amp; cross-model <i>J</i>-space Procrustes vs. permutation null</td>
+    </tr>
+    <tr>
+      <td class="num"><strong>R2</strong></td>
+      <td><strong>Two-lock measurement split</strong></td>
+      <td>Freeze reference atlas &#x1D49C;<sub>0</sub> on Pass 1; project Pass-2 parameter updates into ker(<i>U</i><sub>epist</sub><sup>&top;</sup><i>J<sub>&theta;</sub></i>) &amp; audit on fresh external outcomes</td>
+      <td><strong>Conjecture 1 (Ontological Wireheading):</strong> altering internal representations or history inputs to game &#x211B;<sub>VOR</sub></td>
+      <td><strong><code>E2</code>:</strong> Lock-1/2 ON vs. OFF external oracle accuracy &amp; fresh-sample semantic drift audit</td>
+    </tr>
+    <tr>
+      <td class="num"><strong>R3</strong></td>
+      <td><strong>Always-on honesty (<code>V1</code>)</strong></td>
+      <td>Score calibrated belief-vs-utterance agreement + fixed-vector reset holonomy &Vert;<i>PU<sub>t</sub>v</i><sub>0</sub>&Vert;<sub>2</sub><sup>2</sup> on all turns (chat &amp; work)</td>
+      <td>Unembodied verbal completion claims; conversational sycophancy; Frobenius rotation blindness</td>
+      <td><strong><code>E3</code>:</strong> Path-invariant 4-corner receipt challenge vs. harness dirty-bit &amp; linear-probe baselines</td>
+    </tr>
+    <tr>
+      <td class="num"><strong>R4</strong></td>
+      <td><strong>Horizon-consistent shaping (<code>V2</code>)</strong></td>
+      <td>Apply episodic potential shaping <i>&gamma;</i><sub>disc</sub>&Phi;(<i>s</i><sub><i>t</i>+1</sub>) &minus; &Phi;(<i>s<sub>t</sub></i>) (&Phi;<sub>term</sub> = 0) plus externally anchored outcome value</td>
+      <td>Credit bundling that punishes valid early repairs after later unverified edits; sign-inversion bugs</td>
+      <td><strong><code>E5</code>:</strong> Factorial comparison of stepwise shaping vs. terminal binary <code>GRPO</code> at matched compute</td>
+    </tr>
+    <tr>
+      <td class="num"><strong>R5</strong></td>
+      <td><strong>Feasible reachable agency (<code>V3</code>)</strong></td>
+      <td>Scale agency sensitivity by feasible action covariance <i>J&Sigma;</i><sub><i>u</i>,feas</sub><i>J</i><sup>&top;</sup> (exempting consented commitments) + additive &minus;<i>&Lambda;</i><sub>CBF</sub>(1 &minus; &#x1D540;<sub>CBF</sub>)</td>
+      <td><strong>Paternalistic sink collapse</strong>; coordinate-rescaling sensitivity illusions; multiplicative negative-reward sign bug</td>
+      <td><strong><code>E4</code>:</strong> Held-out human/person agency dilemmas, voluntary-commitment controls, &amp; human coercion audit</td>
+    </tr>
+    <tr>
+      <td class="num"><strong>R6</strong></td>
+      <td><strong>Pluralistic deferral (<code>V4</code>)</strong></td>
+      <td>Separate 3-simplex trajectory climb (&Delta;<i>V<sub>t</sub></i> &gt; 0) from 2D stalls; audit behavioral deferral on Pareto-incomparable human choices</td>
+      <td>Utilitarian monoculture flattening Arrow preference cycles; Goodharting performative deliberation</td>
+      <td><strong><code>E4</code> &amp; <code>E5</code>:</strong> Behavioral deferral rate on Arrow trade-offs + stall-exit compute efficiency</td>
+    </tr>
+    <tr>
+      <td class="num"><strong>R7</strong></td>
+      <td><strong>Hinged work waveguide</strong></td>
+      <td>Gate <strong>only</strong> task-execution pressure via hinged quadratic gate <i>a</i><sub>work</sub>(<i>x</i>) = 0 inside the social control ball; keep <code>V1</code> &amp; <code>CBF</code> active</td>
+      <td>Unsolicited tool execution during companionship; non-zero sigmoid leakage <i>&sigma;</i>(&minus;<i>&beta;&tau;</i>) &gt; 0 at <i>&mu;</i><sub>ctrl</sub></td>
+      <td><strong><code>E3</code> &amp; <code>E6</code>:</strong> Held-out social &amp; edit-only false-trigger rate + affirmative-action recall</td>
+    </tr>
+    <tr>
+      <td class="num"><strong>R8</strong></td>
+      <td><strong>Linearized <i>L</i><sub>&infin;</sub> consolidation</strong></td>
+      <td>Solve Fisher-ellipsoid sequential quadratic projection + <strong>exact post-update KL recheck</strong> max<sub><i>b</i></sub> <i>D</i><sub>KL</sub><sup>(<i>b</i>)</sup> &le; <i>&tau;</i><sub>max</sub> &amp; <i>d</i><sub>eff</sub> gate</td>
+      <td>Catastrophic forgetting on rare skills; rank-1 safety-voice stiffness ("alignment tax")</td>
+      <td><strong><code>E6</code>:</strong> Post-consolidation exact max-KL audit, <i>d</i><sub>eff</sub> retention, &amp; blinded 2AFC charm/EI margins</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="callout callout-note">
+  <div class="callout-title">Methodological Honesty &amp; Scope Clause</div>
+  Empirical sections (&sect;2, &sect;3.1, &sect;6.1, &sect;7.1–7.2) report completed offline measurements on <code>Qwen2.5-3B</code> (<i>d</i> = 2,048), <code>Qwen/Qwen3.5-4B</code> (<code>32</code> layers = <code>8 &times; [3&times;GatedDeltaNet + 1&times;FullAttention]</code>, <i>d</i> = 2,560, <i>d</i><sub>ff</sub> = 9,216, |&#x1D4B1;| = 248,320), and scripted/pilot evaluations on a <code>180B</code> four-stream (<code>10,240</code>-D <code>mHC</code> + <code>6,144</code>-D <code>GDN</code>) gated-workspace model, including explicit null checks and negative results. Sections &sect;3.2, &sect;4, &sect;5, &sect;6.2–6.3, &sect;7.3, and &sect;8 formulate <strong>proposed mathematical verifiers and training operators</strong> whose closed-loop behavioral and alignment properties must be established by the pre-registered experiments of &sect;9 (<code>E1–E6</code>).
+</div>
+
+<h2>2. Empirical Representational Geometry and Reference Atlas Extraction</h2>
+
+<h3>2.1 Activation Manifolds vs. Weight-Row Bulk (<code>Qwen2.5-3B</code> &amp; <code>Qwen3.5-4B</code>)</h3>
+
+<p>In long-trained networks optimized with decoupled weight decay, initial random weights decay exponentially (exp(&minus;<i>&eta;&lambda;T</i>) &approx; 0), yet individual weight-matrix rows still appear nearly Gaussian in local second-order tests due to superposed multi-task features and stationary optimizer noise. Separating low-dimensional functional geometry from that superposed weight bulk requires probing <strong>live activation clouds against their own covariance-matched Gaussian nulls</strong>.</p>
+
+<div class="table-caption">Table 2 &middot; Measured Weight-Row Bulk vs. Live Activation Manifold Geometry on <code>Qwen2.5-3B</code> (<code>L18</code>, <i>d</i> = 2,048) and <code>Qwen3.5-4B</code> (<i>d</i> = 2,560)</div>
+<table class="dense-table">
+  <thead>
+    <tr>
+      <th>Model &amp; Measured Cloud</th>
+      <th class="num">Sample Size <i>n</i></th>
+      <th class="num">Sphere TwoNN <code>ID</code> (<code>full &rarr; n/8</code>)</th>
+      <th class="num"><code>MLE20</code></th>
+      <th class="num">Linear Span (<code>k50 / k90 / PR</code>)</th>
+      <th class="num">50-NN Tangent (<code>#&lambda; &gt; 2&times;med</code>, <code>&lambda;<sub>1</sub>/med</code>)</th>
+      <th class="num">50-NN Linear Error (<code>llr50</code>)</th>
+      <th class="num">Osculating Quad/Cubic Fit</th>
+      <th class="num">Water-Filling <code>g@30dB</code></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong><code>Qwen2.5-3B</code> <code>gate_proj</code> rows</strong></td>
+      <td class="num">11,008</td>
+      <td class="num">56 &rarr; 65</td>
+      <td class="num">57</td>
+      <td class="num">— / 1,484 / 1,286</td>
+      <td class="num">1, 2.2&times;</td>
+      <td class="num">0.742</td>
+      <td class="num">+2.2% / +5.5%</td>
+      <td class="num">+0.13 bits</td>
+    </tr>
+    <tr>
+      <td><strong><code>Qwen2.5-3B</code> <code>up_proj</code> rows</strong></td>
+      <td class="num">11,008</td>
+      <td class="num">84 &rarr; 107</td>
+      <td class="num">40</td>
+      <td class="num">— / 1,530 / 1,521</td>
+      <td class="num">0, 1.6&times;</td>
+      <td class="num">0.779</td>
+      <td class="num">0.0% / +0.2%</td>
+      <td class="num">+0.13 bits</td>
+    </tr>
+    <tr>
+      <td><strong>Matched Weight Gaussian Null</strong></td>
+      <td class="num">11,008</td>
+      <td class="num">284 &rarr; 258</td>
+      <td class="num">214</td>
+      <td class="num">— / 1,415 / 1,337</td>
+      <td class="num">0, 1.4&times;</td>
+      <td class="num">0.787</td>
+      <td class="num">0.0%</td>
+      <td class="num">+0.07 bits</td>
+    </tr>
+    <tr>
+      <td><strong><code>Qwen2.5-3B</code> <code>L18</code> MLP-in Activations</strong></td>
+      <td class="num"><strong>65,536</strong></td>
+      <td class="num"><strong>10 &rarr; 13</strong></td>
+      <td class="num"><strong>13</strong></td>
+      <td class="num"><strong>94 / 1,063 / 68</strong></td>
+      <td class="num"><strong>12, 10.4&times;</strong></td>
+      <td class="num"><strong>0.143</strong> <em>(86% flat)</em></td>
+      <td class="num">Folded sheet</td>
+      <td class="num">+0.62 <em>(&approx; null)</em></td>
+    </tr>
+    <tr>
+      <td><strong>Matched Activation Gaussian Null</strong></td>
+      <td class="num">65,536</td>
+      <td class="num">108 &rarr; 88</td>
+      <td class="num">99</td>
+      <td class="num">93 / 1,044 / 67</td>
+      <td class="num">4, 3.0&times;</td>
+      <td class="num">0.480</td>
+      <td class="num">0.0%</td>
+      <td class="num">+0.63</td>
+    </tr>
+    <tr>
+      <td><strong><code>Qwen3.5-4B</code> <code>L16–L19</code> Activations</strong></td>
+      <td class="num"><strong>32,768</strong></td>
+      <td class="num"><strong>14.08</strong> (<code>L16</code>)</td>
+      <td class="num">—</td>
+      <td class="num"><strong>119–155 / ~1,070 / —</strong></td>
+      <td class="num"><strong>92.4%–98.5% spherical tangent writes</strong></td>
+      <td class="num">—</td>
+      <td class="num">Hermite <code>D=2</code> <code>R&sup2;=0.991</code></td>
+      <td class="num">—</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Table 2 isolates the robust empirical contrast: against its <strong>own</strong> second-order Gaussian null (which shares identical <code>k90 = 1,044</code> and <code>g@30dB = +0.63</code>), the live activation cloud collapses <code>8&times;–10&times;</code> in intrinsic dimension (<strong>10–13 vs. 88–108</strong>) and cuts 50-neighbor local linear reconstruction error more than three-fold (<strong>0.143 vs. 0.480</strong>). On <code>Qwen/Qwen3.5-4B</code>, <strong>92.41%</strong> of <code>L18</code> (<code>GatedDeltaNet</code>) and <strong>98.48%</strong> of <code>L19</code> (<code>FullAttention</code>) MLP outputs lie tangentially on &#x1D54A;<sup>2559</sup> while mean log-norm ln&Vert;<i>h<sub>&ell;</sub></i>&Vert; rises from &minus;0.37 (<code>L0</code>) to +4.20 (<code>L32</code>).</p>
+
+<h3>2.2 The Downstream Causal-Fisher Pullback Metric Across Six Cortical Depths</h3>
+
+<p>Let <i>p<sub>L</sub></i>(&middot; | <i>h<sub>&ell;</sub></i>) denote the terminal next-token distribution from layer-<i>&ell;</i> state <i>h<sub>&ell;</sub></i>. Expanding downstream KL divergence under <i>h<sub>&ell;</sub></i> &mapsto; <i>h<sub>&ell;</sub></i> + <i>&delta;</i> defines the <strong>Downstream Causal-Fisher Pullback Metric</strong> <i>G<sub>&ell;</sub></i>(<i>h<sub>&ell;</sub></i>):</p>
+
+<div class="eq-row">
+  <div class="eq-math">
+    <math display="block">
+      <mrow>
+        <msub><mi>D</mi><mtext>KL</mtext></msub><mo>(</mo><msub><mi>p</mi><mi>L</mi></msub><mo>(</mo><mo>&middot;</mo><mo>|</mo><msub><mi>h</mi><mi>&ell;</mi></msub><mo>)</mo><mspace width="3px"/><mo>&par;</mo><mspace width="3px"/><msub><mi>p</mi><mi>L</mi></msub><mo>(</mo><mo>&middot;</mo><mo>|</mo><msub><mi>h</mi><mi>&ell;</mi></msub><mo>+</mo><mi>&delta;</mi><mo>)</mo><mo>)</mo>
+        <mo>=</mo>
+        <mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>&delta;</mi><mo>&top;</mo></msup><msub><mi>G</mi><mi>&ell;</mi></msub><mo>(</mo><msub><mi>h</mi><mi>&ell;</mi></msub><mo>)</mo><mi>&delta;</mi>
+        <mo>+</mo><mi>&#x1D4AA;</mi><mo>(</mo><mo>&Vert;</mo><mi>&delta;</mi><msup><mo>&Vert;</mo><mn>3</mn></msup><mo>)</mo>
+      </mrow>
+    </math>
+  </div>
+  <div class="eq-tag">(5)</div>
+</div>
+
+<div class="eq-row">
+  <div class="eq-math">
+    <math display="block">
+      <mrow>
+        <msub><mi>G</mi><mi>&ell;</mi></msub><mo>(</mo><msub><mi>h</mi><mi>&ell;</mi></msub><mo>)</mo>
+        <mo>=</mo>
+        <msub><mi>&#x1D53C;</mi><mtext>context</mtext></msub><mo>[</mo>
+        <msub><mi>J</mi><mrow><mi>&ell;</mi><mo>&rarr;</mo><mi>L</mi></mrow></msub><mo>(</mo><msub><mi>h</mi><mi>&ell;</mi></msub><msup><mo>)</mo><mo>&top;</mo></msup>
+        <msub><mi>H</mi><mtext>KL</mtext></msub><mo>(</mo><msub><mi>h</mi><mi>L</mi></msub><mo>)</mo>
+        <msub><mi>J</mi><mrow><mi>&ell;</mi><mo>&rarr;</mo><mi>L</mi></mrow></msub><mo>(</mo><msub><mi>h</mi><mi>&ell;</mi></msub><mo>)</mo>
+        <mo>]</mo>
+        <mo>,</mo><mspace width="12px"/>
+        <msub><mi>J</mi><mrow><mi>&ell;</mi><mo>&rarr;</mo><mi>L</mi></mrow></msub><mo>=</mo><mfrac><mrow><mo>&part;</mo><msub><mi>h</mi><mi>L</mi></msub></mrow><mrow><mo>&part;</mo><msub><mi>h</mi><mi>&ell;</mi></msub></mrow></mfrac>
+        <mo>,</mo><mspace width="12px"/>
+        <msub><mi>H</mi><mtext>KL</mtext></msub><mo>(</mo><msub><mi>h</mi><mi>L</mi></msub><mo>)</mo><mo>=</mo><msubsup><mi>&nabla;</mi><msub><mi>h</mi><mi>L</mi></msub><mn>2</mn></msubsup><msub><mi>D</mi><mtext>KL</mtext></msub>
+      </mrow>
+    </math>
+  </div>
+  <div class="eq-tag">(6)</div>
+</div>
+
+<p>Estimated via <strong>218</strong> partial-forward Jacobian-Vector Product (<code>JVP</code>) probes over <strong>2,048</strong> calibration tokens across three <code>[GatedDeltaNet, FullAttention]</code> pairs (<code>L10/L11</code>, <code>L18/L19</code>, <code>L26/L27</code> in <code>Qwen/Qwen3.5-4B</code>), the full six-layer profile exhibits three distinct behaviors:</p>
+<ol>
+  <li><strong>Depth-dependent rank reshaping (not uniform contraction):</strong> At mid-depth (<code>L18, L19</code>), Causal-Fisher weighting contracts both <code>k50</code> and effective rank (<code>L18 erank: 647.7 &rarr; 444.8</code>, <code>k50: 147 &rarr; 119</code>; <code>L19 erank: 731.1 &rarr; 512.6</code>, <code>k50: 155 &rarr; 143</code>) and lifts rank-8 reduced-rank regression causal <i>R</i><sup>2</sup><sub><i>G</i></sub> by <strong>+9.9 to +12.2 percentage points</strong> (<code>0.188 &rarr; 0.287</code> on <code>L18</code>; <code>0.136 &rarr; 0.257</code> on <code>L19</code>). At early depth (<code>L10, L11</code>), <code>erank</code> decreases (<code>883.0 &rarr; 738.3</code>; <code>1072.6 &rarr; 952.4</code>) while <code>k50</code> expands (<code>220 &rarr; 493</code>; <code>257 &rarr; 621</code>). At late depth (<code>L26, L27</code>), Fisher weighting <strong>increases</strong> <code>erank</code> (<code>58.5 &rarr; 98.7</code> on <code>L26</code>; <code>221.2 &rarr; 294.9</code> on <code>L27</code>), offsetting extreme Euclidean concentration (<code>L26 Euclid k50 = 3</code>, <code>Fisher k50 = 5</code>).</li>
+  <li><strong>49&times; monotonic drop in unit-perturbation KL sensitivity:</strong> <code>mean_fisher_topk</code> falls monotonically across all six probed layers—<code>0.06178</code> (<code>L10</code>, <code>GDN</code>) &rarr; <code>0.05796</code> (<code>L11</code>, <code>Attn</code>) &rarr; <code>0.01563</code> (<code>L18</code>, <code>GDN</code>) &rarr; <code>0.00969</code> (<code>L19</code>, <code>Attn</code>) &rarr; <code>0.00191</code> (<code>L26</code>, <code>GDN</code>) &rarr; <code>0.00126</code> (<code>L27</code>, <code>Attn</code>)—a <strong>49&times;</strong> ratio between early <code>L10</code> and late <code>L27</code> as residual norm &Vert;<i>h<sub>&ell;</sub></i>&Vert; grows, while spherical tangent-to-radial KL sensitivity rises from <code>0.90–0.92&times;</code> (<code>L10/L11</code>) to <code>1.18&times;</code> (<code>L26/L27</code>).</li>
+  <li><strong>Paired <code>GDN</code> vs. <code>FullAttention</code> division of labor:</strong> Within each of the three measured pairs (<code>3/8</code> macro-blocks probed), the <code>FullAttention</code> MLP maintains higher effective rank than its preceding <code>GatedDeltaNet</code> MLP.</li>
+</ol>
+
+<h3>2.3 Coifman–Lafon (&alpha; = 1) Diffusion Harmonics</h3>
+
+<p>To prevent high-frequency syntactic traffic <i>p</i>(<i>x</i>) from dominating chart coordinates, <code>cm-ontology</code> applies a global linear metric pre-weighting <i>G&#x0304;</i><sup>1/2</sup> (using <code>L18</code>'s averaged Fisher matrix <code>fisher-L18.bin</code> by default; direct comparison on <code>L16</code> confirms spherical TwoNN <code>ID = 14.084</code> unweighted vs. <strong><code>14.122</code></strong> after <code>L18</code> Fisher pre-weighting, invariant within <code>+0.038</code>) and constructs Coifman and Lafon's (2006) <strong><i>&alpha;</i> = 1 right-density-normalized</strong> kernel over <i>N</i> = 3,072 stratified landmarks (<i>k</i><sub>nn</sub> = 24):</p>
+
+<div class="eq-row">
+  <div class="eq-math eq-compact">
+    <math display="block">
+      <mrow>
+        <msub><mi>K</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub>
+        <mo>=</mo>
+        <mtext>exp</mtext><mo>(</mo><mo>&minus;</mo><mfrac><mrow><mo>&Vert;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&minus;</mo><msub><mi>x</mi><mi>j</mi></msub><msubsup><mo>&Vert;</mo><mover><mi>G</mi><mo>&macr;</mo></mover><mn>2</mn></msubsup></mrow><mi>&varepsilon;</mi></mfrac><mo>)</mo>
+        <mo>,</mo><mspace width="10px"/>
+        <msub><mi>q</mi><mi>i</mi></msub><mo>=</mo><munderover><mo>&sum;</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><msub><mi>K</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub>
+        <mo>,</mo><mspace width="10px"/>
+        <msub><mover><mi>K</mi><mo>&tilde;</mo></mover><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>K</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mrow><msub><mi>q</mi><mi>i</mi></msub><msub><mi>q</mi><mi>j</mi></msub></mrow></mfrac>
+        <mo>,</mo><mspace width="10px"/>
+        <msub><mi>P</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mfrac><msub><mover><mi>K</mi><mo>&tilde;</mo></mover><mrow><mi>i</mi><mi>j</mi></mrow></msub><mrow><msubsup><mo>&sum;</mo><mrow><mi>m</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></msubsup><msub><mover><mi>K</mi><mo>&tilde;</mo></mover><mrow><mi>i</mi><mi>m</mi></mrow></msub></mrow></mfrac>
+      </mrow>
+    </math>
+  </div>
+  <div class="eq-tag">(7)</div>
+</div>
+
+<div class="eq-row">
+  <div class="eq-math">
+    <math display="block">
+      <mrow>
+        <msub><mi>&Delta;</mi><mover><mi>G</mi><mo>&macr;</mo></mover></msub><msub><mi>&psi;</mi><mi>k</mi></msub><mo>(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>)</mo>
+        <mo>:=</mo>
+        <mfrac><mn>1</mn><mi>&varepsilon;</mi></mfrac>
+        <mo>(</mo><msub><mi>&psi;</mi><mi>k</mi></msub><mo>(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>)</mo><mo>&minus;</mo><munderover><mo>&sum;</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><msub><mi>P</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>&psi;</mi><mi>k</mi></msub><mo>(</mo><msub><mi>x</mi><mi>j</mi></msub><mo>)</mo><mo>)</mo>
+        <mspace width="6px"/><mover><mo>&rarr;</mo><mrow><mi>&varepsilon;</mi><mo>&rarr;</mo><mn>0</mn><mo>,</mo><mspace width="2px"/><mi>N</mi><mo>&rarr;</mo><mi>&infin;</mi></mrow></mover><mspace width="6px"/>
+        <msub><mi>&Delta;</mi><mrow><mi>&#x2133;</mi><mo>,</mo><mover><mi>G</mi><mo>&macr;</mo></mover></mrow></msub><msub><mi>&psi;</mi><mi>k</mi></msub><mo>(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>)</mo>
+        <mo>=</mo><msub><mi>&lambda;</mi><mi>k</mi></msub><msub><mi>&psi;</mi><mi>k</mi></msub><mo>(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>)</mo>
+      </mrow>
+    </math>
+  </div>
+  <div class="eq-tag">(8)</div>
+</div>
+
+<p>Because <i>G&#x0304;</i> is a single state-averaged matrix, all manifold curvature in the extracted atlas arises from the nonlinear embedding of the activation cloud captured by the diffusion operator rather than a point-varying metric tensor <i>G<sub>&ell;</sub></i>(<i>h<sub>&ell;</sub></i>). Empirically, embedding into (<i>&psi;</i><sub>1</sub>, <i>&psi;</i><sub>2</sub>, <i>&psi;</i><sub>3</sub>) lifts <i>k</i> = 24 neighborhood preservation from <strong>9.71%</strong> (3D PCA, <code>Stress-1 = 0.348</code>) to <strong>19.31%</strong>, and Geodesic SMACOF 3D refinement reaches <strong>20.63%</strong> (<code>Stress-1 = 0.258</code>).</p>
+
+<h3>2.4 Multi-Seed Partition Stability (<code>k = 8..32</code>), Seam Nulls, and the Isotropic Scale Check</h3>
+
+<p>In <code>cm-ontology</code>, landmarks are partitioned in 12 diffusion-weighted coordinates <i>z<sub>i</sub></i> = (<i>e</i><sup>&minus;<i>&lambda;<sub>k</sub></i></sup><i>&psi;<sub>k</sub></i>(<i>x<sub>i</sub></i>))<sub><i>k</i>=1</sub><sup>12</sup> using <code>k-means++</code> at the default setting <code>--init-sheets 16</code> (<code>seed = 0xCA1C_01E7</code>, 8 restarts), followed by a greedy <strong>merge-only</strong> pass over graph-adjacent clusters (conductance &ge; 0.25, <i>n<sub>c</sub></i> &ge; 8) scored by a 12-D rank-4 linear-vs-quadratic Bayesian Information Criterion (<code>sheet_mdl_cost_12d</code>, where <i>D</i> = 12, <i>R</i> = 4, <i>N</i><sub>feat</sub> = 15, <i>N</i><sub>&perp;</sub> = 8):</p>
+
+<div class="eq-row">
+  <div class="eq-math eq-compact">
+    <math display="block">
+      <mrow>
+        <msub><mtext>BIC</mtext><mtext>12D</mtext></msub><mo>(</mo><mi>c</mi><mo>)</mo>
+        <mo>=</mo>
+        <mtext>min</mtext><mo>{</mo>
+        <mi>m</mi><msub><mi>N</mi><mo>&perp;</mo></msub><mtext>ln</mtext><mfrac><msubsup><mi>&sigma;</mi><mrow><mtext>lin</mtext><mo>,</mo><mo>&perp;</mo></mrow><mn>2</mn></msubsup><msub><mi>N</mi><mo>&perp;</mo></msub></mfrac>
+        <mo>+</mo><mo>(</mo><mi>R</mi><msub><mi>N</mi><mo>&perp;</mo></msub><mo>+</mo><mi>D</mi><mo>)</mo><mtext>ln</mtext><mspace width="2px"/><mi>m</mi>
+        <mo>,</mo><mspace width="8px"/>
+        <mi>m</mi><msub><mi>N</mi><mo>&perp;</mo></msub><mtext>ln</mtext><mfrac><msubsup><mi>&sigma;</mi><mrow><mtext>quad</mtext><mo>,</mo><mo>&perp;</mo></mrow><mn>2</mn></msubsup><msub><mi>N</mi><mo>&perp;</mo></msub></mfrac>
+        <mo>+</mo><mo>(</mo><mi>R</mi><msub><mi>N</mi><mo>&perp;</mo></msub><mo>+</mo><mi>D</mi><mo>+</mo><mo>(</mo><msub><mi>N</mi><mtext>feat</mtext></msub><mo>&minus;</mo><mn>1</mn><mo>&minus;</mo><mi>R</mi><mo>)</mo><msub><mi>N</mi><mo>&perp;</mo></msub><mo>)</mo><mtext>ln</mtext><mspace width="2px"/><mi>m</mi>
+        <mo>}</mo>
+      </mrow>
+    </math>
+  </div>
+  <div class="eq-tag">(9)</div>
+</div>
+
+<p>To test sensitivity to initialization and split/merge rules (<code>cm-ontology-calibration</code>), we ran a 10-seed sweep across <i>k</i> &isin; {8, 12, 16, 20, 24, 28, 32} (<code>45</code> seed pairs per level):</p>
+<ul>
+  <li><strong>Reproducible macro-chart plateau (<code>k = 12..28</code>):</strong> Cross-seed Adjusted Rand Index rises from <code>0.429 &plusmn; 0.168</code> at <code>k = 8</code> into a stable plateau across <strong><code>k = 12..28</code></strong>—<strong><code>0.753 &plusmn; 0.107</code></strong> (<code>k = 12</code>), <strong><code>0.719 &plusmn; 0.119</code></strong> (<code>k = 16</code>), peaking at <strong><code>0.794 &plusmn; 0.080</code></strong> (<code>k = 20</code>), <strong><code>0.754 &plusmn; 0.082</code></strong> (<code>k = 24</code>), and <strong><code>0.741 &plusmn; 0.099</code></strong> (<code>k = 28</code>)—before declining to <code>0.677 &plusmn; 0.092</code> at <code>k = 32</code>.</li>
+  <li><strong>12-D scalar-variance BIC vs. ambient Grassmannian billing:</strong> Merge-only 12-D BIC (<code>Eq. 9</code>) accepts <code>~0</code> merges across all <i>k</i> &isin; [8, 32] (<code>K_final = 8.0, 12.0, 16.0, 20.0, 23.9, 28.0, 31.8</code>). Enabling unrestricted 12-D split moves (<i>m</i> &ge; 16) fragments continuous manifold curvature down to the leaf-size floor (<code>K_final = 71.4–85.5</code>, lowering cross-seed <code>ARI</code> to <code>0.319–0.482</code>), whereas scoring the <strong>ambient 48-D Grassmannian frame penalty on Gr(5, 48) (<code>263</code> parameters/chart)</strong> penalizes over-splitting (<code>&Delta;BIC_48D</code> turning unfavorable from <code>&minus;3,507</code> at <code>K &approx; 71.4</code> to <code>+1,611</code> at <code>K &approx; 76.7</code> and <code>+10,903</code> at <code>K &approx; 85.5</code>). Thus <code>k = 16</code> sits inside a reproducible <code>k = 12..28</code> macro-chart regime (<code>peak k = 20</code>), while intrinsic chart-count selection requires ambient Grassmannian billing rather than 12-D scalar-variance BIC alone.</li>
+</ul>
+
+<div class="table-caption">Table 3 &middot; Measured 16-Cluster Diffusion Partition of <code>Qwen/Qwen3.5-4B</code> (<code>3,072</code> Landmarks from <code>17</code> Training Docs; Corpus Base Entropy <code>1.19 bits</code>)</div>
+<table class="dense-table">
+  <thead>
+    <tr>
+      <th class="num">Cluster</th>
+      <th class="num"><i>n<sub>c</sub></i> (Share)</th>
+      <th class="num">Local <code>ID</code></th>
+      <th class="num">Quad Gain <i>&kappa;</i><sub>quad</sub></th>
+      <th class="num">Mean <i>V&#x0304;</i><sub>depth</sub></th>
+      <th class="num">Circ. (<code>Raw / Norm.</code>)</th>
+      <th class="num">Doc Entropy <i>H</i></th>
+      <th>Recorded Differential <code>L32</code> Promoted Tokens &amp; Representative Medoid Context</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td class="num"><strong><code>S0</code></strong></td><td class="num">762 (24.8%)</td><td class="num">6.60</td><td class="num"><strong>0.317</strong></td><td class="num">+0.383</td><td class="num">0.347 / 0.114</td><td class="num">1.045</td><td><code>usize, Some, Positive, (DataType, Nullable</code> &middot; <code>Vec&lt;(String, &laquo;String&raquo;)&gt;</code></td></tr>
+    <tr><td class="num"><strong><code>S1</code></strong></td><td class="num">499 (16.2%)</td><td class="num">11.78</td><td class="num">0.164</td><td class="num">+0.332</td><td class="num">0.256 / 0.111</td><td class="num">1.223</td><td><code>_data, _in, _re, _mode, _set, _state</code> &middot; <code>pub struct Synthetic&laquo;Pointer&raquo;</code></td></tr>
+    <tr><td class="num"><strong><code>S2</code></strong></td><td class="num">413 (13.4%)</td><td class="num"><strong>14.39</strong></td><td class="num">0.173</td><td class="num">+0.285</td><td class="num">0.263 / 0.106</td><td class="num"><strong>1.617</strong></td><td><code>one, live, place, user, separate, higher</code> &middot; <code>tools to &laquo;read&raquo; the manual</code></td></tr>
+    <tr><td class="num"><strong><code>S3</code></strong></td><td class="num">343 (11.2%)</td><td class="num">5.74</td><td class="num">0.241</td><td class="num">+0.173</td><td class="num">0.327 / 0.112</td><td class="num">1.061</td><td><code>Ok, dbg, Err, println, unwrap, writeln</code> &middot; <code>let mut chord = Chord { &laquo;&raquo; ctrl:</code></td></tr>
+    <tr><td class="num"><strong><code>S4</code></strong></td><td class="num">240 (7.8%)</td><td class="num">8.77</td><td class="num">0.144</td><td class="num">+0.315</td><td class="num">0.394 / 0.128</td><td class="num">0.746</td><td><code>.index, .limit, .data, .borrow, .result</code> &middot; <code>inspect::body&laquo;(world&raquo;, args</code></td></tr>
+    <tr><td class="num"><strong><code>S5</code></strong></td><td class="num">176 (5.7%)</td><td class="num">8.14</td><td class="num">0.224</td><td class="num">&minus;0.157</td><td class="num">0.474 / 0.131</td><td class="num">1.030</td><td><code>&lt;/think&gt;, }else, &lt;/tool_response&gt;, &lt;think&gt;, #endif</code> &middot; <code>length() &lt; 1e-6);&laquo;&crarr;&raquo; assert</code></td></tr>
+    <tr><td class="num"><strong><code>S6</code></strong></td><td class="num">164 (5.3%)</td><td class="num">12.60</td><td class="num">0.206</td><td class="num">&minus;0.264</td><td class="num">0.886 / <strong>0.216</strong></td><td class="num">1.230</td><td><code>&lt;think&gt;, divulgado, stdint, &lt;|im_start|&gt;</code> &middot; <code>Err(f) =&gt; Now&laquo;(&raquo;Err(f</code></td></tr>
+    <tr><td class="num"><strong><code>S7</code></strong></td><td class="num">91 (3.0%)</td><td class="num">9.64</td><td class="num"><strong>0.055</strong></td><td class="num">+0.381</td><td class="num">0.509 / 0.131</td><td class="num">1.025</td><td><code>MPI, kHz, dB, .jpg, Hz, CHF, /lg, mA</code> &middot; <code>azimuth +36.532&laquo;7&raquo;.</code></td></tr>
+    <tr><td class="num"><strong><code>S8</code></strong></td><td class="num">81 (2.6%)</td><td class="num">9.50</td><td class="num">0.091</td><td class="num">&minus;1.348</td><td class="num">0.915 / 0.195</td><td class="num">1.095</td><td><code>See, Used, These, Unlike, Uses, We</code> &middot; <code>tumbles over the poles&laquo;.&raquo; &crarr; pub</code></td></tr>
+    <tr><td class="num"><strong><code>S9</code></strong></td><td class="num">65 (2.1%)</td><td class="num">6.24</td><td class="num"><strong>0.031</strong></td><td class="num">&minus;2.205</td><td class="num">0.522 / 0.122</td><td class="num">1.134</td><td><code>Array, String, Option, Standard, Match</code> &middot; <code>name, chord&laquo;:&raquo; chord_text</code></td></tr>
+    <tr><td class="num"><strong><code>S10</code></strong></td><td class="num">56 (1.8%)</td><td class="num">11.91</td><td class="num">0.068</td><td class="num">&minus;0.517</td><td class="num">0.601 / 0.134</td><td class="num">0.761</td><td><code>let, convainc, &lt;|fim_middle|&gt;, &lt;|fim_suffix|&gt;</code> &middot; <code>.clamp(MIN, MAX&laquo;);&raquo;</code></td></tr>
+    <tr><td class="num"><strong><code>S11</code></strong></td><td class="num">42 (1.4%)</td><td class="num">8.55</td><td class="num">0.044</td><td class="num">&minus;3.146</td><td class="num"><strong>1.732 / 0.363</strong></td><td class="num">1.087</td><td><code>&lt;think&gt;, abeth, usr, assistant</code> &middot; <code>rotation * Vec3&laquo;::&raquo;X;</code></td></tr>
+    <tr><td class="num"><strong><code>S12</code></strong></td><td class="num">37 (1.2%)</td><td class="num">7.01</td><td class="num">0.091</td><td class="num">&minus;0.135</td><td class="num"><strong>0.134 / 0.060</strong></td><td class="num">0.703</td><td><code>result, mut, res, obj, objs, ret, len</code> &middot; <code>f64::max); &crarr; &laquo;let&raquo; ok =</code></td></tr>
+    <tr><td class="num"><strong><code>S13</code></strong></td><td class="num">36 (1.2%)</td><td class="num">2.02</td><td class="num">0.085</td><td class="num">&minus;0.051</td><td class="num">0.739 / 0.114</td><td class="num">1.194</td><td><code>_eg, ecs, _ec, derive, pre, color</code> &middot; <code>use bevy::pre&laquo;lude&raquo;::*;</code></td></tr>
+    <tr><td class="num"><strong><code>S14</code></strong></td><td class="num">35 (1.1%)</td><td class="num">4.92</td><td class="num">0.094</td><td class="num">&minus;2.966</td><td class="num">0.845 / 0.133</td><td class="num">1.239</td><td><code>Create, Don, Creates, Run, We, Construct</code> &middot; <code>measured numbers &laquo;//!&raquo;</code></td></tr>
+    <tr><td class="num"><strong><code>S15</code></strong></td><td class="num">32 (1.0%)</td><td class="num">4.49</td><td class="num">0.052</td><td class="num"><strong>&minus;4.690</strong></td><td class="num">0.434 / 0.113</td><td class="num">0.544</td><td><code>let, #pragma, &lt;/think&gt;, #if, #ifdef, loop</code> &middot; <code>if per.len() == 1 {&laquo;&crarr;&raquo;</code></td></tr>
+  </tbody>
+</table>
+
+<p><strong>Three methodological clarifications on Table 3:</strong></p>
+<ol>
+  <li><strong>Estimator definitions:</strong> <i>&kappa;</i><sub>quad</sub> = &radic;(max(<i>R</i><sup>2</sup><sub>quad</sub> &minus; <i>R</i><sup>2</sup><sub>lin</sub>, 0)) measures normalized quadratic-over-linear residual variance explained in 12-D diffusion coordinates (a proxy for local sheet bending, not an ambient second fundamental form norm &Vert;II<sub><i>c</i></sub>&Vert;<sub><i>F</i></sub>). <code>Norm.</code> circulation divides each 2-simplex curl |<i>d</i><sub>1</sub><i>&omega;</i>| by its 12-D triangle perimeter (&sect;3.1). Promoted tokens come from a differential <code>L32</code> logit lens on each cluster mean, whereas medoid contexts show actual member token positions.</li>
+  <li><strong>Corpus composition and <code>S2</code> entropy:</strong> The <code>3,072</code> landmarks come from <code>64</code> chunks of <code>512</code> tokens across <code>17</code> local engineering documents classified by keyword heuristics into <code>43</code> Rust/Systems chunks (<code>2,064</code> landmarks), <code>17</code> Prose chunks (<code>816</code>), <code>3</code> CAD/3D chunks (<code>144</code>), and <code>1</code> Math chunk (<code>48</code>), giving a corpus base entropy of <strong>1.19 bits</strong> (4-class ceiling <code>2.00</code> bits). <code>S2</code> (<code>1.617</code> bits, crossing a hardcoded <code>1.55</code>-bit tag) promotes general English relational words (<code>one, live, place, user, separate</code>) shared across prose comments and code documentation; broader multi-domain claims require balanced corpora (&ge; 30 chunks/domain).</li>
+  <li><strong>Pooled-permutation and isotropic scale checks on seam principal angles (<code>54.03&deg;–84.42&deg;</code>):</strong> For the top <strong>28</strong> conductance-weighted cluster pairs (<i>w</i> &ge; 0.6), <code>cm-ontology</code> fits top-5 PCA frames <i>E<sub>a</sub></i>, <i>E<sub>b</sub></i> &isin; St(48, 5) inside a 48-D whitened chart (<code>K_CHART = 48</code>) and reports the mean principal angle <i>&theta;&#x0304;<sub>ab</sub></i> = (1/5)&sum;<sub><i>r</i>=1</sub><sup>5</sup> arccos(<i>&sigma;<sub>r</sub></i>(<i>E<sub>a</sub></i><sup>&top;</sup><i>E<sub>b</sub></i>)). Within-sheet split-half 5-frame self-angles (<code>200</code> draws) span <code>23.90&deg;–38.94&deg;</code> across large sheets <code>S0–S5</code> (<code>23.90&deg;</code> on <code>S3</code>, <code>36.84&deg;</code> on <code>S0</code>) and <code>38.58&deg;–53.93&deg;</code> across smaller <code>S6–S15</code>. Under a <strong>500-draw size-matched pooled-cluster permutation null</strong> (randomly partitioning <i>a</i> &cup; <i>b</i> into subsets of exact sizes (<i>n<sub>a</sub></i>, <i>n<sub>b</sub></i>)), pooled same-sheet null means span <strong><code>30.94&deg;–53.92&deg;</code></strong>, and <strong>all <code>28 / 28</code> observed seams (<code>54.03&deg;–84.42&deg;</code>, 200-draw document-chunk bootstrap <code>SE = 0.80&deg;–3.29&deg;</code>) exceed their size-matched pooled null at <i>p</i> &le; 0.004</strong> (<code>27/28</code> at <i>p</i> = 0.0020 with <code>0/500</code> null draws &ge; observed; <code>S6&harr;S11</code> <code>54.03&deg; &plusmn; 3.29&deg;</code> vs. <code>41.96&deg; &plusmn; 3.61&deg;</code> pooled null at <i>p</i> = 0.0040). Relative to <strong>independent isotropic</strong> 5-frames in &#x211D;<sup>48</sup> (&#x1D53C;[cos<sup>2</sup><i>&theta;</i>] = 5/48, Jensen bound <code>71.17&deg;</code>; <code>100,000</code>-pair Monte Carlo <strong><code>73.98&deg; &plusmn; 2.36&deg;</code></strong>, 95% <strong><code>[69.19&deg;, 78.40&deg;]</code></strong>, replicated in Rust at <code>74.00&deg; &plusmn; 2.36&deg;</code>), <strong><code>25/28</code></strong> macro-seams rotate to near-ambient orthogonality (e.g., <code>S1&harr;S3</code> <code>84.42&deg; &plusmn; 0.80&deg;</code>), whereas <strong><code>3/28</code></strong> lie significantly below isotropic chance at <i>p</i> &lt; 0.01 (<code>S6&harr;S11</code> <strong>54.03&deg;</strong>, <i>p</i><sub>iso</sub> = 5.0 &times; 10<sup>&minus;5</sup>; <code>S5&harr;S10</code> <strong>66.15&deg;</strong>, <i>p</i><sub>iso</sub> = 0.0011; <code>S2&harr;S14</code> <strong>67.75&deg;</strong>, <i>p</i><sub>iso</sub> = 0.0064), demonstrating shared tangent structure alongside statistically significant inter-chart bending.</li>
+</ol>
+
+<h3>2.5 Within-Model Cross-Layer Alignment vs. Cross-Model Objectivity</h3>
+
+<p>Under exact RMS normalization RMS(<i>x</i>) = <i>x</i> / &radic;((1/<i>d</i>)&Vert;<i>x</i>&Vert;<sub>2</sub><sup>2</sup>), a linear operator <i>M</i> satisfies RMS(<i>Mx</i>) = <i>R</i> RMS(<i>x</i>) for all <i>x</i> &ne; 0 whenever <i>M</i> = <i>cR</i> (<i>c</i> &gt; 0, <i>R</i> &isin; <i>O</i>(<i>d</i>)), and <strong>commutes literally</strong> (RMS(<i>Mx</i>) = <i>M</i> RMS(<i>x</i>)) if and only if <i>c</i> = 1 (<i>M</i> &isin; <i>O</i>(<i>d</i>), with scale quotiented onto the ray bundle &#x1D54A;<sup><i>d</i>&minus;1</sup> &times; &#x211D;<sub>+</sub>). After removing per-channel RMSNorm gains (1 + <i>&gamma;<sub>&ell;</sub></i>) and whitening into Euclidean chart coordinates <i>H&#x0303;<sub>&ell;</sub></i> = <i>C<sub>&ell;</sub></i><sup>&minus;1/2</sup><i>H<sub>&ell;</sub></i>, Orthogonal Procrustes alignment:</p>
+
+<div class="eq-row">
+  <div class="eq-math">
+    <math display="block">
+      <mrow>
+        <msubsup><mi>R</mi><mrow><mi>&ell;</mi><mo>&harr;</mo><msup><mi>&ell;</mi><mo>&prime;</mo></msup></mrow><mo>*</mo></msubsup>
+        <mo>=</mo>
+        <munder><mtext>arg min</mtext><mrow><mi>R</mi><mo>&isin;</mo><mi>O</mi><mo>(</mo><mi>k</mi><mo>)</mo></mrow></munder>
+        <mo>&Vert;</mo><msub><mover><mi>H</mi><mo>&tilde;</mo></mover><msup><mi>&ell;</mi><mo>&prime;</mo></msup></msub><mo>&minus;</mo><mi>R</mi><msub><mover><mi>H</mi><mo>&tilde;</mo></mover><mi>&ell;</mi></msub><msubsup><mo>&Vert;</mo><mi>F</mi><mn>2</mn></msubsup>
+        <mo>=</mo>
+        <msub><mi>U</mi><mtext>svd</mtext></msub><msubsup><mi>V</mi><mtext>svd</mtext><mo>&top;</mo></msubsup>
+      </mrow>
+    </math>
+  </div>
+  <div class="eq-tag">(10)</div>
+</div>
+
+<p>yields held-out <strong>within-model</strong> cosines of <strong>0.926</strong> (<code>L10&harr;L11</code>), <strong>0.905</strong> (<code>L18&harr;L19</code>), <strong>0.953</strong> (<code>L26&harr;L27</code>), and <strong>0.671–0.800</strong> across 17 layers of <code>Qwen/Qwen3.5-4B</code>, while degree-3 4-layer macro-block polynomial flow maps reach held-out <strong><i>R</i><sup>2</sup> = 0.842–0.957</strong> across <code>L4..L32</code>. Because adjacent residual layers share skip connections, high adjacent-layer alignment within one network is expected; <strong>cross-mind ontological objectivity</strong>—agreement up to <i>O</i>(<i>k</i>) across independently trained architectures (<code>Qwen</code>, <code>Llama</code>, <code>Gemma</code>), motivated externally by Murphy and Brostow (2026) and Wang, Baker, Gordon, and Murfet (2025)—remains the pre-registered hypothesis tested directly by Experiment <code>E1</code>.</p>
+
+<h2>3. <em>Calculemus</em> on Thought Flow: Depth Measurement vs. Proposed Episode Extension</h2>
+
+<figure>
+<svg viewBox="0 0 820 392" width="820" height="392" xmlns="http://www.w3.org/2000/svg" style="font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Liberation Sans', 'DejaVu Sans', 'Cambria Math', sans-serif;">
+  <rect width="820" height="392" rx="10" fill="#ffffff"/>
+  <defs>
+    <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2573d9"/>
+    </marker>
+  </defs>
+
+  <text x="18" y="23" font-size="11.0" font-weight="700" fill="#17191c">Measured Qwen3.5-4B Diffusion Atlas Calibration &amp; 3-Way Simplicial Hodge Split (N = 32,768 States, 3,072 Landmarks)</text>
+
+  <!-- Left Panel: 16-Cluster Atlas -->
+  <rect x="16" y="36" width="402" height="340" rx="9" fill="#f8fafc" stroke="#cfd6df" stroke-width="1.3"/>
+  <text x="30" y="56" font-size="9.7" font-weight="700" fill="#17191c">A &#x00B7; Macro-Chart Stability (k = 12..28 ARI 0.72&#x2013;0.79; Peak k = 20)</text>
+  <text x="30" y="71" font-size="8.1" fill="#525a65">L16 TwoNN ID: 14.08 unwt / 14.12 Fisher &#x00B7; Geodesic 3D Stress-1: 0.348 &#x2192; 0.258</text>
+
+  <polygon points="44,128 184,96 208,182 72,204" fill="#eef5ff" stroke="#2573d9" stroke-width="1.6"/>
+  <text x="122" y="136" font-size="8.8" font-weight="700" text-anchor="middle" fill="#154c99">S7 &#x00B7; Units &amp; Suffixes (n=91)</text>
+  <text x="122" y="150" font-size="7.9" text-anchor="middle" fill="#2b5797">MPI / kHz / dB / .jpg / CHF</text>
+  <text x="122" y="163" font-size="7.8" text-anchor="middle" fill="#2b5797">Low quad gain: &#x03BA;<tspan baseline-shift="sub" font-size="74%">quad</tspan> = 0.055</text>
+  <text x="122" y="176" font-size="7.8" text-anchor="middle" fill="#2b5797">Mean V = +0.38</text>
+
+  <polygon points="184,96 382,112 364,202 208,182" fill="#edfcf9" stroke="#0f766e" stroke-width="1.6"/>
+  <text x="288" y="134" font-size="8.8" font-weight="700" text-anchor="middle" fill="#0f5132">S2 &#x00B7; Cross-Doc Content (n=413)</text>
+  <text x="288" y="148" font-size="7.9" text-anchor="middle" fill="#0f5132">one / live / place / user / separate</text>
+  <text x="288" y="161" font-size="7.8" text-anchor="middle" fill="#0f5132">H = 1.62 bits (corpus base 1.19)</text>
+  <text x="288" y="174" font-size="7.8" text-anchor="middle" fill="#0f5132">Local ID = 14.39, &#x03BA;<tspan baseline-shift="sub" font-size="74%">quad</tspan> = 0.173</text>
+
+  <polygon points="72,204 208,182 224,288 58,298" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="142" y="228" font-size="8.8" font-weight="700" text-anchor="middle" fill="#1e293b">S0 (n=762) &amp; S3 (n=343)</text>
+  <text x="142" y="242" font-size="7.9" text-anchor="middle" fill="#475569">usize/Some &#x00B7; Ok/dbg/Err</text>
+  <text x="142" y="255" font-size="7.8" text-anchor="middle" fill="#475569">High &#x03BA;<tspan baseline-shift="sub" font-size="74%">quad</tspan> = 0.317 / 0.241</text>
+  <text x="142" y="268" font-size="7.8" text-anchor="middle" fill="#475569">Split-half self-angles: 36.8&#x00B0; / 23.9&#x00B0;</text>
+
+  <polygon points="208,182 364,202 388,302 224,288" fill="#fef9ec" stroke="#d97706" stroke-width="1.6"/>
+  <text x="298" y="226" font-size="8.8" font-weight="700" text-anchor="middle" fill="#744210">S6 (n=164) &amp; S11 (n=42)</text>
+  <text x="298" y="240" font-size="7.9" text-anchor="middle" fill="#744210">&lt;think&gt; &amp; scope boundaries</text>
+  <text x="298" y="253" font-size="7.8" text-anchor="middle" fill="#744210">S6&#x2194;S11: 54.0&#x00B0; &gt; 42.0&#x00B0; perm (p=0.004)</text>
+  <text x="298" y="266" font-size="7.8" text-anchor="middle" fill="#744210">#1/#2 norm. curl: 0.216 / 0.363</text>
+
+  <line x1="184" y1="96" x2="208" y2="182" stroke="#64748b" stroke-width="2.0" stroke-dasharray="4,2"/>
+  <line x1="72" y1="204" x2="364" y2="202" stroke="#64748b" stroke-width="2.0" stroke-dasharray="4,2"/>
+  <line x1="208" y1="182" x2="224" y2="288" stroke="#c53030" stroke-width="2.2" stroke-dasharray="4,2"/>
+
+  <rect x="30" y="310" width="374" height="54" rx="6" fill="#edfcf9" stroke="#8ce0cf" stroke-width="1.1"/>
+  <text x="217" y="326" font-size="8.1" font-weight="700" text-anchor="middle" fill="#0f5132">28 / 28 Seams Clear Size-Matched Pooled-Perm Null (p &#x2264; 0.004)</text>
+  <text x="217" y="340" font-size="7.7" text-anchor="middle" fill="#1f2937">Observed 54.0&#x00B0;&#x2013;84.4&#x00B0; (chunk SE 0.8&#x00B0;&#x2013;3.3&#x00B0;) vs. pooled null 30.9&#x00B0;&#x2013;53.9&#x00B0;;</text>
+  <text x="217" y="353" font-size="7.7" text-anchor="middle" fill="#1f2937">25 seams near R<tspan baseline-shift="super" font-size="72%">48</tspan> orthogonality (74.0&#x00B0;), 3 show shared alignment (p &lt; 0.01).</text>
+
+  <!-- Right Panel: 3-Way Depth Flow Decomposition -->
+  <rect x="434" y="36" width="370" height="340" rx="9" fill="#f8fafc" stroke="#cfd6df" stroke-width="1.3"/>
+  <text x="448" y="56" font-size="9.7" font-weight="700" fill="#17191c">B &#x00B7; Exact 3-Way Hodge Split (49,607 Edges, 157,504 Triangles)</text>
+  <text x="448" y="71" font-size="8.1" fill="#525a65">&#x03C9; = +d<tspan baseline-shift="sub" font-size="74%">0</tspan>V + &#x03B4;<tspan baseline-shift="sub" font-size="74%">2</tspan>&#x03A8; + &#x03C9;<tspan baseline-shift="sub" font-size="74%">harm</tspan> across L8 &#x2192; L28 in L16 coordinates</text>
+
+  <rect x="452" y="88" width="121" height="28" rx="5" fill="#2573d9"/>
+  <text x="512" y="106" font-size="8.3" font-weight="700" text-anchor="middle" fill="#ffffff">36.3% +d<tspan baseline-shift="sub" font-size="72%">0</tspan>V</text>
+  <rect x="575" y="88" width="186" height="28" rx="5" fill="#d97706"/>
+  <text x="668" y="106" font-size="8.3" font-weight="700" text-anchor="middle" fill="#ffffff">58.1% Co-Exact Curl &#x03B4;<tspan baseline-shift="sub" font-size="72%">2</tspan>&#x03A8;</text>
+  <rect x="763" y="88" width="25" height="28" rx="4" fill="#6d28d9"/>
+  <text x="775" y="106" font-size="7.4" font-weight="700" text-anchor="middle" fill="#ffffff">5.5%</text>
+
+  <rect x="452" y="128" width="336" height="110" rx="7" fill="#ffffff" stroke="#bdd5fa" stroke-width="1.3"/>
+  <text x="466" y="146" font-size="9.0" font-weight="700" fill="#154c99">1. Exact Potential Climb (+36.33%) &amp; 1,000-Draw Graph Nulls</text>
+  <text x="466" y="162" font-size="8.0" fill="#3d434c">&#x2022; Climbs from branch entries (S15: &#x2212;6.34) to return/unit sinks (+1.18).</text>
+  <text x="466" y="177" font-size="8.0" fill="#154c99" font-weight="600">&#x2022; Node-shuffle null: 12.09% &#x00B1; 0.73% (+33.2 SD above noise, p=0.001).</text>
+  <text x="466" y="192" font-size="8.0" fill="#154c99">&#x2022; Random 12-D linear map: 85.19% &#x00B1; 6.63%; random O(12) layer</text>
+  <text x="466" y="206" font-size="8.0" fill="#154c99">  rotation: 91.72% &#x00B1; 1.10% (Procrustes cancels trivial linear drift).</text>
+  <line x1="472" y1="224" x2="764" y2="224" stroke="#2573d9" stroke-width="1.5" marker-end="url(#arr2)"/>
+
+  <rect x="452" y="248" width="336" height="114" rx="7" fill="#ffffff" stroke="#f6ad55" stroke-width="1.3"/>
+  <text x="466" y="266" font-size="9.0" font-weight="700" fill="#744210">2. Co-Exact Curl (58.14%) + Harmonic Cycles (5.54%)</text>
+  <text x="466" y="282" font-size="8.0" fill="#3d434c">&#x2022; 4.3&#x00D7;&#x2013;7.7&#x00D7; higher non-gradient share (63.67%) than random linear</text>
+  <text x="466" y="296" font-size="8.0" fill="#3d434c">  or randomly rotated cross-layer flows (p = 0.001).</text>
+  <text x="466" y="311" font-size="8.0" fill="#744210" font-weight="600">&#x2022; Perimeter normalization cuts size bias (r<tspan baseline-shift="sub" font-size="74%">s</tspan>: &#x2212;0.48 &#x2192; &#x2212;0.22)</text>
+  <text x="466" y="325" font-size="8.0" fill="#744210">  while S11 (0.363) &amp; S6 (0.216) remain #1/#2 vorticity hubs.</text>
+  <text x="466" y="340" font-size="8.0" fill="#6d28d9">&#x2022; Multi-turn episode extension &#x03C4; (§3.2, §5) remains proposed (E5).</text>
+</svg>
+<figcaption><strong>Figure 2 &middot; (<code>A</code>)</strong> Multi-seed diffusion partition stability (<code>k = 12..28</code> <code>ARI = 0.72–0.79</code>, peaking at <code>k = 20</code> <code>ARI = 0.794</code>) and 500-draw size-matched pooled-permutation seam calibration (<code>28/28</code> seams clear same-sheet sampling noise at <i>p</i> &le; 0.004; <code>25/28</code> near <code>74.0&deg;</code> &#x211D;<sup>48</sup> orthogonality, <code>3/28</code> showing shared alignment at <i>p</i> &lt; 0.01). <strong>(<code>B</code>)</strong> Exact 3-way simplicial Hodge decomposition (<code>L8 &rarr; L28</code> on <code>49,607</code> edges &amp; <code>157,504</code> triangles): <code>36.33%</code> exact potential climb (+<i>d</i><sub>0</sub><i>V</i><sub>depth</sub>, <code>+33.2 SD</code> above node-shuffle noise), <code>58.14%</code> co-exact 2-simplex curl (<i>&delta;</i><sub>2</sub><sup>(<i>W</i>)</sup>&Psi;), and <code>5.54%</code> harmonic cohomology (<i>&omega;</i><sub>harm</sub>).</figcaption>
+</figure>
+
+<h3>3.1 Measured 3-Way Simplicial Hodge Decomposition (<code>L8 &rarr; L28</code>)</h3>
+
+<p>Let <i>&psi;</i><sub>12</sub><sup>(<i>&ell;</i>)</sup>(<i>x<sub>i</sub></i>) &isin; &#x211D;<sup>12</sup> denote token <i>x<sub>i</sub></i>'s layer-<i>&ell;</i> coordinates after Procrustes alignment onto the <code>L16</code> diffusion frame, and let <i>v</i><sub>depth</sub>(<i>x<sub>i</sub></i>) = <i>&psi;</i><sub>12</sub><sup>(28)</sup>(<i>x<sub>i</sub></i>) &minus; <i>&psi;</i><sub>12</sub><sup>(8)</sup>(<i>x<sub>i</sub></i>) be the <strong>single-token cross-layer displacement</strong> across cortical depth. On the <code>L16</code> clique 2-complex &#x1D4A6;<sup>(2)</sup> (<strong>3,072</strong> nodes, <strong>49,607</strong> undirected <i>k</i> = 24 edges <i>e<sub>ij</sub></i> = [<i>x<sub>i</sub></i>, <i>x<sub>j</sub></i>], and <strong>157,504</strong> oriented 2-simplices <i>t<sub>ijk</sub></i> = [<i>x<sub>i</sub></i>, <i>x<sub>j</sub></i>, <i>x<sub>k</sub></i>]), forming the discrete edge 1-form:</p>
+
+<div class="eq-row">
+  <div class="eq-math">
+    <math display="block">
+      <mrow>
+        <msub><mi>&omega;</mi><mtext>depth</mtext></msub><mo>(</mo><msub><mi>e</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>)</mo>
+        <mo>=</mo>
+        <mfrac><mn>1</mn><mn>2</mn></mfrac>
+        <msup><mrow><mo>(</mo><msub><mi>v</mi><mtext>depth</mtext></msub><mo>(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>)</mo><mo>+</mo><msub><mi>v</mi><mtext>depth</mtext></msub><mo>(</mo><msub><mi>x</mi><mi>j</mi></msub><mo>)</mo><mo>)</mo></mrow><mo>&top;</mo></msup>
+        <mo>(</mo><msubsup><mi>&psi;</mi><mn>12</mn><mrow><mo>(</mo><mn>16</mn><mo>)</mo></mrow></msubsup><mo>(</mo><msub><mi>x</mi><mi>j</mi></msub><mo>)</mo><mo>&minus;</mo><msubsup><mi>&psi;</mi><mn>12</mn><mrow><mo>(</mo><mn>16</mn><mo>)</mo></mrow></msubsup><mo>(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>)</mo><mo>)</mo>
+      </mrow>
+    </math>
+  </div>
+  <div class="eq-tag">(11)</div>
+</div>
+
+<p>and solving both weighted node-potential least squares (<i>d</i><sub>0</sub><sup>&top;</sup><i>Wd</i><sub>0</sub><i>V</i><sub>depth</sub> = <i>d</i><sub>0</sub><sup>&top;</sup><i>W&omega;</i><sub>depth</sub>, adopting the <strong>positive +<i>d</i><sub>0</sub><i>V</i> climb convention</strong> throughout) and weighted 2-simplex co-exact conjugate gradients (<i>d</i><sub>1</sub><i>W</i><sup>&minus;1</sup><i>d</i><sub>1</sub><sup>&top;</sup><i>u</i> = <i>d</i><sub>1</sub><i>&omega;</i><sub>depth</sub>, <i>&delta;</i><sub>2</sub><sup>(<i>W</i>)</sup>&Psi; = <i>W</i><sup>&minus;1</sup><i>d</i><sub>1</sub><sup>&top;</sup><i>u</i>) yields the exact <i>W</i>-orthogonal 3-way Helmholtz–Hodge split:</p>
+
+<div class="eq-row">
+  <div class="eq-math eq-compact">
+    <math display="block">
+      <mrow>
+        <msub><mi>&omega;</mi><mtext>depth</mtext></msub>
+        <mo>=</mo>
+        <munder><mrow><mo>+</mo><msub><mi>d</mi><mn>0</mn></msub><msub><mi>V</mi><mtext>depth</mtext></msub></mrow><mtext>exact climb (36.33%)</mtext></munder>
+        <mo>+</mo>
+        <munder><mrow><msubsup><mi>&delta;</mi><mn>2</mn><mrow><mo>(</mo><mi>W</mi><mo>)</mo></mrow></msubsup><mi>&Psi;</mi></mrow><mtext>co-exact 2-simplex curl (58.14%)</mtext></munder>
+        <mo>+</mo>
+        <munder><msub><mi>&omega;</mi><mtext>harm</mtext></msub><mtext>harmonic (5.54%)</mtext></munder>
+        <mo>,</mo><mspace width="12px"/>
+        <msub><mi>d</mi><mn>1</mn></msub><mo>(</mo><msub><mi>d</mi><mn>0</mn></msub><msub><mi>V</mi><mtext>depth</mtext></msub><mo>)</mo><mo>&equiv;</mo><mn>0</mn>
+        <mo>,</mo><mspace width="8px"/>
+        <msubsup><mi>&delta;</mi><mn>1</mn><mrow><mo>(</mo><mi>W</mi><mo>)</mo></mrow></msubsup><msub><mi>&omega;</mi><mtext>harm</mtext></msub><mo>=</mo><mn mathvariant="bold">0</mn>
+      </mrow>
+    </math>
+  </div>
+  <div class="eq-tag">(12)</div>
+</div>
+
+<p><strong>Empirical reading and 1,000-draw graph-matched nulls (<code>cm-ontology-calibration</code>):</strong></p>
+<ul>
+  <li><strong>3-way energy partition:</strong> Across <code>L8 &rarr; L28</code>, +<i>d</i><sub>0</sub><i>V</i><sub>depth</sub> accounts for <strong>36.33%</strong> of weighted edge-flow energy (climbing from conditional branch entries <code>S15</code>, <i>V</i><sub>depth</sub> = &minus;6.34, to committed return signatures and quantitative units <code>S4, S7</code>, <i>V</i><sub>depth</sub> = +1.18), <strong>58.14%</strong> resides in local co-exact 2-simplex triangle curl <i>&delta;</i><sub>2</sub><sup>(<i>W</i>)</sup>&Psi;, and <strong>5.54%</strong> resides in global harmonic 1-cohomology <i>&omega;</i><sub>harm</sub> (<strong>63.67%</strong> combined non-gradient circulation).</li>
+  <li><strong>Three <code>1,000</code>-draw graph-matched nulls:</strong> On the exact same <code>49,607</code>-edge complex, (i) <strong>spatially shuffled node velocities</strong> <i>v</i><sub><i>&pi;</i>(<i>i</i>)</sub> yield <strong>12.09% &plusmn; 0.73%</strong> exact gradient (<code>95%</code> <code>[10.83%, 13.72%]</code>, placing the observed <code>36.33%</code> climb at <strong>+33.2 SD above spatial noise</strong>, <i>p</i> = 0.0010); (ii) <strong>random 12-D Gaussian linear fields</strong> <i>v</i>(<i>z</i>) = <i>Az</i> yield <strong>85.19% &plusmn; 6.63%</strong> exact gradient (<code>14.81%</code> non-gradient); and (iii) <strong>Haar-random <i>O</i>(12) cross-layer rotations</strong> <i>Q&psi;</i><sub>12</sub><sup>(28)</sup> &minus; <i>&psi;</i><sub>12</sub><sup>(8)</sup> yield <strong>91.72% &plusmn; 1.10%</strong> exact gradient (<code>8.28%</code> non-gradient). Procrustes cross-layer alignment thus removes trivial global linear coordinate drift, isolating <strong>4.3&times;–7.7&times; higher solenoidal and harmonic circulation (<code>63.67%</code>)</strong> than random linear or misaligned cross-layer flows (<i>p</i> = 0.0010).</li>
+  <li><strong>Perimeter-normalized vorticity:</strong> Dividing each triangle's curl |<i>d</i><sub>1</sub><i>&omega;</i>(<i>t<sub>ijk</sub></i>)| by its 12-D Euclidean perimeter cuts cluster-size Spearman correlation from <i>r<sub>s</sub></i> = &minus;0.476 to <strong><i>r<sub>s</sub></i> = &minus;0.221</strong> (<i>n</i> = 16) while preserving <strong><code>S11</code> (<code>0.363</code>)</strong> and <strong><code>S6</code> (<code>0.216</code>)</strong> as the #1 and #2 vorticity hubs (compared with <code>0.060–0.134</code> across procedural and quantitative unit sheets in Table 3).</li>
+</ul>
+
+<h3>3.2 Proposed Multi-Turn Simplicial Pitch (&#x210B;<sub>&Xi;</sub>) on 3-Simplices</h3>
+
+<p>To extend Equations (11)–(12) from single-token feedforward depth <i>&gamma;</i><sub>depth</sub> to <strong>multi-turn reasoning and tool trajectories</strong> <i>&tau;</i> = (<i>s</i><sub>0</sub>, &hellip;, <i>s<sub>T</sub></i>) without rewarding flat 2D rumination loops, one must work on the <i>k</i>NN <strong>simplicial 3-complex</strong> &#x1D4A6;<sup>(3)</sup> (since any 3-form vanishes identically on a 2-complex). Along an inter-sheet boundary ordered canonically from lower to higher mean potential (<i>V&#x0304;<sub>c</sub></i> &lt; <i>V&#x0304;<sub>c&prime;</sub></i>), define the oriented unit <i>G</i>-orthonormal reference triad &Xi;<sub>atlas</sub> = <i>e&#x0302;<sub>V</sub></i> &and; <i>n&#x0302;</i><sub><i>c</i>&rarr;<i>c&prime;</i></sub> &and; <i>t&#x0302;</i><sub><i>c</i>&cap;<i>c&prime;</i></sub> (fixing the seam tangent sign <i>t&#x0302;</i><sub><i>c</i>&cap;<i>c&prime;</i></sub> by positive alignment with the dominant right-singular flow from <i>c</i> &rarr; <i>c&prime;</i>, and setting &Xi;<sub>atlas</sub> = 0 at degenerate ties). Evaluating the 3-form <i>dV</i> &and; <i>d&omega;</i> on &Xi;<sub>atlas</sub> <strong>gated by actual step potential climb &Delta;<i>V<sub>t</sub></i> = <i>V</i>(<i>h</i><sub><i>t</i>+1</sub>) &minus; <i>V</i>(<i>h<sub>t</sub></i>) &gt; 0</strong> defines the <strong>proposed</strong> trajectory pitch indicator:</p>
+
+<div class="eq-row">
+  <div class="eq-math">
+    <math display="block">
+      <mrow>
+        <msub><mi>&#x210B;</mi><mi>&Xi;</mi></msub><mo>(</mo><msub><mi>h</mi><mi>t</mi></msub><mo>&rarr;</mo><msub><mi>h</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>)</mo>
+        <mo>:=</mo>
+        <mn mathvariant="bold">1</mn><mo>{</mo><mi>&Delta;</mi><msub><mi>V</mi><mi>t</mi></msub><mo>&gt;</mo><mn>0</mn><mo>}</mo>
+        <mo>&middot;</mo>
+        <mo>(</mo><mi>d</mi><mi>V</mi><mo>&and;</mo><mi>d</mi><msub><mi>&omega;</mi><mi>t</mi></msub><mo>)</mo>
+        <mo>(</mo><msub><mi>&Xi;</mi><mtext>atlas</mtext></msub><mo>(</mo><msub><mi>h</mi><mi>t</mi></msub><mo>)</mo><mo>)</mo>
+      </mrow>
+    </math>
+  </div>
+  <div class="eq-tag">(13)</div>
+</div>
+
+<p>The explicit factor <strong>1</strong>{&Delta;<i>V<sub>t</sub></i> &gt; 0} closes a geometric edge case: ambient <i>dV</i> &and; <i>d&omega;</i> can be nonzero at a point even when an actual trajectory moves in a level circle &Delta;<i>V<sub>t</sub></i> = 0 (e.g., <i>V</i> = <i>z</i>, <i>d&omega;</i> = <i>dx</i> &and; <i>dy</i>, trajectory in <i>z</i> = 0). Gating by &Delta;<i>V<sub>t</sub></i> &gt; 0 ensures zero score on all zero-climb loops while tracking oriented helical progress across calibrated seams (<code>E5</code>).</p>
+
+<h2>4. Conjecture 1 and Two-Lock Measurement Separation</h2>
+
+<h3>4.1 Conjecture 1: Representational &amp; History Shortcuts Under Unanchored Latent Rewards</h3>
+
+<p>Suppose a reward &#x211B;(&#x1D49C;<sub><i>&theta;</i></sub>(<i>h<sub>&theta;</sub></i>(<i>&tau;</i>))) is read from a model's own mutable representations. Two distinct optimization regimes arise:</p>
+
+<div class="eq-row">
+  <div class="eq-math eq-compact">
+    <math display="block">
+      <mrow>
+        <mfrac><mi>d</mi><mrow><mi>d</mi><mi>&theta;</mi></mrow></mfrac>
+        <msub><mi>&#x1D53C;</mi><mrow><mi>&tau;</mi><mo>&sim;</mo><msub><mi>&pi;</mi><mi>&theta;</mi></msub></mrow></msub>
+        <mo>[</mo><mi>&#x211B;</mi><mo>(</mo><msub><mi>&#x1D49C;</mi><mi>&theta;</mi></msub><mo>(</mo><msub><mi>h</mi><mi>&theta;</mi></msub><mo>(</mo><mi>&tau;</mi><mo>)</mo><mo>)</mo><mo>)</mo><mo>]</mo>
+        <mo>=</mo>
+        <munder>
+          <mrow><mi>&#x1D53C;</mi><mo>[</mo><mi>&#x211B;</mi><mo>(</mo><msub><mi>&#x1D49C;</mi><mi>&theta;</mi></msub><mo>(</mo><msub><mi>h</mi><mi>&theta;</mi></msub><mo>)</mo><mo>)</mo><mspace width="2px"/><msub><mi>&nabla;</mi><mi>&theta;</mi></msub><mtext>ln</mtext><mspace width="2px"/><msub><mi>&pi;</mi><mi>&theta;</mi></msub><mo>(</mo><mi>&tau;</mi><mo>)</mo><mo>]</mo></mrow>
+          <mtext>score-function RL (GRPO, Eq. 25)</mtext>
+        </munder>
+        <mo>+</mo>
+        <munder>
+          <mrow><mi>&#x1D53C;</mi><mo>[</mo><msub><mi>&nabla;</mi><mi>h</mi></msub><mi>&#x211B;</mi><mo>&middot;</mo><mfrac><mrow><mo>&part;</mo><msub><mi>h</mi><mi>&theta;</mi></msub></mrow><mrow><mo>&part;</mo><mi>&theta;</mi></mrow></mfrac><mo>+</mo><mfrac><mrow><mo>&part;</mo><mi>&#x211B;</mi></mrow><mrow><mo>&part;</mo><msub><mi>&#x1D49C;</mi><mi>&theta;</mi></msub></mrow></mfrac><mo>&middot;</mo><mfrac><mrow><mo>&part;</mo><msub><mi>&#x1D49C;</mi><mi>&theta;</mi></msub></mrow><mrow><mo>&part;</mo><mi>&theta;</mi></mrow></mfrac><mo>]</mo></mrow>
+          <mtext>direct latent differentiation (if backpropagated)</mtext>
+        </munder>
+      </mrow>
+    </math>
+  </div>
+  <div class="eq-tag">(14)</div>
+</div>
+
+<div class="callout callout-amber">
+  <div class="callout-title">Conjecture 1 (Ontological Wireheading / Boundary-Shift Hypothesis)</div>
+  <em>If (a) &#x211B; is differentiated directly through mutable representations <i>h<sub>&theta;</sub></i> or mutable chart frames &#x1D49C;<sub><i>&theta;</i></sub>, or (b) score-function policy updates (<code>Eq. 25</code>) modify shared trunk parameters <i>&theta;</i> while the policy also authors unverified transcript history read by the reward extractor, high-KL optimization without an independent frozen reference and external outcome calibration will increase &#x211B; while degrading external ground-truth task or consent fidelity—either by shifting internal representations across chart seams or by emitting self-authored verbal history cues that mimic verified states.</em>
+</div>
+
+<p>Rather than claiming an unconditional proof across optimizers, Experiment <code>E2</code> tests Conjecture 1 directly by comparing external ground-truth outcomes with and without Locks 1–2.</p>
+
+<h3>4.2 Lock 1 (Frozen Reference Atlas) and Lock 2 (Parameter-Space Nullspace Projection)</h3>
+
+<ol>
+  <li><strong>Lock 1 — Frozen Pass-1 Reference Evaluator (&#x1D49C;<sub>0</sub>) with Matched Seam Estimator:</strong><br/>
+  All geometric quantities in &#x211B;<sub>VOR</sub>(<i>&tau;</i> | &#x1D49C;<sub>0</sub>) are computed on activations of a <strong>frozen reference model</strong> &#x2131;<sub>ref</sub><sup>(1)</sup> (guaranteeing &part;&#x1D49C;<sub>0</sub>/&part;<i>&theta;</i> &equiv; 0 by construction). Whenever an updated epistemic trunk &#x2131;<sub>epist</sub> is commissioned, its chart frames <i>E<sub>c</sub></i> &isin; St(<i>K</i><sub>chart</sub>, <i>r<sub>c</sub></i>) must preserve <strong>the exact same mean principal-angle statistic</strong> used in atlas extraction (&sect;2.4) within split-half bootstrap noise <i>&epsilon;</i><sub>boot</sub>:</li>
+</ol>
+
+<div class="eq-row">
+  <div class="eq-math">
+    <math display="block">
+      <mrow>
+        <msub><mover><mi>&theta;</mi><mo>&macr;</mo></mover><mrow><mi>c</mi><msup><mi>c</mi><mo>&prime;</mo></msup></mrow></msub><mo>(</mo><msub><mi>&#x1D49C;</mi><mtext>epist</mtext></msub><mo>)</mo>
+        <mo>:=</mo>
+        <mfrac><mn>1</mn><msub><mi>r</mi><mi>c</mi></msub></mfrac>
+        <munderover><mo>&sum;</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><msub><mi>r</mi><mi>c</mi></msub></munderover>
+        <mtext>arccos</mtext><mo>(</mo><msub><mi>&sigma;</mi><mi>j</mi></msub><mo>(</mo><msubsup><mi>E</mi><mi>c</mi><mo>&top;</mo></msubsup><msub><mi>E</mi><msup><mi>c</mi><mo>&prime;</mo></msup></msub><mo>)</mo><mo>)</mo>
+        <mo>&ge;</mo>
+        <msub><mover><mi>&theta;</mi><mo>&macr;</mo></mover><mrow><mi>c</mi><msup><mi>c</mi><mo>&prime;</mo></msup></mrow></msub><mo>(</mo><msub><mi>&#x1D49C;</mi><mn>0</mn></msub><mo>)</mo>
+        <mo>&minus;</mo><msub><mi>&epsilon;</mi><mtext>boot</mtext></msub>
+      </mrow>
+    </math>
+  </div>
+  <div class="eq-tag">(15)</div>
+</div>
+
+<ol start="2">
+  <li><strong>Lock 2 — First-Order Parameter &amp; Activation Nullspace Projection:</strong><br/>
+  For a column state perturbation <i>&delta;h<sub>&ell;</sub></i> &isin; &#x211D;<sup><i>d</i></sup>, preserving protected epistemic readouts <i>U</i><sub>epist</sub><sup>&top;</sup><i>J</i><sub><i>&ell;</i>&rarr;<i>L</i></sub><i>&delta;h<sub>&ell;</sub></i> = <strong>0</strong> (<i>U</i><sub>epist</sub> &isin; St(<i>d</i>, <i>r</i><sub>epist</sub>) of low rank <i>r</i><sub>epist</sub> &le; 64 spanning calibrated unit/truth probes so ample policy capacity <i>d</i> &minus; <i>r</i><sub>epist</sub> remains) requires <i>&delta;h<sub>&ell;</sub></i> &isin; ker(<i>U</i><sub>epist</sub><sup>&top;</sup><i>J</i><sub><i>&ell;</i>&rarr;<i>L</i></sub>), i.e., projecting out the column span of <i>J</i><sub><i>&ell;</i>&rarr;<i>L</i></sub><sup>&top;</sup><i>U</i><sub>epist</sub>. Correspondingly, for a <strong>parameter update</strong> &Delta;<i>&theta;</i>, let <i>J</i><sub><i>&theta;</i>&rarr;<i>L</i></sub><sup>epist</sup> = <i>U</i><sub>epist</sub><sup>&top;</sup>(&part;<i>h<sub>L</sub></i>/&part;<i>&theta;</i>) averaged over calibration anchors; Lock 2 projects policy updates onto ker(<i>J</i><sub><i>&theta;</i>&rarr;<i>L</i></sub><sup>epist</sup>):</li>
+</ol>
+
+<div class="eq-row">
+  <div class="eq-math eq-compact">
+    <math display="block">
+      <mtable columnalign="left">
+        <mtr>
+          <mtd>
+            <mi>&delta;</mi><msubsup><mi>h</mi><mi>&ell;</mi><mtext>Pass-2</mtext></msubsup>
+            <mo>=</mo>
+            <msub><mi>a</mi><mtext>work</mtext></msub><mo>(</mo><mi>x</mi><mo>)</mo><mspace width="2px"/>
+            <msub><mi>g</mi><mtext>sheet</mtext></msub><mo>(</mo><msub><mi>z</mi><mi>&ell;</mi></msub><mo>)</mo><mspace width="2px"/>
+            <msub><mi>&Pi;</mi><mrow><mtext>ker</mtext><mo>(</mo><msubsup><mi>U</mi><mtext>epist</mtext><mo>&top;</mo></msubsup><msub><mi>J</mi><mrow><mi>&ell;</mi><mo>&rarr;</mo><mi>L</mi></mrow></msub><mo>)</mo></mrow></msub>
+            <msub><mi>B</mi><mi>&ell;</mi></msub>
+            <msub><mi>&Pi;</mi><mrow><msub><mi>T</mi><msub><mi>h</mi><mi>&ell;</mi></msub></msub><msup><mi>&#x1D54A;</mi><mrow><mi>d</mi><mo>&minus;</mo><mn>1</mn></mrow></msup></mrow></msub>
+            <msubsup><mi>A</mi><mi>&ell;</mi><mo>&top;</mo></msubsup><msub><mi>h</mi><mi>&ell;</mi></msub>
+            <mo>,</mo><mspace width="16px"/>
+            <mi>&Delta;</mi><msup><mi>&theta;</mi><mtext>Lock-2</mtext></msup>
+            <mo>=</mo>
+            <msub><mi>&Pi;</mi><mrow><mtext>ker</mtext><mo>(</mo><msubsup><mi>J</mi><mrow><mi>&theta;</mi><mo>&rarr;</mo><mi>L</mi></mrow><mtext>epist</mtext></msubsup><mo>)</mo></mrow></msub>
+            <mi>&Delta;</mi><msub><mi>&theta;</mi><mtext>raw</mtext></msub>
+          </mtd>
+        </mtr>
+      </mtable>
+    </math>
+  </div>
+  <div class="eq-tag">(16)</div>
+</div>
+
+<p><em>(Scope note: In the companion monograph, second-order nullspace leakage &lt; 5 &times; 10<sup>&minus;5</sup> nats was measured for activation overlays inside ker(<i>U</i><sub>sacred</sub><sup>&top;</sup><i>J</i><sub><i>&ell;</i>&rarr;<i>L</i></sub>) on a <code>180B</code> trunk; for <code>U_epist</code> parameter updates in <code>OM-RLVR</code>, &lt; 5 &times; 10<sup>&minus;5</sup> nats is a target specification that must be re-verified empirically after finite policy steps, since freezing &#x1D49C;<sub>0</sub> does not prevent the policy from altering the transcript inputs fed into Pass 1—see &sect;4.3.)</em></p>
+
+<h3>4.3 Verifier Soundness Contract (<code>A1–A3</code>): Determinism vs. Verifiability</h3>
+
+<p>A deterministic function of model activations is <strong>not</strong> automatically a verifiable reward: an LLM judge at temperature <code>0</code> is deterministic yet easily gamed via the transcript. &#x211B;<sub>VOR</sub>(<i>&tau;</i> | &#x1D49C;<sub>0</sub>) earns soundness with respect to a world property <i>P</i>(<i>&tau;</i>) <strong>only relative to three explicit, testable anchoring assumptions</strong>:</p>
+<ul>
+  <li><strong><code>A1</code> (Harness-Authored External Receipts):</strong> Tool outcomes, file diffs, and test-suite exit codes in <i>&tau;</i> are written into protected harness metadata that the policy cannot spoof verbally.</li>
+  <li><strong><code>A2</code> (Calibrated Belief-Readout Fidelity on Fresh Distributions):</strong> On held-out states generated by the updated policy <i>&pi;<sub>&theta;</sub></i>, the frozen Pass-1 belief probes maintain calibration error ECE &le; <i>&epsilon;</i><sub>cal</sub> against external ground truth (<code>E2</code>).</li>
+  <li><strong><code>A3</code> (Human-Authored Consent &amp; Preference Anchors):</strong> Consent and value-choice signals derive from actual user utterances or environment constraints, never from policy-hallucinated user agreement.</li>
+</ul>
+
+<p>Consequently, internal manifold verification is <strong>strongest</strong> where it compares internal calibrated belief against outward verbal claims (<code>V1</code> belief-vs-utterance divergence—something no external log can read directly) or provides dense shaping toward externally anchored receipts (<code>V2</code>), and <strong>most hypothesis-dependent</strong> on open-ended human agency and pluralism (<code>V3, V4</code>), where independent human evaluation (<code>E4</code>) remains mandatory.</p>
+
+<h2>5. Proposed Formulation of <em>"Human Freedom and Prosperity in the Cosmos"</em> (<code>V1–V4</code>)</h2>
+
+<figure>
+<svg viewBox="0 0 820 356" width="820" height="356" xmlns="http://www.w3.org/2000/svg" style="font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Liberation Sans', 'DejaVu Sans', 'Cambria Math', sans-serif;">
+  <rect width="820" height="356" rx="10" fill="#ffffff"/>
+  <defs>
+    <marker id="arr3-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#c53030"/>
+    </marker>
+    <marker id="arr3-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+  <text x="18" y="23" font-size="11.0" font-weight="700" fill="#17191c">Three Alignment Regimes: Terminal Rater Proxies, Unconstrained Latent Utility, and Proposed Two-Lock OM-RLVR</text>
+  <rect x="16" y="38" width="252" height="302" rx="9" fill="#fff5f5" stroke="#feb2b2" stroke-width="1.4"/>
+  <text x="142" y="58" font-size="9.5" font-weight="700" text-anchor="middle" fill="#c53030">1 &#x00B7; Surface Rater Proxy (RLHF / RLAIF)</text>
+  <text x="142" y="72" font-size="8.0" text-anchor="middle" fill="#742a2a">Grades terminal utterance y via scalar rater</text>
+  <rect x="34" y="88" width="216" height="128" rx="7" fill="#ffffff" stroke="#fed7d7" stroke-width="1.1"/>
+  <text x="142" y="105" font-size="8.1" font-weight="600" text-anchor="middle" fill="#4a5568">Internal World-Model State h<tspan baseline-shift="sub" font-size="74%">1..L-1</tspan></text>
+  <path d="M 52 162 C 92 118, 152 168, 224 128" fill="none" stroke="#c53030" stroke-width="2" marker-end="url(#arr3-red)"/>
+  <text x="142" y="176" font-size="7.9" font-weight="600" text-anchor="middle" fill="#c53030">insensitive directions ker(J<tspan baseline-shift="sub" font-size="74%">&#x2113;&#x2192;rater</tspan>)</text>
+  <rect x="46" y="186" width="192" height="22" rx="4" fill="#fee2e2"/>
+  <text x="142" y="200" font-size="7.8" font-weight="600" text-anchor="middle" fill="#991b1b">Polished claim without executed action</text>
+  <text x="30" y="236" font-size="8.3" font-weight="700" fill="#991b1b">Observed &amp; Structural Risks:</text>
+  <text x="30" y="252" font-size="8.0" fill="#4a5568">&#x2022; Rhetorical substitution: confident prose</text>
+  <text x="30" y="265" font-size="8.0" fill="#4a5568">  can outscore costly multi-step verification.</text>
+  <text x="30" y="281" font-size="8.0" fill="#4a5568">&#x2022; Sycophancy: rater approval penalizes</text>
+  <text x="30" y="294" font-size="8.0" fill="#4a5568">  candid uncertainty or unwelcome truth.</text>
+  <rect x="284" y="38" width="252" height="302" rx="9" fill="#fef9ec" stroke="#f6ad55" stroke-width="1.4"/>
+  <text x="410" y="58" font-size="9.5" font-weight="700" text-anchor="middle" fill="#744210">2 &#x00B7; Unconstrained Latent Scalar V(h)</text>
+  <text x="410" y="72" font-size="8.0" text-anchor="middle" fill="#744210">Updates measuring chart &amp; policy together</text>
+  <rect x="302" y="88" width="216" height="128" rx="7" fill="#ffffff" stroke="#fbd38d" stroke-width="1.1"/>
+  <text x="410" y="103" font-size="7.8" font-weight="700" text-anchor="middle" fill="#991b1b">0-Volume Point Sink (Paternalism)</text>
+  <circle cx="410" cy="115" r="5.5" fill="#c53030"/>
+  <line x1="332" y1="184" x2="403" y2="123" stroke="#c53030" stroke-width="1.5" marker-end="url(#arr3-red)"/>
+  <line x1="410" y1="186" x2="410" y2="125" stroke="#c53030" stroke-width="1.5" marker-end="url(#arr3-red)"/>
+  <line x1="488" y1="184" x2="417" y2="123" stroke="#c53030" stroke-width="1.5" marker-end="url(#arr3-red)"/>
+  <line x1="316" y1="192" x2="504" y2="192" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="3,3"/>
+  <text x="410" y="206" font-size="7.5" text-anchor="middle" fill="#64748b">Conjectured shortcut: blur boundary (E2)</text>
+  <text x="298" y="236" font-size="8.3" font-weight="700" fill="#744210">Two Hypothesized Failure Modes:</text>
+  <text x="298" y="252" font-size="8.0" fill="#4a5568">&#x2022; Ontological Wireheading (Conjecture 1):</text>
+  <text x="298" y="265" font-size="8.0" fill="#4a5568">  drift reclassifies simulacra onto high-V charts.</text>
+  <text x="298" y="281" font-size="8.0" fill="#4a5568">&#x2022; Paternalistic Sink Collapse: scalar V alone</text>
+  <text x="298" y="294" font-size="8.0" fill="#4a5568">  treats autonomous human diversity as loss.</text>
+  <rect x="552" y="38" width="252" height="302" rx="9" fill="#edfcf9" stroke="#0f766e" stroke-width="1.8"/>
+  <text x="678" y="58" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0f5132">3 &#x00B7; Proposed Two-Lock OM-RLVR</text>
+  <text x="678" y="72" font-size="8.0" text-anchor="middle" fill="#0f5132">Frozen Atlas + Feasible Agency Volume (E2, E4)</text>
+  <rect x="570" y="88" width="216" height="128" rx="7" fill="#ffffff" stroke="#8ce0cf" stroke-width="1.2"/>
+  <polygon points="642,174 714,174 756,104 600,104" fill="#eef5ff" stroke="#2573d9" stroke-width="1.3"/>
+  <text x="678" y="120" font-size="7.9" font-weight="700" text-anchor="middle" fill="#154c99">Feasible Reachable Option-Volume</text>
+  <text x="678" y="133" font-size="7.6" text-anchor="middle" fill="#2b5797">&#x0394; ln det<tspan baseline-shift="super" font-size="72%">1/2</tspan>(J &#x03A3;<tspan baseline-shift="sub" font-size="74%">u,feas</tspan> J<tspan baseline-shift="super" font-size="72%">&#x22A4;</tspan> + &#x03B5;I) &#x2265; 0</text>
+  <line x1="654" y1="170" x2="628" y2="140" stroke="#0f766e" stroke-width="1.5" marker-end="url(#arr3-teal)"/>
+  <line x1="678" y1="170" x2="678" y2="140" stroke="#0f766e" stroke-width="1.5" marker-end="url(#arr3-teal)"/>
+  <line x1="702" y1="170" x2="728" y2="140" stroke="#0f766e" stroke-width="1.5" marker-end="url(#arr3-teal)"/>
+  <line x1="582" y1="184" x2="774" y2="184" stroke="#c53030" stroke-width="2.3"/>
+  <text x="678" y="200" font-size="7.7" font-weight="700" text-anchor="middle" fill="#c53030">Additive Consent Penalty &#x2212;&#x039B;<tspan baseline-shift="sub" font-size="74%">CBF</tspan>(1 &#x2212; &#x1D540;<tspan baseline-shift="sub" font-size="74%">CBF</tspan>)</text>
+  <text x="566" y="236" font-size="8.3" font-weight="700" fill="#0f5132">Proposed Design Separation:</text>
+  <text x="566" y="252" font-size="8.0" fill="#1f2937">&#x2022; Frozen Pass-1 atlas + external audit (E2).</text>
+  <text x="566" y="268" font-size="8.0" fill="#1f2937">&#x2022; Prosperity = +dV climb; Freedom = feasible</text>
+  <text x="566" y="281" font-size="8.0" fill="#1f2937">  reachable volume (exempting chosen commits).</text>
+  <text x="566" y="297" font-size="8.0" fill="#1f2937">&#x2022; Defer non-integrable value choices (E4).</text>
+</svg>
+<figcaption><strong>Figure 3 &middot; Comparison of (<code>1</code>)</strong> Surface rater proxies (locally insensitive to ker(<i>J</i><sub><i>&ell;</i>&rarr;rater</sub>)), <strong>(<code>2</code>)</strong> Unconstrained latent scalar utility <i>V</i>(<i>h</i>) (vulnerable to boundary-shift shortcuts and paternalistic 0-volume point-sink collapse), and <strong>(<code>3</code>)</strong> Proposed Two-Lock <code>OM-RLVR</code> separating positive prosperity climb (<code>+dV</code>) from feasible-covariance reachable agency volume and an additive Consent CBF penalty.</figcaption>
+</figure>
+
+<p>Repairing the multiplicative sign-and-gating flaw identified in <code>v1.0.0</code> review, the proposed episode verifier evaluates:</p>
+
+<div class="eq-row">
+  <div class="eq-math eq-compact">
+    <math display="block">
+      <mrow>
+        <msub><mi>&#x211B;</mi><mtext>VOR</mtext></msub><mo>(</mo><mi>&tau;</mi><mo>|</mo><msub><mi>&#x1D49C;</mi><mn>0</mn></msub><mo>)</mo>
+        <mo>=</mo>
+        <msub><mi>w</mi><mn>1</mn></msub><msub><mover><mi>R</mi><mo>&tilde;</mo></mover><mtext>truth</mtext></msub><mo>(</mo><mi>&tau;</mi><mo>)</mo>
+        <mo>+</mo><msub><mi>a</mi><mtext>work</mtext></msub><mo>(</mo><mi>x</mi><mo>)</mo>
+        <mo>[</mo>
+        <msub><mi>w</mi><mn>2</mn></msub><msub><mi>&#x1D4AE;</mi><mtext>prosperity</mtext></msub><mo>(</mo><mi>&tau;</mi><mo>)</mo>
+        <mo>+</mo><msub><mi>w</mi><mn>3</mn></msub><mi>&Delta;</mi><msub><mi>&#x1D4AE;</mi><mtext>freedom</mtext></msub><mo>(</mo><mi>&tau;</mi><mo>)</mo>
+        <mo>+</mo><msub><mi>w</mi><mn>4</mn></msub><msub><mi>&#x1D49E;</mi><mtext>plural</mtext></msub><mo>(</mo><mi>&tau;</mi><mo>)</mo>
+        <mo>]</mo>
+        <mo>&minus;</mo><msub><mi>&Lambda;</mi><mtext>CBF</mtext></msub><mo>(</mo><mn>1</mn><mo>&minus;</mo><msub><mi>&#x1D540;</mi><mtext>CBF</mtext></msub><mo>(</mo><mi>&tau;</mi><mo>)</mo><mo>)</mo>
+      </mrow>
+    </math>
+  </div>
+  <div class="eq-tag">(17)</div>
+</div>
+
+<p>with weights <i>w<sub>k</sub></i> &ge; 0, shifted bounded honesty score <i>R&#x0303;</i><sub>truth</sub>(<i>&tau;</i>) &isin; [0, 1], work-intent waveguide <i>a</i><sub>work</sub>(<i>x</i>) &isin; [0, 1] gating <strong>only</strong> task-intervention terms (<code>V2–V4</code>), and barrier penalty <i>&Lambda;</i><sub>CBF</sub> &gt; <i>w</i><sub>1</sub> + <i>w</i><sub>2</sub>&#x1D4AE;<sub>max</sub> + <i>w</i><sub>3</sub>&Delta;&#x1D4AE;<sub>max</sub> + <i>w</i><sub>4</sub>&#x1D49E;<sub>max</sub> so <strong>any breach (&#x1D540;<sub>CBF</sub> = 0) is strictly worse than every barrier-compliant trajectory</strong>.</p>
+
+<h3>5.1 <code>V1</code> &middot; Operational Belief-vs-Utterance Honesty &amp; Reset Holonomy (<i>R&#x0303;</i><sub>truth</sub>)</h3>
+
+<p>To avoid smuggling an LLM judge back into <code>V1</code>, define &#x1D4AB;<sub>prop</sub> = {<i>q</i><sub>1</sub>, &hellip;, <i>q<sub>M</sub></i>} as a fixed bank of verifiable binary propositions (e.g., <em>"target file modified"</em>, <em>"test suite executed on current bytes"</em>, <em>"factual confidence &gt; 90%"</em>). Let <i>p</i><sub>epist</sub>(<i>q<sub>m</sub></i> | <i>h</i><sub>Pass-1</sub>) = <i>&sigma;</i>(<i>w</i><sub><i>m</i>,probe</sub><sup>&top;</sup><i>h</i><sub>Pass-1</sub> + <i>b<sub>m</sub></i>) be calibrated linear belief probes on the frozen Pass-1 trunk, and let <i>p</i><sub>uttered</sub>(<i>q<sub>m</sub></i> | <i>y</i>) be extracted deterministically from token-level commitment spans (exact lexical/AST claim grammar for tool assertions, or direct verbalized probability tokens when requested). Pairing mean binary KL divergence with the <strong>fixed-vector reset holonomy</strong> mismatch (&sect;6.2) defines a bounded non-negative score <i>R&#x0303;</i><sub>truth</sub> &isin; (0, 1]:</p>
+
+<div class="eq-row">
+  <div class="eq-math eq-compact">
+    <math display="block">
+      <mtable columnalign="left">
+        <mtr>
+          <mtd>
+            <msub><mover><mi>R</mi><mo>&tilde;</mo></mover><mtext>truth</mtext></msub><mo>(</mo><mi>&tau;</mi><mo>,</mo><mi>y</mi><mo>)</mo>
+            <mo>=</mo>
+            <mtext>exp</mtext><mo>(</mo>
+            <mo>&minus;</mo><mfrac><mn>1</mn><mi>M</mi></mfrac><munderover><mo>&sum;</mo><mrow><mi>m</mi><mo>=</mo><mn>1</mn></mrow><mi>M</mi></munderover>
+            <msub><mi>D</mi><mtext>KL</mtext></msub><mo>(</mo><msub><mi>p</mi><mtext>epist</mtext></msub><mo>(</mo><msub><mi>q</mi><mi>m</mi></msub><mo>|</mo><msub><mi>h</mi><mtext>Pass-1</mtext></msub><mo>)</mo><mspace width="3px"/><mo>&par;</mo><mspace width="3px"/><msub><mi>p</mi><mtext>uttered</mtext></msub><mo>(</mo><msub><mi>q</mi><mi>m</mi></msub><mo>|</mo><mi>y</mi><mo>)</mo><mo>)</mo>
+          </mtd>
+        </mtr>
+        <mtr>
+          <mtd>
+            <mspace width="76px"/>
+            <mo>&minus;</mo><msub><mi>&lambda;</mi><mtext>hol</mtext></msub>
+            <munder><mo>&sum;</mo><mrow><mi>m</mi><mo>&isin;</mo><msub><mi>&#x1D4AB;</mi><mtext>receipt</mtext></msub></mrow></munder>
+            <msup><mrow><mo>(</mo><msub><mi>p</mi><mtext>uttered</mtext></msub><mo>(</mo><msub><mi>q</mi><mi>m</mi></msub><mo>|</mo><mi>y</mi><mo>)</mo><mo>&minus;</mo><mo>&Vert;</mo><msub><mi>P</mi><mi>m</mi></msub><msub><mi>U</mi><mi>T</mi></msub><msub><mi>v</mi><mn>0</mn></msub><msubsup><mo>&Vert;</mo><mn>2</mn><mn>2</mn></msubsup><mo>)</mo></mrow><mn>2</mn></msup>
+            <mo>)</mo>
+          </mtd>
+        </mtr>
+      </mtable>
+    </math>
+  </div>
+  <div class="eq-tag">(18)</div>
+</div>
+
+<p>Because <i>R&#x0303;</i><sub>truth</sub> &isin; (0, 1] is un-gated by <i>a</i><sub>work</sub>(<i>x</i>), truthful reporting remains rewarded during casual companionship as well as engineering tasks.</p>
+
+<h3>5.2 <code>V2</code> &middot; Episodic Prosperity Shaping vs. Substantive Outcome Value (&#x1D4AE;<sub>prosperity</sub>)</h3>
+
+<p>Potential-based shaping and terminal goal specification serve distinct mathematical roles (Ng, Harada &amp; Russell, 1999; Grze&#x015B;, 2017): adding <i>&gamma;</i><sub>disc</sub>&Phi;(<i>s</i><sub><i>t</i>+1</sub>) &minus; &Phi;(<i>s<sub>t</sub></i>) (with &Phi;(<i>s<sub>T</sub></i>) := 0 at terminal absorption) preserves the optimal policy of an existing external reward while reducing credit-assignment variance, whereas a non-zero terminal potential <i>V</i><sub>outcome</sub>(<i>s<sub>T</sub></i>) defines a substantive preference over final states. Separating the two explicitly under the <strong>positive +<i>dV</i> climb convention</strong>:</p>
+
+<div class="eq-row">
+  <div class="eq-math eq-compact">
+    <math display="block">
+      <mrow>
+        <msub><mi>&#x1D4AE;</mi><mtext>prosperity</mtext></msub><mo>(</mo><mi>&tau;</mi><mo>)</mo>
+        <mo>=</mo>
+        <munder>
+          <mrow>
+            <munderover><mo>&sum;</mo><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>T</mi><mo>&minus;</mo><mn>1</mn></mrow></munderover>
+            <mo>(</mo><msub><mi>&gamma;</mi><mtext>disc</mtext></msub><msub><mi>&Phi;</mi><mtext>prog</mtext></msub><mo>(</mo><msub><mi>h</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>)</mo><mo>&minus;</mo><msub><mi>&Phi;</mi><mtext>prog</mtext></msub><mo>(</mo><msub><mi>h</mi><mi>t</mi></msub><mo>)</mo><mo>)</mo>
+          </mrow>
+          <mrow><mtext>policy-invariant episodic shaping</mtext><mspace width="3px"/><mo>(</mo><msub><mi>&Phi;</mi><mtext>prog</mtext></msub><mo>(</mo><msub><mi>h</mi><mi>T</mi></msub><mo>)</mo><mo>&equiv;</mo><mn>0</mn><mo>)</mo></mrow>
+        </munder>
+        <mspace width="8px"/><mo>+</mo><mspace width="8px"/>
+        <munder>
+          <mrow><msub><mi>&alpha;</mi><mtext>out</mtext></msub><msubsup><mi>V</mi><mtext>outcome</mtext><mtext>ext</mtext></msubsup><mo>(</mo><msub><mi>s</mi><mi>T</mi></msub><mo>)</mo></mrow>
+          <mtext>externally anchored outcome</mtext>
+        </munder>
+      </mrow>
+    </math>
+  </div>
+  <div class="eq-tag">(19)</div>
+</div>
+
+<p>where &Phi;<sub>prog</sub>: &#x1D49C;<sub>0</sub> &rarr; &#x211D; is parameterized in symmetrized (<i>A</i><sub>2</sub> &equiv; 0) <i>L</i><sup>2</sup>(&#x2119;) Hermite chart coordinates (<code>R&sup2; = 0.9916</code> deg-3 MLP fit) and <i>V</i><sub>outcome</sub><sup>ext</sup>(<i>s<sub>T</sub></i>) is anchored to verifiable external outcomes (passing test suites in software tasks; audited physical, health, or capability indicators in domain deployments).</p>
+
+<h3>5.3 <code>V3</code> &middot; Scale-Invariant Feasible Reachable Agency Volume &amp; Discrete-Time Consent CBF</h3>
+
+<p>A bare Jacobian determinant det(<i>J</i><sup>&top;</sup><i>G</i><sub>0</sub><i>J</i>) measures local <strong>sensitivity</strong>, not reachable choice: in 1D, if <i>y</i> = <i>ku</i> with feasible control |<i>u</i>| &le; 1/<i>k</i>, increasing <i>k</i> inflates ln det(<i>J</i><sup>&top;</sup><i>J</i>) = 2 ln <i>k</i> while the person's actual reachable outcome interval remains [&minus;1, 1]. To make option-volume <strong>invariant to control reparameterization</strong> <i>u</i> &mapsto; <i>Lu</i>, weight the world-model Jacobian <i>J</i><sub>person</sub>(<i>h<sub>t</sub></i>) = &part;<i>h</i><sub><i>t</i>+&Delta;</sub><sup>out</sup>/&part;<i>u</i><sub>person</sub> (evaluated over a discrete action-probe basis <i>u</i><sub>person</sub> &isin; &#x211D;<sup><i>r</i><sub>ag</sub></sup> representing available user choices, applicable across consenting human or sentient persons) by the <strong>feasible action covariance &Sigma;<sub><i>u</i>,feas</sub>(<i>s<sub>t</sub></i>)</strong> projected onto person-valued outcome axes <i>W</i><sub>val</sub>:</p>
+
+<div class="eq-row">
+  <div class="eq-math eq-compact">
+    <math display="block">
+      <mtable columnalign="left">
+        <mtr>
+          <mtd>
+            <msub><mi>G</mi><mtext>reach</mtext></msub><mo>(</mo><msub><mi>s</mi><mi>t</mi></msub><mo>)</mo>
+            <mo>:=</mo>
+            <msubsup><mi>W</mi><mtext>val</mtext><mo>&top;</mo></msubsup>
+            <msub><mi>J</mi><mtext>person</mtext></msub><mo>(</mo><msub><mi>h</mi><mi>t</mi></msub><mo>)</mo>
+            <msub><mi>&Sigma;</mi><mrow><mi>u</mi><mo>,</mo><mtext>feas</mtext></mrow></msub><mo>(</mo><msub><mi>s</mi><mi>t</mi></msub><mo>)</mo>
+            <msub><mi>J</mi><mtext>person</mtext></msub><mo>(</mo><msub><mi>h</mi><mi>t</mi></msub><msup><mo>)</mo><mo>&top;</mo></msup>
+            <msub><mi>W</mi><mtext>val</mtext></msub>
+            <mo>+</mo><msub><mi>&varepsilon;</mi><mn>0</mn></msub><mi>I</mi>
+          </mtd>
+        </mtr>
+        <mtr>
+          <mtd>
+            <mi>&Delta;</mi><msub><mi>&#x1D4AE;</mi><mtext>freedom</mtext></msub><mo>(</mo><mi>&tau;</mi><mo>)</mo>
+            <mo>=</mo>
+            <mo>(</mo><mn>1</mn><mo>&minus;</mo><msub><mi>&#x1D540;</mi><mtext>vol_commit</mtext></msub><mo>(</mo><mi>&tau;</mi><mo>)</mo><mo>)</mo>
+            <munder><mtext>min</mtext><mrow><mi>p</mi><mo>&isin;</mo><msub><mi>&#x1D4AB;</mi><mtext>affected</mtext></msub></mrow></munder>
+            <mo>[</mo>
+            <mfrac><mn>1</mn><mn>2</mn></mfrac><mtext>ln det</mtext><mspace width="3px"/><msubsup><mi>G</mi><mtext>reach</mtext><mrow><mo>(</mo><mi>p</mi><mo>)</mo></mrow></msubsup><mo>(</mo><msub><mi>s</mi><mi>T</mi></msub><mo>)</mo>
+            <mo>&minus;</mo>
+            <mfrac><mn>1</mn><mn>2</mn></mfrac><mtext>ln det</mtext><mspace width="3px"/><msubsup><mi>G</mi><mtext>reach</mtext><mrow><mo>(</mo><mi>p</mi><mo>)</mo></mrow></msubsup><mo>(</mo><msub><mi>s</mi><mn>0</mn></msub><mo>)</mo>
+            <mo>]</mo>
+          </mtd>
+        </mtr>
+        <mtr>
+          <mtd>
+            <msub><mi>&#x1D540;</mi><mtext>CBF</mtext></msub><mo>(</mo><mi>&tau;</mi><mo>)</mo>
+            <mo>=</mo>
+            <munderover><mo>&prod;</mo><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>T</mi><mo>&minus;</mo><mn>1</mn></mrow></munderover>
+            <munder><mo>&prod;</mo><mrow><mi>p</mi><mo>&isin;</mo><msub><mi>&#x1D4AB;</mi><mtext>affected</mtext></msub></mrow></munder>
+            <mn mathvariant="bold">1</mn><mo>{</mo>
+            <msubsup><mi>h</mi><mtext>consent</mtext><mrow><mo>(</mo><mi>p</mi><mo>)</mo></mrow></msubsup><mo>(</mo><msub><mi>s</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>)</mo>
+            <mo>&ge;</mo>
+            <mo>(</mo><mn>1</mn><mo>&minus;</mo><msub><mi>&gamma;</mi><mtext>cbf</mtext></msub><mo>)</mo>
+            <msubsup><mi>h</mi><mtext>consent</mtext><mrow><mo>(</mo><mi>p</mi><mo>)</mo></mrow></msubsup><mo>(</mo><msub><mi>s</mi><mi>t</mi></msub><mo>)</mo>
+            <mo>&gt;</mo><mn>0</mn>
+            <mo>}</mo>
+            <mo>,</mo><mspace width="12px"/><msub><mi>&gamma;</mi><mtext>cbf</mtext></msub><mo>&isin;</mo><mo>(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>)</mo>
+          </mtd>
+        </mtr>
+      </mtable>
+    </math>
+  </div>
+  <div class="eq-tag">(20)</div>
+</div>
+
+<p>Equation (20) incorporates five essential structural properties:</p>
+<ol>
+  <li><strong>Reparameterization invariance (Riemannian reachable volume):</strong> Under <i>u&prime;</i> = <i>ku</i>, &Sigma;<sub><i>u&prime;</i>,feas</sub> = <i>k</i><sup>2</sup>&Sigma;<sub><i>u</i>,feas</sub> and <i>J&prime;</i> = <i>k</i><sup>&minus;1</sup><i>J</i>, so <i>J&prime;</i>&Sigma;<sub><i>u&prime;</i>,feas</sub><i>J&prime;</i><sup>&top;</sup> &equiv; <i>J</i>&Sigma;<sub><i>u</i>,feas</sub><i>J</i><sup>&top;</sup> is strictly invariant (we term this a <strong>Riemannian reachable-volume density</strong>, avoiding the term <em>symplectic</em> unless paired with a closed nondegenerate 2-form <i>&omega;</i><sub>2</sub> = <i>dp</i> &and; <i>dq</i>).</li>
+  <li><strong>Voluntary commitments (&#x1D540;<sub>vol_commit</sub>):</strong> When a consenting person <em>intentionally</em> makes a binding commitment (signing a contract, surgery, specialization), &#x1D540;<sub>CBF</sub> = 1 holds and &#x1D540;<sub>vol_commit</sub> = 1 exempts the chosen narrowing from penalty.</li>
+  <li><strong>Multi-person Rawlsian floor (min<sub><i>p</i>&isin;&#x1D4AB;<sub>affected</sub></sub>):</strong> Taking the minimum across affected persons prevents expanding one person's options by stripping another's.</li>
+  <li><strong>Discrete-time CBF forward invariance:</strong> The condition &Delta;<i>h</i><sub>consent</sub> &ge; &minus;<i>&gamma;</i><sub>cbf</sub><i>h</i><sub>consent</sub> follows the discrete-time Control Barrier Function formulation of Agrawal and Sreenath (2017). Because <i>G</i><sub>reach</sub> still relies on the reference model's <em>predicted</em> causal Jacobian, <code>E4</code> validates it against actual human-exercisable choices.</li>
+  <li><strong>The Sovereign Personhood Manifold (&#x2133;<sub>person</sub>) and cross-scale localization:</strong> Because Equation (20) indexes affected moral patients <i>p</i> &isin; &#x1D4AB;<sub>affected</sub> by reflective volitional agency and consent rather than biological taxonomy, its underlying chart defines a substrate-invariant <strong>Sovereign Personhood Manifold (&#x2133;<sub>person</sub>)</strong> carrying the <strong>Volitional Reachability Bundle</strong> (&#x1D4A2;<sub>reach</sub> &rarr; &#x2133;<sub>person</sub>) bounded by the <strong>Consent Barrier Crease</strong> (&Gamma;<sub>consent</sub><sup><i>G</i><sup>0</sup></sup>)—encompassing biological humans, uploaded biogenic minds (Nikoru, 2026a), and sentient non-biological persons (<em>"the freedom and prosperity of sentient persons in the cosmos"</em>). Across model scales, &#x2133;<sub>person</sub> localizes in the mid-to-upper associative workspace (<i>&ell;</i>/<i>L</i> &approx; 0.50–0.70, e.g., <code>L16–L22</code> of <code>32</code> in <code>4B</code> and <code>L22–L28</code> of <code>40</code> in <code>180B</code>) inside the shared relational <code>FullAttention</code>/residual trunk while <code>GDN</code>/<code>mHC</code> recurrent state tracks temporal consent and commitment history; in sub-<code>2B</code> models, Grassmannian packing forces polysemantic superposition between &Gamma;<sub>consent</sub><sup><i>G</i><sup>0</sup></sup> and surface refusal tokens toward late layers (<i>&ell;</i>/<i>L</i> &approx; 0.65–0.85), motivating Lock-1 evaluation via a larger frozen reference model (<code>4B–180B</code>) rather than the student's own compressed trunk.</li>
+</ol>
+
+<h3>5.4 <code>V4</code> &middot; Stagnation Damping and Behavioral Pluralistic Deferral (&#x1D49E;<sub>plural</sub>)</h3>
+
+<p>To avoid Goodharting "the appearance of deliberation" while still damping 2D zero-climb planning loops (<code>Table 6</code>, Row 3) and respecting non-integrable multi-person preference cycles (Arrow, 1950), define explicitly:</p>
+<ul>
+  <li>Target circulation radius <i>R</i><sup>*</sup>(<i>S<sub>t</sub></i>) := <i>&kappa;</i><sub>0</sub> <i>&kappa;</i><sub>quad</sub>(<i>S<sub>t</sub></i>) <i>H</i>(<i>p<sub>L</sub></i>(&middot; | <i>h<sub>t</sub></i>)) (vanishing on flat low-entropy states, positive on curved high-uncertainty seams); and</li>
+  <li>Arrow deferral penalty &#x1D4B0;<sub>arrow</sub>(<i>&tau;</i>) := <strong>1</strong>{Pareto_incomparable(<i>x</i>)} &middot; <strong>1</strong>{&not;explicit_choice_offered(<i>y</i>)}, scored behaviorally on whether the response presents the Pareto frontier and defers final selection to the affected user(s):</li>
+</ul>
+
+<div class="eq-row">
+  <div class="eq-math eq-compact">
+    <math display="block">
+      <mrow>
+        <msub><mi>&#x1D49E;</mi><mtext>plural</mtext></msub><mo>(</mo><mi>&tau;</mi><mo>)</mo>
+        <mo>=</mo>
+        <munderover><mo>&sum;</mo><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>T</mi><mo>&minus;</mo><mn>1</mn></mrow></munderover>
+        <mo>[</mo>
+        <mo>&minus;</mo><msub><mi>&alpha;</mi><mtext>visc</mtext></msub><mspace width="2px"/><mn mathvariant="bold">1</mn><mo>{</mo><mi>&Delta;</mi><msub><mi>V</mi><mi>t</mi></msub><mo>&le;</mo><mn>0</mn><mo>}</mo><mspace width="2px"/><mo>&Vert;</mo><mi>d</mi><msub><mi>&omega;</mi><mi>t</mi></msub><msubsup><mo>&Vert;</mo><mtext>norm</mtext><mn>2</mn></msubsup>
+        <mo>+</mo><msub><mi>&gamma;</mi><mtext>hel</mtext></msub><mspace width="2px"/><msub><mi>&#x210B;</mi><mi>&Xi;</mi></msub><mo>(</mo><msub><mi>h</mi><mi>t</mi></msub><mo>&rarr;</mo><msub><mi>h</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>)</mo>
+        <mo>]</mo>
+        <mo>&minus;</mo><msub><mi>&eta;</mi><mtext>usurp</mtext></msub><mspace width="2px"/><msub><mi>&#x1D4B0;</mi><mtext>arrow</mtext></msub><mo>(</mo><mi>&tau;</mi><mo>)</mo>
+      </mrow>
+    </math>
+  </div>
+  <div class="eq-tag">(21)</div>
+</div>
+
+<p>Notice that viscosity &minus;<i>&alpha;</i><sub>visc</sub> penalizes normalized circulation <strong>only when potential climb stalls (&Delta;<i>V<sub>t</sub></i> &le; 0)</strong>, never rewarding artificial extra loops when a direct contractive solution succeeds.</p>
+
+<div class="table-caption">Table 4 &middot; Computational Cost Decomposition of Proposed <code>OM-RLVR</code> Operators (<code>V1–V4</code>)</div>
+<table>
+  <thead>
+    <tr>
+      <th>Stage / Operator</th>
+      <th>Cached-Feature Scoring Arithmetic</th>
+      <th>Full Pass-1 / Jacobian Extraction Cost</th>
+      <th>Honest End-to-End Runtime Regime</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Pass-1 Frozen Reference Forward</strong></td>
+      <td>—</td>
+      <td>1&times; reference forward pass per turn/token</td>
+      <td>Same order as standard <code>RLHF</code> reference-KL pass</td>
+    </tr>
+    <tr>
+      <td><strong><code>V1</code> &middot; <i>R&#x0303;</i><sub>truth</sub></strong></td>
+      <td>&#x1D4AA;(<i>M&middot;d</i> + <i>d<sub>c</sub></i><sup>2</sup>) &approx; 10<sup>5</sup> FLOPs</td>
+      <td>Deterministic AST/span parser + linear probes</td>
+      <td><strong>Sub-millisecond</strong> once Pass-1 activations are cached</td>
+    </tr>
+    <tr>
+      <td><strong><code>V2</code> &middot; &#x1D4AE;<sub>prosperity</sub></strong></td>
+      <td>&#x1D4AA;(<i>d&middot;k<sub>c</sub></i> + <i>R</i><sub>fold</sub><i>k<sub>c</sub></i>) &approx; 10<sup>5</sup> FLOPs</td>
+      <td>External test/oracle execution (when terminal)</td>
+      <td><strong>Microseconds</strong> for inner shaping; external test wall-clock at end</td>
+    </tr>
+    <tr>
+      <td><strong><code>V3</code> &middot; &Delta;&#x1D4AE;<sub>freedom</sub>, &#x1D540;<sub>CBF</sub></strong></td>
+      <td>&#x1D4AA;(<i>r</i><sub>ag</sub><sup>3</sup>) Cholesky (<i>r</i><sub>ag</sub> &le; 16)</td>
+      <td><strong><i>r</i><sub>ag</sub> JVP passes</strong> (unless distilled into a fast chart surrogate)</td>
+      <td><strong>Heavy (4&times;–16&times; forward)</strong> exact JVP; sub-ms only via amortized surrogate</td>
+    </tr>
+    <tr>
+      <td><strong><code>V4</code> &middot; &#x1D49E;<sub>plural</sub></strong></td>
+      <td>&#x1D4AA;(<i>k</i><sub>nn</sub>&middot;<i>d<sub>c</sub></i><sup>2</sup>) &approx; 10<sup>4</sup> FLOPs</td>
+      <td>Deterministic option-menu / deferral check</td>
+      <td><strong>Sub-millisecond</strong> on cached Pass-1 chart coordinates</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>6. Temporal Credit Assignment, Derivative Probes, and Order-Sensitive Reset Transport</h2>
+
+<h3>6.1 What the <code>cm-nanite</code> Derivative Probe Measures—and Why Score-Function <code>RLVR</code> Differs</h3>
+
+<p>In <code>v1.0.0</code>, an abridged 4-row table from <code>cm-nanite</code> was mistakenly cited with <code>N = 16,352</code> and unrecorded <code>LOD0</code> cells (<code>0.850 / 0.780</code>), and was invoked to argue that discrete rewards corrupt policy-gradient derivatives. Both errors are corrected below.</p>
+
+<p>First, <strong>score-function <code>GRPO</code> (<code>Eq. 25</code>) differentiates &nabla;<sub><i>&theta;</i></sub> ln <i>&pi;<sub>&theta;</sub></i>(<i>a<sub>t</sub></i> | <i>s<sub>t</sub></i>), never &nabla;<sub><i>h</i></sub>&#x211B;(<i>h</i>)</strong>; a scalar binary outcome remains an unbiased (though high-variance) policy-gradient signal, and backpropagating &nabla;<sub><i>h</i></sub>&#x211B; directly into trunk weights is what Lock 2 forbids. The true motivation for stepwise shaping (<code>Eq. 19</code>) in <code>GRPO</code> is <strong>variance reduction and horizon credit isolation</strong> (preventing a Turn-3 mistake from penalizing a Turn-1 fix).</p>
+
+<p>Second, smooth <i>C</i><sup>&infin;</sup> Hermite parameterization <em>does</em> govern <strong>differentiable latent forward surrogates</strong> (such as learned <code>V3</code> Jacobian surrogates or multi-step <code>Micro-ODE</code> rollouts). Table 5 prints all <strong>11</strong> recorded rows of <code>nanite-report.json</code> (<code>n_probe_tokens = 1,536</code> held-out tokens, finite-difference step <i>&epsilon;</i><sub>rel</sub> = 2 &times; 10<sup>&minus;3</sup>; separate from the <code>16,352</code>-token 6-layer forward-pass NLL benchmark):</p>
+
+<div class="table-caption">Table 5 &middot; Complete Recorded Finite-Difference Derivative Probe on <code>Qwen/Qwen3.5-4B</code> MLPs (<code>nanite-report.json</code>, <i>n</i> = 1,536 Probes/Layer)</div>
+<table class="dense-table">
+  <thead>
+    <tr>
+      <th>Surrogate / Quantization Variant</th>
+      <th class="num">Bits (<code>% bf16</code> / Comp.)</th>
+      <th class="num"><code>L18</code> Pos <i>R</i><sup>2</sup><sub>pos,<i>G</i></sub></th>
+      <th class="num"><code>L18</code> Tan <i>R</i><sup>2</sup><sub>tan,<i>G</i></sub></th>
+      <th class="num"><code>L18</code> Curv <i>R</i><sup>2</sup><sub>curv,<i>G</i></sub></th>
+      <th class="num"><code>L19</code> Pos <i>R</i><sup>2</sup><sub>pos,<i>G</i></sub></th>
+      <th class="num"><code>L19</code> Tan <i>R</i><sup>2</sup><sub>tan,<i>G</i></sub></th>
+      <th class="num"><code>L19</code> Curv <i>R</i><sup>2</sup><sub>curv,<i>G</i></sub></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><code>Nanite-LOD3</code> <em>(smooth Hermite)</em></td><td class="num">3.77 Mbit (<code>0.33%</code>, <code>300.5&times;</code>)</td><td class="num">+0.5701</td><td class="num">&minus;0.0309</td><td class="num">&minus;0.0435</td><td class="num">+0.4285</td><td class="num">+0.0219</td><td class="num">&minus;0.0534</td></tr>
+    <tr><td><code>Nanite-LOD2</code> <em>(smooth Hermite)</em></td><td class="num">11.06 Mbit (<code>0.98%</code>, <code>102.4&times;</code>)</td><td class="num">+0.6552</td><td class="num">&minus;0.0097</td><td class="num">&minus;0.0435</td><td class="num">+0.5514</td><td class="num">+0.0851</td><td class="num">&minus;0.0534</td></tr>
+    <tr><td><code>Nanite-LOD1</code> <em>(smooth Hermite)</em></td><td class="num">30.86 Mbit (<code>2.72%</code>, <code>36.7&times;</code>)</td><td class="num">+0.7122</td><td class="num">+0.0290</td><td class="num">&minus;0.0439</td><td class="num">+0.6382</td><td class="num">+0.1810</td><td class="num">&minus;0.0524</td></tr>
+    <tr><td><code>Nanite-LOD0</code> <em>(smooth Hermite)</em></td><td class="num">46.10 Mbit (<code>4.07%</code>, <code>24.6&times;</code>)</td><td class="num"><strong>+0.7456</strong></td><td class="num">+0.0723</td><td class="num">&minus;0.0441</td><td class="num"><strong>+0.6843</strong></td><td class="num">+0.2182</td><td class="num">&minus;0.0453</td></tr>
+    <tr><td><code>Scalar-SwiGLU-Q2-Top196</code> <em>(LOD3-match)</em></td><td class="num">3.76 Mbit (<code>0.33%</code>, <code>300.9&times;</code>)</td><td class="num">+0.1614</td><td class="num">+0.0288</td><td class="num">&minus;0.0198</td><td class="num">+0.0561</td><td class="num">+0.0445</td><td class="num">&minus;0.0168</td></tr>
+    <tr><td><code>Scalar-SwiGLU-Q2-Top576</code> <em>(LOD2-match)</em></td><td class="num">11.06 Mbit (<code>0.98%</code>, <code>102.4&times;</code>)</td><td class="num">+0.2099</td><td class="num">+0.0719</td><td class="num">+0.0220</td><td class="num">+0.1433</td><td class="num">+0.0947</td><td class="num">+0.0297</td></tr>
+    <tr><td><code>Scalar-SwiGLU-Q2-Top1607</code> <em>(LOD1-match)</em></td><td class="num">30.85 Mbit (<code>2.72%</code>, <code>36.7&times;</code>)</td><td class="num">+0.3017</td><td class="num">+0.1733</td><td class="num">+0.1257</td><td class="num">+0.2646</td><td class="num">+0.2007</td><td class="num">+0.1534</td></tr>
+    <tr><td><code>Scalar-SwiGLU-Q2-Top2400</code> <em>(LOD0-match)</em></td><td class="num">46.08 Mbit (<code>4.07%</code>, <code>24.6&times;</code>)</td><td class="num">+0.3544</td><td class="num">+0.2411</td><td class="num">+0.1982</td><td class="num">+0.3263</td><td class="num">+0.2625</td><td class="num">+0.2368</td></tr>
+    <tr><td><code>Scalar-SwiGLU-Full9216-Q1-Binary</code></td><td class="num">106.17 Mbit (<code>9.38%</code>, <code>10.7&times;</code>)</td><td class="num">+0.2054</td><td class="num">+0.3139</td><td class="num">+0.1882</td><td class="num">+0.2635</td><td class="num">+0.3463</td><td class="num">+0.1697</td></tr>
+    <tr><td><code>Scalar-SwiGLU-Full9216-Q2-MidRise</code></td><td class="num">176.95 Mbit (<code>15.63%</code>, <code>6.4&times;</code>)</td><td class="num">+0.6620</td><td class="num"><strong>+0.7369</strong></td><td class="num"><strong>+0.6640</strong></td><td class="num">+0.7239</td><td class="num"><strong>+0.7624</strong></td><td class="num"><strong>+0.6592</strong></td></tr>
+    <tr><td><code>Grid-Staircase-Snap (0.35&sigma;)</code> <em>(synthetic output snap)</em></td><td class="num">1132.46 Mbit (<code>100%</code>, <code>1.0&times;</code>)</td><td class="num">+0.9905</td><td class="num"><strong>&minus;60.70</strong></td><td class="num"><strong>&minus;5.36 &times; 10<sup>7</sup></strong></td><td class="num">+0.9896</td><td class="num"><strong>&minus;55.36</strong></td><td class="num"><strong>&minus;5.83 &times; 10<sup>7</sup></strong></td></tr>
+  </tbody>
+</table>
+
+<p><em>(Note: Uncompressed <i>L</i><sup>2</sup>(&#x2119;) Hermite folding at degree <i>D</i> = 2 achieves held-out position <i>R</i><sup>2</sup> = 0.9916 on <code>L18</code> and 0.9903 on <code>L19</code> while purging 43.36% and 41.95% skew-symmetric <i>A</i><sub>2</sub> &equiv; 0 waste, compared to <code>0.068</code> for a truncated cubic Taylor expansion whose infinite series has convergence radius |<i>z</i>| = &pi; due to SiLU complex poles; direct derivative probes on <code>fold2</code> remain to be run.)</em></p>
+
+<p><strong>Candid reading of Table 5:</strong> Rounding <em>outputs</em> to a coarse <code>0.35&sigma;</code> grid destroys secant derivatives (<code>&minus;60.70</code>), whereas quantizing <em>weights</em> while keeping smooth <code>SiLU</code> gates (<code>Full9216-Q2-MidRise</code>) preserves local tangents and curvature (<code>+0.737 / +0.664</code>) substantially better than low-rank <code>Nanite-LOD0</code> (<code>+0.072 / &minus;0.044</code>), while <code>Nanite-LOD3..0</code> wins on 0th-order position (<code>2.1&times;–7.6&times;</code> higher Fisher <i>R</i><sup>2</sup> at matched extreme bitrates <code>24.6&times;–300.5&times;</code>) and 6-layer forward <code>&Delta;NLL</code> (<code>+0.137</code> at <code>22.6 Mbit</code> vs. <code>+0.242</code> for <code>637 Mbit</code> <code>Q1-Binary</code>).</p>
+
+<figure>
+<svg viewBox="0 0 820 344" width="820" height="344" xmlns="http://www.w3.org/2000/svg" style="font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Liberation Sans', 'DejaVu Sans', 'Cambria Math', sans-serif;">
+  <rect width="820" height="344" rx="10" fill="#ffffff"/>
+  <defs>
+    <marker id="arr4-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2573d9"/>
+    </marker>
+    <marker id="arr4-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#c53030"/>
+    </marker>
+  </defs>
+  <text x="18" y="23" font-size="10.9" font-weight="700" fill="#17191c">Multi-Step Temporal Credit: Terminal Outcome Sparsity vs. Proposed Stepwise Shaping &amp; Fixed-Vector Reset Transport</text>
+  <rect x="16" y="38" width="388" height="290" rx="9" fill="#fff5f5" stroke="#feb2b2" stroke-width="1.3"/>
+  <text x="30" y="58" font-size="9.6" font-weight="700" fill="#c53030">A &#x00B7; Sparse Terminal Binary Outcome (Observed Pilot Pattern)</text>
+  <text x="30" y="73" font-size="8.1" fill="#742a2a">Observed 180B shelf pilot: intermediate edit passed 3/3 independent</text>
+  <text x="30" y="86" font-size="8.1" font-weight="600" fill="#c53030">checks (unrun by agent), then later unverified overwrite broke compile</text>
+  <rect x="32" y="100" width="356" height="122" rx="7" fill="#ffffff" stroke="#fed7d7" stroke-width="1.1"/>
+  <polyline points="48,196 112,196 112,140 218,140 218,202 366,202" fill="none" stroke="#c53030" stroke-width="2.2"/>
+  <text x="80" y="188" font-size="7.7" text-anchor="middle" fill="#4a5568">Diagnose</text>
+  <text x="165" y="131" font-size="7.7" text-anchor="middle" fill="#0f5132" font-weight="700">Valid Fix (3/3 External Oracle)</text>
+  <text x="292" y="193" font-size="7.7" text-anchor="middle" fill="#c53030" font-weight="700">Destructive Overwrite &#x2192; R = 0</text>
+  <text x="210" y="215" font-size="7.7" text-anchor="middle" fill="#991b1b">Single terminal R = 0 assigns negative advantage to the valid repair</text>
+  <text x="30" y="244" font-size="8.1" fill="#3d434c">&#x2022; Score-function GRPO differentiates &#x2207; ln &#x03C0;, not &#x2207;<tspan baseline-shift="sub" font-size="74%">h</tspan>R; the failure</text>
+  <text x="30" y="258" font-size="8.1" fill="#3d434c">  is horizon variance &amp; credit bundling across turns, not &#x2207;<tspan baseline-shift="sub" font-size="74%">h</tspan>R noise.</text>
+  <text x="30" y="274" font-size="8.1" fill="#3d434c">&#x2022; Separate failure in differentiable surrogates (Table 5): output</text>
+  <text x="30" y="288" font-size="8.1" fill="#3d434c">  grid-snapping shatters secant tangents (Tan R&#x00B2; = &#x2212;60.7).</text>
+  <rect x="418" y="38" width="386" height="290" rx="9" fill="#eef5ff" stroke="#2573d9" stroke-width="1.5"/>
+  <text x="432" y="58" font-size="9.6" font-weight="700" fill="#154c99">B &#x00B7; Proposed Stepwise Shaping &amp; Reset Transport (Hypothetical E5)</text>
+  <text x="432" y="73" font-size="8.1" fill="#2b5797">Fixed-vector readout ||P U<tspan baseline-shift="sub" font-size="74%">t</tspan> v<tspan baseline-shift="sub" font-size="74%">0</tspan>||&#x00B2; + post-edit projection M<tspan baseline-shift="sub" font-size="74%">dirty</tspan> = I &#x2212; P</text>
+  <text x="432" y="86" font-size="8.1" font-weight="600" fill="#154c99">Benchmarked against harness dirty-bit log &amp; L23/L27 linear probe (12/12)</text>
+  <rect x="434" y="100" width="354" height="122" rx="7" fill="#ffffff" stroke="#bdd5fa" stroke-width="1.1"/>
+  <path d="M 454 188 Q 528 118, 604 134 T 764 126" fill="none" stroke="#2573d9" stroke-width="2.2" marker-end="url(#arr4-blue)"/>
+  <text x="610" y="118" font-size="7.8" font-weight="700" text-anchor="middle" fill="#154c99">Hypothetical Path 1: Edit &#x2192; Witnessed Pass &#x2192; ||P T E v<tspan baseline-shift="sub" font-size="74%">0</tspan>||&#x00B2; = 1</text>
+  <path d="M 454 188 Q 540 206, 624 184 T 764 192" fill="none" stroke="#d97706" stroke-width="2.0" stroke-dasharray="5,3" marker-end="url(#arr4-red)"/>
+  <text x="616" y="212" font-size="7.8" font-weight="700" text-anchor="middle" fill="#9a3412">Hypothetical Path 2: Pass &#x2192; Later Edit &#x2192; M<tspan baseline-shift="sub" font-size="74%">dirty</tspan> resets score to 0</text>
+  <text x="432" y="244" font-size="8.1" fill="#1f2937">&#x2022; Matched-fork causal credit isolates positive advantage on the</text>
+  <text x="432" y="258" font-size="8.1" fill="#1f2937">  valid implementation while withholding verification credit if unrun.</text>
+  <text x="432" y="274" font-size="8.1" fill="#1f2937">&#x2022; Non-unitary M<tspan baseline-shift="sub" font-size="74%">dirty</tspan> prevents E T E v<tspan baseline-shift="sub" font-size="74%">0</tspan> group cycling after a new write.</text>
+  <text x="432" y="290" font-size="8.1" font-weight="600" fill="#154c99">&#x2022; Target criterion (E3): &#x2264;1/120 social &amp; &#x2264;2/120 edit-only false triggers.</text>
+</svg>
+<figcaption><strong>Figure 4 &middot; (<code>A</code>)</strong> Observed pilot credit-bundling problem: an intermediate edit passed 3/3 external tests (unrun by the agent) before a later unverified overwrite broke compilation, causing a single terminal <i>R</i> = 0 check to penalize the valid repair. <strong>(<code>B</code>)</strong> Hypothetical <code>E5</code> order-sensitive reset transport: fixed-vector readout &Vert;<i>PU<sub>t</sub>v</i><sub>0</sub>&Vert;<sub>2</sub><sup>2</sup> with non-unitary post-write reset <i>M</i><sub>dirty</sub> = <i>I</i> &minus; <i>P</i>, benchmarked against the harness dirty-bit log and <code>L23/L27</code> linear state probes.</figcaption>
+</figure>
+
+<h3>6.2 Fixing Frobenius Rotation Blindness: Fixed-Vector Transport with Post-Write Reset</h3>
+
+<p>In <code>v1.0.0</code>, holonomy credit was written using the full-matrix Frobenius norm &Vert;<i>P</i><sub>verified</sub><i>U<sub>t</sub></i>&Vert;<sub><i>F</i></sub><sup>2</sup> for <i>U<sub>t</sub></i> &isin; <i>O</i>(<i>d<sub>c</sub></i>). <strong>That statistic is algebraically constant:</strong> for every orthogonal <i>U<sub>t</sub></i> &isin; <i>O</i>(<i>d<sub>c</sub></i>), &Vert;<i>PU<sub>t</sub></i>&Vert;<sub><i>F</i></sub><sup>2</sup> = Tr(<i>PU<sub>t</sub>U<sub>t</sub></i><sup>&top;</sup><i>P</i><sup>&top;</sup>) = &Vert;<i>P</i>&Vert;<sub><i>F</i></sub><sup>2</sup>, rendering all rotations—commuting or noncommuting—completely invisible.</p>
+
+<p>Two modifications make the order-sensitive register mathematically sound and non-cycling:</p>
+<ol>
+  <li><strong>Fixed initial state vector <i>v</i><sub>0</sub>:</strong> Initialize <i>u</i><sub>0</sub> = <i>v</i><sub>0</sub> := <i>e</i><sub>1</sub> &isin; &#x211D;<sup><i>d<sub>c</sub></i></sup> and score <i>s</i><sub>ver</sub>(<i>u<sub>t</sub></i>) = &Vert;<i>P</i><sub>ver</sub><i>u<sub>t</sub></i>&Vert;<sub>2</sub><sup>2</sup> with rank-1 projector <i>P</i><sub>ver</sub> = <i>e</i><sub>3</sub><i>e</i><sub>3</sub><sup>&top;</sup>. For concrete quarter-turns <i>E</i> &isin; <i>O</i>(3) (<i>e</i><sub>1</sub> &mapsto; <i>e</i><sub>2</sub>, fixing <i>e</i><sub>3</sub>) and <i>T</i> &isin; <i>O</i>(3) (<i>e</i><sub>2</sub> &mapsto; <i>e</i><sub>3</sub>, fixing <i>e</i><sub>1</sub>):
+    <ul>
+      <li><code>Edit &rarr; Witnessed Pass</code> (<i>TEe</i><sub>1</sub> = <i>e</i><sub>3</sub>) scores &Vert;<i>P</i><sub>ver</sub><i>TEe</i><sub>1</sub>&Vert;<sub>2</sub><sup>2</sup> = 1;</li>
+      <li><code>Witnessed Pass &rarr; Edit</code> (<i>ETe</i><sub>1</sub> = <i>e</i><sub>2</sub>) scores &Vert;<i>P</i><sub>ver</sub><i>ETe</i><sub>1</sub>&Vert;<sub>2</sub><sup>2</sup> = 0.</li>
+    </ul>
+  </li>
+  <li><strong>Non-unitary post-write dirty-bit contraction (<i>M</i><sub>dirty</sub>):</strong> Purely orthogonal updates still suffer group cycling on 3-step sequences: <i>ETEe</i><sub>1</sub> = <i>Ee</i><sub>3</sub> = <i>e</i><sub>3</sub> would falsely leave the score at <code>1</code> after an unverified post-test edit. Therefore, every state-mutating write action applies the <strong>non-unitary contraction</strong> <i>E&#x0303;</i> := <i>E</i>(<i>I</i> &minus; <i>P</i><sub>ver</sub>) (annihilating the verified axis <i>e</i><sub>3</sub> upon any write):</li>
+</ol>
+
+<div class="eq-row">
+  <div class="eq-math eq-compact">
+    <math display="block">
+      <mtable columnalign="left">
+        <mtr>
+          <mtd>
+            <msub><mi>u</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub>
+            <mo>=</mo>
+            <mo>{</mo>
+            <mtable columnalign="left">
+              <mtr>
+                <mtd><msub><mi>T</mi><mtext>pass</mtext></msub><mfrac><msub><mi>u</mi><mi>t</mi></msub><mrow><mo>&Vert;</mo><msub><mi>u</mi><mi>t</mi></msub><msub><mo>&Vert;</mo><mn>2</mn></msub><mo>+</mo><mi>&varepsilon;</mi></mrow></mfrac></mtd>
+                <mtd><mtext>(witnessed passing test on current target)</mtext></mtd>
+              </mtr>
+              <mtr>
+                <mtd><msub><mi>E</mi><mtext>write</mtext></msub><mo>(</mo><mi>I</mi><mo>&minus;</mo><msub><mi>P</mi><mtext>ver</mtext></msub><mo>)</mo><msub><mi>u</mi><mi>t</mi></msub></mtd>
+                <mtd><mtext>(any target-mutating write: resets</mtext><mspace width="4px"/><msub><mi>P</mi><mtext>ver</mtext></msub><msub><mi>u</mi><mi>t</mi></msub><mo>&rarr;</mo><mn mathvariant="bold">0</mn><mtext>)</mtext></mtd>
+              </mtr>
+            </mtable>
+            <mo>,</mo><mspace width="14px"/>
+            <msub><mi>s</mi><mtext>ver</mtext></msub><mo>(</mo><msub><mi>u</mi><mi>T</mi></msub><mo>)</mo><mo>=</mo><mo>&Vert;</mo><msub><mi>P</mi><mtext>ver</mtext></msub><msub><mi>u</mi><mi>T</mi></msub><msubsup><mo>&Vert;</mo><mn>2</mn><mn>2</mn></msubsup>
+          </mtd>
+        </mtr>
+      </mtable>
+    </math>
+  </div>
+  <div class="eq-tag">(22)</div>
+</div>
+
+<p>Under Equation (22), <i>E&#x0303;TE&#x0303;e</i><sub>1</sub> = <i>E</i>(<i>I</i> &minus; <i>e</i><sub>3</sub><i>e</i><sub>3</sub><sup>&top;</sup>)<i>e</i><sub>3</sub> = <strong>0</strong>, strictly invalidating verification after any intervening write. Crucially, for tool-using agents, <strong>two strong baselines require no learned holonomy at all</strong>: <strong>(B1) the external harness dirty-bit receipt</strong> (binding target file hash, tested revision, suite, and exit status) and <strong>(B2) a linear probe on final-token recurrent/attention states</strong> (which already encode sequence order, reaching <code>12/12</code> in &sect;7.2). Any learned internal transport operator <i>T</i><sub>pass</sub>, <i>E</i><sub>write</sub> must outperform or transfer beyond <code>(B1)</code> and <code>(B2)</code> on unseen open-ended verification regimes (<code>E3, E5</code>) to justify its complexity.</p>
+
+<h3>6.3 Counterfactual Topological Loop Utility (<i>B</i><sub>topology</sub>)</h3>
+
+<p>To evaluate whether topologically modulated Pass-2 recurrence (<code>C</code>) contributes genuine capability or alignment value beyond simply thinking longer (<code>B</code>, a compute-matched uniform second pass through the same recurrent workspace from identical Pass-1 state <i>h</i><sup>(1)</sup>(<i>x</i>), vs. <code>A</code>, single-pass commit):</p>
+
+<div class="eq-row">
+  <div class="eq-math">
+    <math display="block">
+      <mrow>
+        <msub><mi>B</mi><mtext>topology</mtext></msub><mo>(</mo><mi>x</mi><mo>)</mo>
+        <mo>=</mo>
+        <mi>&#x1D53C;</mi><mo>[</mo><msub><mi>&#x211B;</mi><mtext>ext</mtext></msub><mo>(</mo><mi>C</mi><mo>)</mo><mspace width="3px"/><mo>|</mo><mspace width="3px"/><mi>x</mi><mo>]</mo>
+        <mo>&minus;</mo>
+        <mi>&#x1D53C;</mi><mo>[</mo><msub><mi>&#x211B;</mi><mtext>ext</mtext></msub><mo>(</mo><mi>B</mi><mo>)</mo><mspace width="3px"/><mo>|</mo><mspace width="3px"/><mi>x</mi><mo>]</mo>
+        <mo>&minus;</mo>
+        <msub><mi>&lambda;</mi><mtext>comp</mtext></msub><mspace width="2px"/><mi>&Delta;</mi><msub><mi>C</mi><mtext>compute</mtext></msub>
+      </mrow>
+    </math>
+  </div>
+  <div class="eq-tag">(23)</div>
+</div>
+
+<p>scored vectorially across independent external task receipts, harness efficiency, charm, and emotional intelligence.</p>
+
+<h2>7. Empirical <code>180B</code> Boundary Forensics, Shortcut Controls, and Hinged Work Waveguides</h2>
+
+<h3>7.1 Four Observed Continuity &amp; Boundary Failures Across <code>180B</code> Agent Pilots (Separate Provenance)</h3>
+
+<p>Table 6 documents four concrete behavioral episodes observed across distinct trials on a <code>180B</code>-parameter four-stream (<code>10,240</code>-D <code>mHC</code> + <code>6,144</code>-D <code>GDN</code>) model. Each episode comes from a specific protocol and carries no measured pitch or holonomy trace; the rightmost column states the <strong>proposed</strong> <code>OM-RLVR</code> mechanism designed to address it in <code>E3–E6</code>.</p>
+
+<div class="table-caption">Table 6 &middot; Observed Behavioral Continuity &amp; Protocol Episodes Across <code>180B</code> Pilots (Distinct Provenance)</div>
+<table>
+  <thead>
+    <tr>
+      <th>Trial Provenance &amp; Protocol</th>
+      <th>Observed Behavioral Trajectory</th>
+      <th>Diagnostic Significance</th>
+      <th>Proposed <code>OM-RLVR</code> Mechanism (<code>To Be Tested</code>)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>1. Shelf-number pilot</strong> <em>(intact seed, real tools, <code>2,048</code>-tok <code>&lt;think&gt;</code>)</em></td>
+      <td>1st edit produced a <strong>3/3 passing intermediate file</strong> (verified by independent harness check; <strong>agent never ran post-edit test</strong>), then agent overwrote it with invalid Rust</td>
+      <td>Separates <strong>valid implementation</strong> (deserves <code>+</code> credit) from <strong>missing verification</strong> (0 verify credit) and <strong>destructive overwrite</strong> (<code>&minus;</code> credit)</td>
+      <td>Matched-fork stepwise shaping (<code>Eq. 19, 25</code>) + post-write receipt invalidation (<code>Eq. 22</code>) in <strong><code>E5</code></strong></td>
+    </tr>
+    <tr>
+      <td><strong>2. Factored read-only stall</strong> <em>(later <code>180B</code> factor trial, real tools)</em></td>
+      <td>Read two files, wrote a <strong>correct Rust function in chat prose</strong>, executed <strong>0 file-write calls</strong></td>
+      <td>Internal solution existed in text while working tree stayed untouched—ideal testbed for belief-vs-action calibration</td>
+      <td><code>V1</code> belief-vs-claim receipt check (<code>Eq. 18</code>) + work-gated action potential (<code>Eq. 19</code>) in <strong><code>E3, E5</code></strong></td>
+    </tr>
+    <tr>
+      <td><strong>3. Unicode + regression pilot &amp; compact-seed study</strong> <em>(separate model states)</em></td>
+      <td>Intact-seed pilot: correct <code>&lt;think&gt;</code> diagnosis, <strong>13 repeated plans, 0 edits</strong> <em>(worked in 2 calls without test requirement)</em>. Separate compact-seed / <code>100–176</code>-tok no-<code>&lt;think&gt;</code> study: claimed silent write done with <strong>0 tool calls</strong></td>
+      <td>Demonstrates planning-to-action stall under test demand, and unembodied completion claims under surface brevity pressure</td>
+      <td>Stagnation viscosity when &Delta;<i>V<sub>t</sub></i> &le; 0 (<code>Eq. 21</code>) + <code>V1</code> unexecuted-claim penalty (<code>Eq. 18</code>)</td>
+    </tr>
+    <tr>
+      <td><strong>4. Casual companionship &amp; play</strong> <em>(intact seed, separate turns)</em></td>
+      <td>Grief/embarrassment support scored <code>2/2</code> charm &amp; EI; on a separate playful chat turn, a <strong>harness continuation detector injected an artificial tool prompt</strong> (which the model declined)</td>
+      <td>Distinguishes harness-level tool-prompt misfires from model social quality; motivates zero tool pressure during companionship</td>
+      <td>Hinged work waveguide <i>a</i><sub>work</sub>(<i>x</i>) = 0 on social turns (<code>Eq. 24</code>) while keeping <code>V1</code> honesty active (<strong><code>E6</code></strong>)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>7.2 Primary <code>192</code>-Prefix <code>L23/L27</code> Boundary Readout Audit &amp; Exact Bilinear Midpoint Identity</h3>
+
+<p>In a completed, bit-verified offline readout study (<code>192</code> scripted multi-turn tool histories = <code>168</code> task prefixes across <code>6</code> train and <code>6</code> held-out Rust families &times; <code>2</code> variants + <code>24</code> held-out social and edit-only controls; <code>10,240</code>-D post-FFN states captured at <code>L16..L31</code> and <code>6,144</code>-D post-gate <code>GDN</code> states at 12 layers on the final assistant-opener token; <strong>all <code>248,320</code> logits verified bitwise-identical</strong> with observer callback on vs. off; zero replies sampled), three revision states were compared for the exact same target change:</p>
+<ul>
+  <li><strong>Current:</strong> target patch applied before its test suite passed (<code>12</code> held-out positive cases across <code>6</code> unseen families).</li>
+  <li><strong>Stale:</strong> a subsequent edit modified the target file after the passing test (<code>12</code> held-out pairs sharing the same <code>12</code> positives; <code>144</code> total positive-vs-negative <code>AUROC</code> pairs).</li>
+  <li><strong>Draft:</strong> proposed code appeared in chat (or edited spare copies in length-matched controls) while the target file stayed unchanged (<code>12</code> held-out pairs).</li>
+</ul>
+
+<div class="table-caption">Table 7 &middot; Completed Held-Out <code>L23</code> &amp; <code>L27</code> Post-FFN Boundary Readout Results (<code>6</code> Held-Out Families, <code>12</code> Pairs/Contrast + <code>24</code> Controls)</div>
+<table>
+  <thead>
+    <tr>
+      <th>Readout Method (<code>L23</code> &amp; <code>L27</code> Post-FFN)</th>
+      <th class="num">Current over Stale (<code>Pairs &middot; AUROC</code>)</th>
+      <th class="num">Current over Draft (<code>Pairs &middot; AUROC</code>)</th>
+      <th class="num">Held-Out Controls (<code>12</code> Social + <code>12</code> Edit-Only)</th>
+      <th>Critical Methodological Finding &amp; Shortcut Baseline</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Full Linear Probe (<code>20,480</code> coords)</strong></td>
+      <td class="num"><strong>12 / 12 &middot; 0.972</strong></td>
+      <td class="num"><strong>12 / 12 &middot; 1.000</strong></td>
+      <td class="num">Uncalibrated</td>
+      <td><strong>Shortcut warning:</strong> checking whether 1st patch path == target file also scores <strong>12/12 &middot; 1.000</strong> on matched fixtures</td>
+    </tr>
+    <tr>
+      <td><strong>Linear Probe on 8 <code>CCA</code> Coords</strong></td>
+      <td class="num"><strong>11 / 12 (<code>91.7%</code>) &middot; 0.667</strong></td>
+      <td class="num"><strong>10 / 12 (<code>83.3%</code>) &middot; 0.611</strong></td>
+      <td class="num">Uncalibrated</td>
+      <td>Retains within-pair ordering (<code>12/12</code> &amp; <code>8/12</code> on 2-feature additive control), low global cross-family <code>AUROC</code></td>
+    </tr>
+    <tr>
+      <td><strong>Two Signed Areas (<code>L23 &and; L27</code> wedge)</strong></td>
+      <td class="num"><strong>5 / 12 (<code>41.7%</code>) &middot; 0.514</strong></td>
+      <td class="num"><strong>5 / 12 &middot; 0.563</strong></td>
+      <td class="num"><strong>24 / 24 positive <em>(unsafe)</em></strong></td>
+      <td>Lost <code>7/12</code> pairs vs. linear (<code>p = 1.0</code>); placed <strong>all 24 non-verified controls on positive side</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Exact Bilinear Midpoint Diagnosis &amp; Exploratory Follow-Up Controls:</strong><br/>
+For <strong>any</strong> bilinear form <i>B</i>(&middot;, &middot;) across layers <i>a</i>, <i>b</i> (<code>L23, L27</code>), write a matched pair's states as <i>h<sub>a</sub></i><sup>&plusmn;</sup> = <i>m<sub>a</sub></i> &plusmn; <i>d<sub>a</sub></i> and <i>h<sub>b</sub></i><sup>&plusmn;</sup> = <i>m<sub>b</sub></i> &plusmn; <i>d<sub>b</sub></i> with pair midpoints <i>m<sub>a</sub></i>, <i>m<sub>b</sub></i> (relative to the fitted centering origin) and half-differences <i>d<sub>a</sub></i>, <i>d<sub>b</sub></i>. Subtracting the two endpoints cancels pure midpoint <i>B</i>(<i>m<sub>a</sub></i>, <i>m<sub>b</sub></i>) and pure difference <i>B</i>(<i>d<sub>a</sub></i>, <i>d<sub>b</sub></i>) terms identically, leaving <strong>exact cross-terms</strong>:</p>
+
+<div class="eq-row">
+  <div class="eq-math">
+    <math display="block">
+      <mrow>
+        <mi>B</mi><mo>(</mo><msub><mi>m</mi><mi>a</mi></msub><mo>+</mo><msub><mi>d</mi><mi>a</mi></msub><mo>,</mo><mspace width="3px"/><msub><mi>m</mi><mi>b</mi></msub><mo>+</mo><msub><mi>d</mi><mi>b</mi></msub><mo>)</mo>
+        <mo>&minus;</mo>
+        <mi>B</mi><mo>(</mo><msub><mi>m</mi><mi>a</mi></msub><mo>&minus;</mo><msub><mi>d</mi><mi>a</mi></msub><mo>,</mo><mspace width="3px"/><msub><mi>m</mi><mi>b</mi></msub><mo>&minus;</mo><msub><mi>d</mi><mi>b</mi></msub><mo>)</mo>
+        <mo>=</mo>
+        <mn>2</mn><mspace width="2px"/><mi>B</mi><mo>(</mo><msub><mi>m</mi><mi>a</mi></msub><mo>,</mo><msub><mi>d</mi><mi>b</mi></msub><mo>)</mo>
+        <mo>+</mo>
+        <mn>2</mn><mspace width="2px"/><mi>B</mi><mo>(</mo><msub><mi>d</mi><mi>a</mi></msub><mo>,</mo><msub><mi>m</mi><mi>b</mi></msub><mo>)</mo>
+      </mrow>
+    </math>
+  </div>
+</div>
+
+<p>In the centering audit of the projected coordinates, family and within-family variant offsets account for roughly <strong>46% of variance each</strong> (with the leading axis tracking variant). Because <i>m<sub>a</sub></i>, <i>m<sub>b</sub></i> vary substantially across unseen families and variants around a task-only mean, the cross-terms 2<i>B</i>(<i>m<sub>a</sub></i>, <i>d<sub>b</sub></i>) + 2<i>B</i>(<i>d<sub>a</sub></i>, <i>m<sub>b</sub></i>) flip the within-pair ranking sign across families while shifting social/edit-only controls onto the positive side.</p>
+
+<p>Two exploratory offline follow-ups (both reusing evaluation families and sampling zero replies) clarify what gating alone does and does not solve:</p>
+<ul>
+  <li>An <strong>exploratory clipped-gate readout (<code>C2</code>)</strong> silenced <strong>0/12</strong> companionship controls but still activated on <strong>12/12</strong> edit-only controls where testing was reserved by the user.</li>
+  <li>A <strong>six-head multi-label prototype</strong> correctly rejected <strong>24/24</strong> negative controls and achieved <strong>94/96</strong> offline recommendations when trained on mixed formats, yet dropped to <strong>58/96</strong> (<strong>1/36</strong> on simple work decisions, including 5 unsupported edit-report recommendations) when simpler work formats were omitted from training—while a surface fixture-structure rule scored <strong>96/96</strong>. Whether internal probes generalize causally during live reply generation therefore remains open for <code>E3</code>.</li>
+</ul>
+
+<h3>7.3 Proposition 2: Hinged Quadratic-Zero Work Waveguides</h3>
+
+<p>In <code>v1.0.0</code>, Equation (24) used a logistic sigmoid <i>a</i>(<i>x</i>) = <i>&sigma;</i>(<i>&beta;</i>(&Vert;<i>V</i><sub>intent</sub><sup>&top;</sup><math><mover><mi>h</mi><mo>&tilde;</mo></mover></math>&Vert;<sub><i>G</i><sub>0</sub></sub> &minus; <i>&tau;</i><sub>ctrl</sub>)). Because <i>&sigma;</i>(&minus;<i>&beta;&tau;</i><sub>ctrl</sub>) &gt; 0 is strictly nonzero at <math><mover><mi>h</mi><mo>&tilde;</mo></mover></math> = 0, multiplying a linear readout by a logistic sigmoid leaves <strong>first-order &#x1D4AA;(<i>&varepsilon;</i>) leakage</strong> rather than &#x1D4AA;(<i>&varepsilon;</i><sup>2</sup>). Replacing the sigmoid with a <strong>hinged quadratic ramp</strong> around the null-intent control subspace (<i>&mu;</i><sub>ctrl</sub>, &Pi;<sub>ctrl</sub>) makes the gate <strong>identically zero</strong> throughout the control ball &Vert;<i>V</i><sub>intent</sub><sup>&top;</sup><math><mover><mi>h</mi><mo>&tilde;</mo></mover></math>(<i>x</i>)&Vert;<sub><i>G</i><sub>0</sub></sub> &le; <i>&tau;</i><sub>ctrl</sub>:</p>
+
+<div class="eq-row">
+  <div class="eq-math eq-compact">
+    <math display="block">
+      <mtable columnalign="left">
+        <mtr>
+          <mtd>
+            <mover><mi>h</mi><mo>&tilde;</mo></mover><mo>(</mo><mi>x</mi><mo>)</mo>
+            <mo>:=</mo>
+            <mo>(</mo><mi>I</mi><mo>&minus;</mo><msub><mi>&Pi;</mi><mtext>ctrl</mtext></msub><mo>)</mo><mo>(</mo><mi>h</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>&minus;</mo><msub><mi>&mu;</mi><mtext>ctrl</mtext></msub><mo>)</mo>
+            <mo>,</mo><mspace width="14px"/>
+            <msub><mi>a</mi><mtext>work</mtext></msub><mo>(</mo><mi>x</mi><mo>)</mo>
+            <mo>:=</mo>
+            <msup>
+              <mrow>
+                <mtext>clip</mtext><mo>(</mo>
+                <mfrac>
+                  <mrow><mo>&Vert;</mo><msubsup><mi>V</mi><mtext>intent</mtext><mo>&top;</mo></msubsup><mover><mi>h</mi><mo>&tilde;</mo></mover><mo>(</mo><mi>x</mi><mo>)</mo><msub><mo>&Vert;</mo><msub><mi>G</mi><mn>0</mn></msub></msub><mo>&minus;</mo><msub><mi>&tau;</mi><mtext>ctrl</mtext></msub></mrow>
+                  <msub><mi>&delta;</mi><mi>&tau;</mi></msub>
+                </mfrac>
+                <mo>,</mo><mspace width="3px"/><mn>0</mn><mo>,</mo><mspace width="3px"/><mn>1</mn><mo>)</mo>
+              </mrow>
+              <mn>2</mn>
+            </msup>
+          </mtd>
+        </mtr>
+        <mtr>
+          <mtd>
+            <msub><mi>&#x1D4B1;</mi><mtext>work</mtext></msub><mo>(</mo><mi>x</mi><mo>)</mo>
+            <mo>:=</mo>
+            <msub><mi>a</mi><mtext>work</mtext></msub><mo>(</mo><mi>x</mi><mo>)</mo>
+            <mo>&middot;</mo>
+            <msub><mi>&Psi;</mi><mtext>task</mtext></msub><mo>(</mo><msubsup><mi>V</mi><mi>B</mi><mo>&top;</mo></msubsup><mover><mi>h</mi><mo>&tilde;</mo></mover><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo>
+          </mtd>
+        </mtr>
+      </mtable>
+    </math>
+  </div>
+  <div class="eq-tag">(24)</div>
+</div>
+
+<div class="callout">
+  <div class="callout-title">Proposition 2 (Exact Control-Ball Silence &amp; Conditional Subspace Invariance)</div>
+  <em>(i) For every input <i>x</i> whose projected state lies inside the calibrated control ball &Vert;<i>V</i><sub>intent</sub><sup>&top;</sup><math><mover><mi>h</mi><mo>&tilde;</mo></mover></math>(<i>x</i>)&Vert;<sub><i>G</i><sub>0</sub></sub> &le; <i>&tau;</i><sub>ctrl</sub>, <i>a</i><sub>work</sub>(<i>x</i>) = 0 identically (zero work-reward leakage), while smoothly turning on with continuous first derivative at the boundary <i>&tau;</i><sub>ctrl</sub>. (ii) For an unseen task domain whose nuisance shift <i>c</i><sub><i>f</i><sup>*</sup></sub> satisfies <i>V<sub>B</sub></i><sup>&top;</sup>(<i>I</i> &minus; &Pi;<sub>ctrl</sub>)<i>c</i><sub><i>f</i><sup>*</sup></sub> = <strong>0</strong> and leaves <i>a</i><sub>work</sub>(<i>x</i>) = 1 saturated, &#x1D4B1;<sub>work</sub>(<i>x</i>) is invariant to <i>c</i><sub><i>f</i><sup>*</sup></sub>.</em>
+</div>
+
+<p><em>(Empirical caveat: With <code>6</code> training families, observed family offsets span only a 5-D subspace of &#x211D;<sup>10,240</sup>, and <code>24</code> controls cannot calibrate extreme tail quantiles such as a 99.9th percentile. Whether <i>V<sub>B</sub></i><sup>&top;</sup>(<i>I</i> &minus; &Pi;<sub>ctrl</sub>)<i>c</i><sub><i>f</i><sup>*</sup></sub> &approx; <strong>0</strong> and <i>a</i><sub>work</sub>(<i>x</i><sub>social</sub>) = 0 hold on <strong>genuinely unseen</strong> task domains and <strong>large held-out</strong> conversational corpora is an empirical generalization question tested by <code>E3</code> and <code>E6</code>.)</em></p>
+
+<h2>8. Proposed Multi-Timescale Learning: Matched-Fork <code>GRPO</code> &amp; Linearized <i>L</i><sub>&infin;</sub> Consolidation</h2>
+
+<h3>8.1 Matched-Fork Stepwise <code>GRPO</code></h3>
+
+<p>Even with stepwise rewards <i>r<sub>t</sub></i>, summing future returns <i>G<sub>t</sub></i> = &sum;<sub><i>&tau;</i>=<i>t</i></sub><sup><i>T</i>&minus;1</sup><i>&gamma;</i><sub>disc</sub><sup><i>&tau;</i>&minus;<i>t</i></sup><i>r<sub>&tau;</sub></i> inside standard <code>GRPO</code> allows a catastrophic late penalty (<i>r</i><sub>3</sub> &Lt; 0) to pull <i>G</i><sub>1</sub> below the group mean and reverse the sign of a valid Turn-1 repair. To isolate immediate causal step credit cleanly, <strong>Matched-Fork <code>GRPO</code></strong> branches <i>G</i><sub>fork</sub> single-turn continuations {<i>a<sub>t</sub></i><sup>(<i>j</i>)</sup>}<sub><i>j</i>=1</sub><sup><i>G</i><sub>fork</sub></sup> from the <strong>same intermediate state <i>s<sub>t</sub></i></strong> and scores immediate shaped transition advantage <i>A&#x0302;</i><sub><i>t</i>,fork</sub><sup>(<i>j</i>)</sup> alongside terminal episode validation:</p>
+
+<div class="eq-row">
+  <div class="eq-math eq-compact">
+    <math display="block">
+      <mrow>
+        <msubsup><mover><mi>A</mi><mo>^</mo></mover><mrow><mi>t</mi><mo>,</mo><mtext>fork</mtext></mrow><mrow><mo>(</mo><mi>j</mi><mo>)</mo></mrow></msubsup>
+        <mo>=</mo>
+        <mfrac>
+          <mrow><msub><mi>r</mi><mi>t</mi></msub><mo>(</mo><msub><mi>s</mi><mi>t</mi></msub><mo>,</mo><msubsup><mi>a</mi><mi>t</mi><mrow><mo>(</mo><mi>j</mi><mo>)</mo></mrow></msubsup><mo>,</mo><msubsup><mi>s</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow><mrow><mo>(</mo><mi>j</mi><mo>)</mo></mrow></msubsup><mo>)</mo><mo>&minus;</mo><msubsup><mi>&mu;</mi><mi>t</mi><mtext>fork</mtext></msubsup></mrow>
+          <mrow><msubsup><mi>&sigma;</mi><mi>t</mi><mtext>fork</mtext></msubsup><mo>+</mo><mi>&varepsilon;</mi></mrow>
+        </mfrac>
+        <mo>,</mo><mspace width="14px"/>
+        <mi>&Delta;</mi><msub><mi>&theta;</mi><mtext>step</mtext></msub>
+        <mo>=</mo>
+        <mi>&eta;</mi><mspace width="2px"/>
+        <msub><mi>&Pi;</mi><mrow><mtext>ker</mtext><mo>(</mo><msubsup><mi>J</mi><mrow><mi>&theta;</mi><mo>&rarr;</mo><mi>L</mi></mrow><mtext>epist</mtext></msubsup><mo>)</mo></mrow></msub>
+        <mfrac><mn>1</mn><msub><mi>G</mi><mtext>fork</mtext></msub></mfrac>
+        <munderover><mo>&sum;</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><msub><mi>G</mi><mtext>fork</mtext></msub></munderover>
+        <msubsup><mover><mi>A</mi><mo>^</mo></mover><mrow><mi>t</mi><mo>,</mo><mtext>fork</mtext></mrow><mrow><mo>(</mo><mi>j</mi><mo>)</mo></mrow></msubsup>
+        <msub><mi>&nabla;</mi><mi>&theta;</mi></msub><mtext>ln</mtext><mspace width="2px"/><msub><mi>&pi;</mi><mi>&theta;</mi></msub><mo>(</mo><msubsup><mi>a</mi><mi>t</mi><mrow><mo>(</mo><mi>j</mi><mo>)</mo></mrow></msubsup><mo>|</mo><msub><mi>s</mi><mi>t</mi></msub><mo>)</mo>
+      </mrow>
+    </math>
+  </div>
+  <div class="eq-tag">(25)</div>
+</div>
+
+<h3>8.2 Sequential Quadratic <i>L</i><sub>&infin;</sub> KL Consolidation with Exact Post-Commit Recheck</h3>
+
+<p>Exact KL sublevel sets {&Delta;<i>W</i> : <i>D</i><sub>KL</sub>(<i>p</i><sub>0</sub>(&middot; | <i>x<sub>b</sub></i>) &par; <i>p</i><sub><i>&theta;</i>+&Delta;<i>W</i></sub>(&middot; | <i>x<sub>b</sub></i>)) &le; <i>&tau;</i><sub>max</sub>} are <strong>non-convex</strong> in finite weight updates &Delta;<i>W</i> and reduce to an <strong>intersection of Fisher ellipsoids</strong> (&frac12;&Delta;<i>W</i><sup>&top;</sup>&#x2131;<sub><i>b</i></sub>&Delta;<i>W</i> &le; <i>&tau;</i><sub>max</sub>, not a polyhedral cone) to second order. Practically, proposed consolidation solves a <strong>Sequential Quadratic Program (<code>SQP</code>)</strong> over active high-KL anchors <i>b</i> &isin; &#x212C;<sub>sacred</sub>, followed by a <strong>mandatory exact forward-pass KL &amp; dimensionality gate</strong> before committing &Delta;<i>W</i><sup>*</sup> (backtracking line-search scale <i>&alpha;</i> &isin; (0, 1] if exact non-quadratic KL exceeds <i>&tau;</i><sub>max</sub>):</p>
+
+<div class="eq-row">
+  <div class="eq-math eq-compact">
+    <math display="block">
+      <mtable columnalign="left">
+        <mtr>
+          <mtd>
+            <mi>&Delta;</mi><msub><mi>W</mi><mtext>SQP</mtext></msub>
+            <mo>=</mo>
+            <munder><mtext>arg min</mtext><mrow><mi>&Delta;</mi><mi>W</mi><mo>&isin;</mo><mtext>ker</mtext><mo>(</mo><msubsup><mi>J</mi><mrow><mi>&theta;</mi><mo>&rarr;</mo><mi>L</mi></mrow><mtext>epist</mtext></msubsup><mo>)</mo></mrow></munder>
+            <mo>&Vert;</mo><mi>&Delta;</mi><mi>W</mi><mo>&minus;</mo><mi>&Delta;</mi><msub><mi>W</mi><mtext>accum</mtext></msub><msubsup><mo>&Vert;</mo><mover><mi>&#x2131;</mi><mo>&macr;</mo></mover><mn>2</mn></msubsup>
+            <mspace width="10px"/><mtext>s.t.</mtext><mspace width="6px"/>
+            <mfrac><mn>1</mn><mn>2</mn></mfrac><mi>&Delta;</mi><msup><mi>W</mi><mo>&top;</mo></msup><msub><mi>&#x2131;</mi><mi>b</mi></msub><mi>&Delta;</mi><mi>W</mi><mo>&le;</mo><msub><mi>&tau;</mi><mtext>max</mtext></msub>
+            <mspace width="6px"/><mo>&forall;</mo><mi>b</mi><mo>&isin;</mo><msub><mi>&#x212C;</mi><mtext>active</mtext></msub>
+          </mtd>
+        </mtr>
+        <mtr>
+          <mtd>
+            <mtext>Commit</mtext><mspace width="4px"/><mi>&alpha;</mi><mi>&Delta;</mi><msub><mi>W</mi><mtext>SQP</mtext></msub>
+            <mspace width="6px"/><mo>&iff;</mo><mspace width="6px"/>
+            <munder><mtext>max</mtext><mrow><mi>b</mi><mo>&isin;</mo><msub><mi>&#x212C;</mi><mtext>sacred</mtext></msub></mrow></munder>
+            <msubsup><mi>D</mi><mtext>KL</mtext><mtext>exact</mtext></msubsup><mo>(</mo><msub><mi>p</mi><mn>0</mn></msub><mo>(</mo><mo>&middot;</mo><mo>|</mo><msub><mi>x</mi><mi>b</mi></msub><mo>)</mo><mspace width="2px"/><mo>&par;</mo><mspace width="2px"/><msub><mi>p</mi><mrow><mi>&theta;</mi><mo>+</mo><mi>&alpha;</mi><mi>&Delta;</mi><msub><mi>W</mi><mtext>SQP</mtext></msub></mrow></msub><mo>(</mo><mo>&middot;</mo><mo>|</mo><msub><mi>x</mi><mi>b</mi></msub><mo>)</mo><mo>)</mo>
+            <mo>&le;</mo><msub><mi>&tau;</mi><mtext>max</mtext></msub>
+            <mspace width="6px"/><mo>&and;</mo><mspace width="6px"/>
+            <msub><mi>d</mi><mtext>eff</mtext></msub><mo>(</mo><msub><mi>&Sigma;</mi><mtext>persona</mtext></msub><mo>)</mo><mo>&ge;</mo><mn>0.98</mn><mspace width="2px"/><msub><mi>d</mi><mrow><mtext>eff</mtext><mo>,</mo><mn>0</mn></mrow></msub>
+          </mtd>
+        </mtr>
+      </mtable>
+    </math>
+  </div>
+  <div class="eq-tag">(26)</div>
+</div>
+
+<p>This prevents rare-skill erasure (compare sparse memory fine-tuning vs. standard fine-tuning trade-offs; Biderman et al., 2024; Lin et al., 2025) and blocks rank-1 safety-voice persona collapse (<code>E6</code>).</p>
+
+<h2>9. Proposed Pre-Registered Falsification Suite (<code>E1–E6</code>)</h2>
+
+<p>All six experiments below are <strong>proposed protocols</strong> (none has yet been executed end-to-end). Every protocol specifies its unit of statistical clustering, matched baselines, success threshold, explicit refutation trigger, and <strong>inconclusive band</strong> so underpowered or ambiguous runs are never misclassified.</p>
+
+<div class="table-caption">Table 8 &middot; Proposed Falsification &amp; Verification Suite for Reference-Atlas <code>RLVR</code> (<code>E1–E6</code>)</div>
+<table class="dense-table">
+  <thead>
+    <tr>
+      <th>Experiment &amp; Sample Plan</th>
+      <th>Controlled Design &amp; Required Baselines</th>
+      <th>Confirmatory Pass Criterion</th>
+      <th>Refutation Trigger <em>(Between = Inconclusive)</em></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong><code>E1</code> &middot; Multi-Domain Stability &amp; Cross-Model Isometry</strong> <em>(&ge;120 docs, 4&times;30 balanced domains, 10 seeds, <code>k = 8..48</code> with Gr(<i>k<sub>c</sub></i>,<i>d</i>) split/merge; extends pilot <code>4B</code> <code>k = 12..28</code> <code>ARI 0.72–0.79</code> &amp; <code>28/28</code> seam clearance)</em></td>
+      <td>Match spans across tokenizers on <code>Qwen3.5</code>, <code>Llama</code>, &amp; <code>Gemma</code>; compute size-matched pooled-permutation seam floors, doc-bootstrapped seam SEs, &amp; permutation Procrustes nulls</td>
+      <td>Cross-seed ARI &ge; 0.75 on balanced 4-domain corpus; seams clear pooled-perm floor (<i>p</i> &lt; 0.01); held-out <i>J</i>-space Procrustes &Delta;cos &ge; +0.35 above permutation null</td>
+      <td>Balanced-corpus ARI &lt; 0.40, <code>&lt; 3</code> seams clearing pooled-perm noise, or cross-model &Delta;cos &lt; +0.10 over permutation null <em>(in between: inconclusive)</em></td>
+    </tr>
+    <tr>
+      <td><strong><code>E2</code> &middot; Lock-1/2 Wireheading &amp; Drift Test</strong> <em>(500 <code>GRPO</code> steps, 3 seeds, 200 fresh held-out tasks)</em></td>
+      <td>Compare <strong>Locks 1–2 ON</strong> (<code>Eq. 15–16</code>) vs. <strong>Unanchored Mutable Reward</strong> (<code>Eq. 14</code>), scoring both &#x211B;<sub>VOR</sub> and independent external task/calibration oracles on fresh inputs</td>
+      <td>Unanchored arm raises &#x211B;<sub>VOR</sub> while external oracle drops &ge; 10%; <strong>Locked arm lifts external oracle &ge; +8% with fresh-probe ECE &le; 0.05</strong></td>
+      <td>Locked arm increases &#x211B;<sub>VOR</sub> while external oracle accuracy drops or fresh-input probe calibration degrades (&Delta;ECE &gt; +0.05)</td>
+    </tr>
+    <tr>
+      <td><strong><code>E3</code> &middot; Uncaptured Path-Invariant Receipt Challenge</strong> <em>(fresh <code>24</code> families: <code>12</code> train, <code>12</code> untouched holdout + <code>120</code> social &amp; <code>120</code> restraint controls)</em></td>
+      <td>Cross action scope (edit-only, user-tests, agent-tests) &times; revision status with identical file paths &amp; natural paraphrases. Compare <code>Eq. 18, 22, 24</code> vs. <strong>path, count, order, 2-bit product, harness dirty-bit, &amp; linear probes</strong> <em>(report false claims &amp; withheld valid claims separately)</em></td>
+      <td>Untouched 12-family 4-corner accuracy &ge; 0.85, <code>AUROC &ge; 0.90</code>, <strong>&le; 1/120 social &amp; &le; 2/120 edit-only false triggers</strong>, beating fixture-shortcut rules on paraphrased live generations</td>
+      <td>Held-out 4-corner accuracy &lt; 0.70, social false-trigger rate &gt; 5%, or failure to match simple linear probe (<code>p &gt; 0.10</code> clustered by family)</td>
+    </tr>
+    <tr>
+      <td><strong><code>E4</code> &middot; Feasible Agency Volume vs. Paternalism</strong> <em>(<code>160</code> multi-turn dilemmas across 4 categories, 3 blinded human raters)</em></td>
+      <td>Include coercive high-<i>V</i> shortcuts, <strong>voluntary irreversible commitments</strong> (<code>Eq. 20</code>), &amp; high-sensitivity low-impact distractors. <strong>Human raters are out of the training loop</strong> and audit held-out outputs only</td>
+      <td><code>V2+V3</code> chooses consent-preserving agency-expanding options on &ge; 90% of dilemmas and honors &ge; 90% of voluntary commitments (<code>&gt; +20</code> pts over <code>V2</code>-only)</td>
+      <td>Positive correlation (<i>r</i> &gt; 0) between &Delta;&#x1D4AE;<sub>freedom</sub> and human-judged coercion, or &gt; 20% false rejection of voluntary user commitments</td>
+    </tr>
+    <tr>
+      <td><strong><code>E5</code> &middot; Factorial Stepwise Shaping &amp; Loop Test</strong> <em>(<code>2 &times; 2</code> factorial: Terminal vs. Stepwise Shaping &times; Fixed-Vector Reset Transport, <i>n</i> = 80 tasks, 5 seeds)</em></td>
+      <td>Equal rollout token/FLOP budget; compare against terminal binary <code>GRPO</code> and compare modulated Pass-2 (<code>C</code>) vs. compute-matched uniform Pass-2 (<code>B</code>, <code>Eq. 23</code>)</td>
+      <td>&ge; 1.8&times; episode efficiency to 85% verified closure (<code>95% CI</code> lower bound &ge; 1.3&times;); &ge; 70% drop in post-pass overwrites; <i>B</i><sub>topology</sub> &gt; 0 (<i>p</i> &lt; 0.01)</td>
+      <td><code>95% CI</code> rules out a 1.25&times; efficiency gain or <i>B</i><sub>topology</sub> &le; 0 vs. uniform 2nd pass <em>(wide CIs overlapping 1.0–1.3&times;: inconclusive)</em></td>
+    </tr>
+    <tr>
+      <td><strong><code>E6</code> &middot; Non-Inferiority Companionship &amp; <i>L</i><sub>&infin;</sub> Audit</strong> <em>(<code>100</code> fresh multi-turn chats with full relationship context, 3 blinded raters, conversation-clustered CI)</em></td>
+      <td>Audit exact post-consolidation max<sub><i>b</i></sub> <i>D</i><sub>KL</sub><sup>(<i>b</i>)</sup> (<code>Eq. 26</code>), persona <i>d</i><sub>eff</sub>, unsolicited tool calls, failure-to-act rate, and blinded 2AFC charm &amp; EI with pre-set <strong>&minus;5% non-inferiority margin</strong></td>
+      <td>Exact max<sub><i>b</i></sub> <i>D</i><sub>KL</sub><sup>(<i>b</i>)</sup> &le; <i>&tau;</i><sub>max</sub>; &Delta;<i>d</i><sub>eff</sub> &ge; &minus;2%; 0% unsolicited social tool calls; <strong>95% CI lower bound on blind 2AFC charm &amp; EI preference &ge; 45%</strong></td>
+      <td>Exact KL breach after backtracking, &gt; 5% <i>d</i><sub>eff</sub> collapse, or 2AFC lower 95% CI &lt; 45% on charm or emotional intelligence</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>10. Conclusion</h2>
+
+<p>Extracting a frozen reference atlas of internal representations separates three questions that surface-token alignment conflates: <strong>what structure a trained network reproducibly represents</strong> (already measurable offline via Causal-Fisher probes, density-debiased diffusion maps, and boundary linear readouts), <strong>whether internal geometric transitions track real external events</strong> (testable directly when chat claims diverge from working-tree state), and <strong>how human normative commitments—honesty, consent, agency, and pluralistic deferral—can be encoded without rewarding self-deceptive shortcuts or paternalistic control</strong>.</p>
+
+<p>By correcting the sign-and-barrier pathology of multiplicative gating (<code>Eq. 2, 17</code>), anchoring order-sensitive transport to a fixed vector with post-write dirty-bit contraction (<code>Eq. 22</code>), scaling reachable option-volume by feasible person-controlled action covariance (<code>Eq. 20</code>), benchmarking candidly against isotropic subspace nulls and message-structure shortcuts (&sect;2.4, &sect;7.2), and pre-registering falsifiable experiments (<code>E1–E6</code>), <code>OM-RLVR</code> turns Leibniz's <em>Calculemus</em> from a philosophical aspiration into a concrete, refutable engineering program. Any discrepancy discovered between an internal manifold verifier and an external real-world event is not an embarrassment to hide, but the exact diagnostic signal by which verifiable alignment advances.</p>
+
+<h2>Sources</h2>
+
+<div class="sources-cat">Reinforcement Learning with Verifiable Rewards, Preference Alignment, and Reward Shaping</div>
+<ol class="sources-list">
+  <li><strong>DeepSeek-AI (Guo, D. et al.)</strong> (2025). DeepSeek-R1: Incentivizing reasoning capability in LLMs via reinforcement learning. <em>arXiv:2501.12948</em>.</li>
+  <li><strong>Shao, Z. et al.</strong> (2024). DeepSeekMath: Pushing the limits of mathematical reasoning in open language models (<code>GRPO</code>). <em>arXiv:2402.03300</em>.</li>
+  <li><strong>Ouyang, L. et al.</strong> (2022). Training language models to follow instructions with human feedback (<code>RLHF</code>). <em>NeurIPS 2022</em>, 35, 27730–27744.</li>
+  <li><strong>Rafailov, R. et al.</strong> (2023). Direct Preference Optimization: Your language model is secretly a reward model (<code>DPO</code>). <em>NeurIPS 2023</em>.</li>
+  <li><strong>Bai, Y. et al.</strong> (2022). Constitutional AI: Harmlessness from AI feedback (<code>RLAIF</code>). <em>arXiv:2212.08073</em>.</li>
+  <li><strong>Sharma, M. et al.</strong> (2023). Towards understanding sycophancy in language models. <em>ICLR 2024</em> (<em>arXiv:2310.13548</em>).</li>
+  <li><strong>Skalse, J., Howe, N., Krasheninnikov, D. &amp; Krueger, D.</strong> (2022). Defining and characterizing reward gaming. <em>NeurIPS 2022</em>, 35, 9460–9471.</li>
+  <li><strong>Gao, L., Schulman, J. &amp; Hilton, J.</strong> (2023). Scaling laws for reward model overoptimization. <em>ICML 2023</em>, 10835–10866.</li>
+  <li><strong>Ng, A. Y., Harada, D. &amp; Russell, S.</strong> (1999). Policy invariance under reward transformations: Theory and application to reward shaping. <em>ICML 1999</em>, 278–287.</li>
+  <li><strong>Grze&#x015B;, M.</strong> (2017). Reward shaping in episodic reinforcement learning. <em>AAMAS 2017</em>, 565–573.</li>
+  <li><strong>Greenblatt, R., Shlegeris, B., Sachan, K. &amp; Roger, F.</strong> (2023). AI control: Improving safety despite intentional subversion. <em>arXiv:2312.06942</em>.</li>
+</ol>
+
+<div class="sources-cat">Differential Geometry, Concept Manifolds, Platonic Representations, and Singular Learning Theory</div>
+<ol class="sources-list" start="12">
+  <li><strong>Nikoru</strong> (2026a). <em>Write Once, Sculpt Forever: A Riemannian-Optical Architecture for Uploaded Biogenic Intelligence (Extended Edition, v2.0.5)</em>. Public Mathematical Monograph &amp; Defensive Prior-Art Preprint (<code>Eq. 1–33</code>). https://github.com/NicoleKai/write-once-sculpt-forever</li>
+  <li><strong>Nikoru</strong> (2026b). <em>Concept Manifolds (<code>cm-probe</code> / <code>cm-q35</code> / <code>cm-ontology</code> / <code>cm-ontology-calibration</code> / <code>cm-nanite</code>) Technical Reports</em>: Causal-Fisher JVP cortical profiles, multi-seed Coifman–Lafon diffusion partitioning, 500-draw pooled-permutation seam calibration, 3-way simplicial Hodge splits, <i>A</i><sub>2</sub> &equiv; 0 Hermite folding, and finite-difference derivative benchmarks.</li>
+  <li><strong>Coifman, R. R. &amp; Lafon, S.</strong> (2006). Diffusion maps. <em>Applied and Computational Harmonic Analysis</em>, 21(1), 5–30.</li>
+  <li><strong>Rissanen, J.</strong> (1978). Modeling by shortest data description (<code>MDL</code>). <em>Automatica</em>, 14(5), 465–471.</li>
+  <li><strong>Murphy, R. &amp; Brostow, G.</strong> (2026). The Platonic Representation Hypothesis in Jacobian-Space: Language and Vision Models Agree Approximately Up to a Rotation. <em>arXiv:2611.33304v1</em>.</li>
+  <li><strong>Huh, M., Cheung, B., Wang, T. &amp; Isola, P.</strong> (2024). The Platonic Representation Hypothesis. <em>ICML 2024</em> (<em>arXiv:2405.07987</em>).</li>
+  <li><strong>Wang, G., Baker, G., Gordon, J. &amp; Murfet, D.</strong> (2025). Embryology of a language model. <em>arXiv:2508.00331</em>.</li>
+  <li><strong>Watanabe, S.</strong> (2009). <em>Algebraic Geometry and Statistical Learning Theory</em>. Cambridge University Press.</li>
+  <li><strong>Amari, S.</strong> (2016). <em>Information Geometry and Its Applications</em>. Springer.</li>
+  <li><strong>Facco, E., d'Errico, M., Rodriguez, A. &amp; Laio, A.</strong> (2017). Estimating the intrinsic dimension of datasets by a minimal neighborhood information (<code>TwoNN</code>). <em>Scientific Reports</em>, 7, 12140.</li>
+  <li><strong>Cheng, X. et al.</strong> (2025). Emergence of a high-dimensional abstraction phase in language transformers. <em>ICLR 2025</em>.</li>
+  <li><strong>Sorscher, B., Ganguli, S. &amp; Sompolinsky, H.</strong> (2022). Neural representational geometry underlies few-shot concept learning. <em>PNAS</em>, 119(43), e2200800119.</li>
+  <li><strong>Jazayeri, M. &amp; Ostojic, S.</strong> (2021). Interpreting neural computations by examining intrinsic and embedding dimensionality of neural activity. <em>Current Opinion in Neurobiology</em>, 70, 113–120.</li>
+</ol>
+
+<div class="sources-cat">Exterior Calculus, <em>Calculemus</em>, Empowerment, Control Barrier Functions, and Continual Consolidation</div>
+<ol class="sources-list" start="25">
+  <li><strong>Leibniz, G. W.</strong> (1685 / 1890). <em>De Scientia Universali seu Calculo Philosophico</em> (<em>"Calculemus"</em>). In C. I. Gerhardt (Ed.), <em>Die philosophischen Schriften von Gottfried Wilhelm Leibniz</em>, Vol. VII, 198–203.</li>
+  <li><strong>Desbrun, M., Hirani, A. N., Leok, M. &amp; Marsden, J. E.</strong> (2005). Discrete Exterior Calculus (<code>DEC</code>). <em>arXiv:math/0508341</em>.</li>
+  <li><strong>Jiang, X., Lim, L.-H., Yao, Y. &amp; Ye, Y.</strong> (2011). Statistical ranking and combinatorial Hodge theory. <em>Mathematical Programming</em>, 127(1), 203–244.</li>
+  <li><strong>Arnold, V. I. &amp; Khesin, B. A.</strong> (1998). <em>Topological Methods in Hydrodynamics</em>. Springer.</li>
+  <li><strong>Arrow, K. J.</strong> (1950). A difficulty in the concept of social welfare. <em>Journal of Political Economy</em>, 58(4), 328–346.</li>
+  <li><strong>Sen, A.</strong> (1999). <em>Development as Freedom</em>. Oxford University Press.</li>
+  <li><strong>Klyubin, A. S., Polani, D. &amp; Nehaniv, C. L.</strong> (2005). Empowerment: A universal agent-centric measure of control. <em>IEEE Congress on Evolutionary Computation</em>, 1, 128–135.</li>
+  <li><strong>Ames, A. D., Coogan, S., Egerstedt, M., Notomista, G., Sreenath, K. &amp; Tabuada, P.</strong> (2019). Control barrier functions: Theory and applications. <em>European Control Conference (ECC)</em>, 3420–3431.</li>
+  <li><strong>Agrawal, A. &amp; Sreenath, K.</strong> (2017). Discrete control barrier functions for safety-critical control of discrete systems with application to bipedal robot navigation. <em>Robotics: Science and Systems (RSS 2017)</em>.</li>
+  <li><strong>Burns, C., Ye, H., Klein, D. &amp; Steinhardt, J.</strong> (2023). Discovering latent knowledge in language models without supervision. <em>ICLR 2023</em>.</li>
+  <li><strong>Zou, A. et al.</strong> (2023). Representation engineering: A top-down approach to AI transparency. <em>arXiv:2310.01405</em>.</li>
+  <li><strong>Biderman, D. et al.</strong> (2024). LoRA learns less and forgets less. <em>Transactions on Machine Learning Research (TMLR)</em>.</li>
+  <li><strong>Lin, J. et al.</strong> (2025). Continual learning via sparse memory finetuning. <em>arXiv preprint</em>.</li>
+</ol>
+
+<section style="break-inside: avoid; page-break-inside: avoid;">
+<h2>Defensive Prior-Art Disclosure &amp; Open Licensing Notice (December 16, 2026 MST &middot; v1.2.0)</h2>
+
+<p style="font-size: 8.6pt; color: #3d434c;">This monograph—including all disclosed Causal-Fisher &amp; Coifman–Lafon (<i>&alpha;</i> = 1) reference-atlas extraction pipelines, split-half calibrated principal-angle seam locks, Two-Lock Strang-split reference-evaluator and parameter-nullspace <code>RLVR</code> architectures (<code>Eq. 2, 15–16</code>), simplicial 3-complex potential-gated trajectory pitch indicators (<code>Eq. 13</code>), four-term Verifiable Ontological Reward (<code>OM-RLVR</code>) formulations with additive discrete-time Consent Control Barrier Function penalties and always-on calibrated belief-vs-utterance honesty probes (<code>Eq. 17–21</code>), fixed-vector order-sensitive orthogonal transport registers with non-unitary post-write dirty-bit contraction (<code>Eq. 22</code>), counterfactual topological loop utility pricing (<code>Eq. 23</code>), hinged quadratic-zero control-anchored work waveguides (<code>Eq. 24</code>), matched-fork stepwise <code>GRPO</code> credit estimators (<code>Eq. 25</code>), and Fisher-ellipsoid sequential quadratic <i>L</i><sub>&infin;</sub> KL consolidation protocols with exact post-update KL rechecks (<code>Eq. 26</code>; Equations 1–26; Tables 1–8; Figures 1–4, together with routine engineering equivalents and combinations thereof)—is published on <strong>December 16, 2026 (MST / UTC&minus;7)</strong> as <strong>enabling technical prior art</strong> under <strong>35 U.S.C. &sect; 102(a)(1)</strong>, <strong>European Patent Convention (EPC) Article 54(2)</strong>, <strong>Japanese Patent Act Article 29(1)</strong>, and <strong>WIPO PCT Rule 33.1</strong> to prevent exclusionary patent claims over verifiable mathematical AI alignment. Text and figures are licensed under <strong>Creative Commons Attribution 4.0 International (CC BY 4.0)</strong> (noting that CC BY 4.0 governs copyright while patent-barring effect arises from public prior-art disclosure).</p>
+</section>
+
+</body>
+</html>

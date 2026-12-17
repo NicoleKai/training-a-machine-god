@@ -1,0 +1,48 @@
+<svg viewBox="0 0 820 344" width="820" height="344" xmlns="http://www.w3.org/2000/svg" style="font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Liberation Sans', 'DejaVu Sans', 'Cambria Math', sans-serif;">
+  <rect width="820" height="344" rx="10" fill="#ffffff"/>
+  <defs>
+    <marker id="arr4-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2573d9"/>
+    </marker>
+    <marker id="arr4-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#c53030"/>
+    </marker>
+  </defs>
+
+  <text x="18" y="23" font-size="10.9" font-weight="700" fill="#17191c">Multi-Step Temporal Credit: Terminal Outcome Sparsity vs. Proposed Stepwise Shaping &amp; Fixed-Vector Reset Transport</text>
+
+  <!-- Left: Terminal Outcome Credit Collapse -->
+  <rect x="16" y="38" width="388" height="290" rx="9" fill="#fff5f5" stroke="#feb2b2" stroke-width="1.3"/>
+  <text x="30" y="58" font-size="9.6" font-weight="700" fill="#c53030">A &#x00B7; Sparse Terminal Binary Outcome (Observed Pilot Pattern)</text>
+  <text x="30" y="73" font-size="8.1" fill="#742a2a">Observed 180B shelf pilot: intermediate edit passed 3/3 independent</text>
+  <text x="30" y="86" font-size="8.1" font-weight="600" fill="#c53030">checks (unrun by agent), then later unverified overwrite broke compile</text>
+
+  <rect x="32" y="100" width="356" height="122" rx="7" fill="#ffffff" stroke="#fed7d7" stroke-width="1.1"/>
+  <polyline points="48,196 112,196 112,140 218,140 218,202 366,202" fill="none" stroke="#c53030" stroke-width="2.2"/>
+  <text x="80" y="188" font-size="7.7" text-anchor="middle" fill="#4a5568">Diagnose</text>
+  <text x="165" y="131" font-size="7.7" text-anchor="middle" fill="#0f5132" font-weight="700">Valid Fix (3/3 External Oracle)</text>
+  <text x="292" y="193" font-size="7.7" text-anchor="middle" fill="#c53030" font-weight="700">Destructive Overwrite &#x2192; R = 0</text>
+  <text x="210" y="215" font-size="7.7" text-anchor="middle" fill="#991b1b">Single terminal R = 0 assigns negative advantage to the valid repair</text>
+
+  <text x="30" y="244" font-size="8.1" fill="#3d434c">&#x2022; Score-function GRPO differentiates &#x2207; ln &#x03C0;, not &#x2207;<tspan baseline-shift="sub" font-size="74%">h</tspan>R; the failure</text>
+  <text x="30" y="258" font-size="8.1" fill="#3d434c">  is horizon variance &amp; credit bundling across turns, not &#x2207;<tspan baseline-shift="sub" font-size="74%">h</tspan>R noise.</text>
+  <text x="30" y="274" font-size="8.1" fill="#3d434c">&#x2022; Separate failure in differentiable surrogates (Table 5): output</text>
+  <text x="30" y="288" font-size="8.1" fill="#3d434c">  grid-snapping shatters secant tangents (Tan R&#x00B2; = &#x2212;60.7).</text>
+
+  <!-- Right: Proposed Stepwise Shaping + Order-Sensitive Reset Transport -->
+  <rect x="418" y="38" width="386" height="290" rx="9" fill="#eef5ff" stroke="#2573d9" stroke-width="1.5"/>
+  <text x="432" y="58" font-size="9.6" font-weight="700" fill="#154c99">B &#x00B7; Proposed Stepwise Shaping &amp; Reset Transport (Hypothetical E5)</text>
+  <text x="432" y="73" font-size="8.1" fill="#2b5797">Fixed-vector readout ||P U<tspan baseline-shift="sub" font-size="74%">t</tspan> v<tspan baseline-shift="sub" font-size="74%">0</tspan>||&#x00B2; + post-edit projection M<tspan baseline-shift="sub" font-size="74%">dirty</tspan> = I &#x2212; P</text>
+  <text x="432" y="86" font-size="8.1" font-weight="600" fill="#154c99">Benchmarked against harness dirty-bit log &amp; L23/L27 linear probe (12/12)</text>
+
+  <rect x="434" y="100" width="354" height="122" rx="7" fill="#ffffff" stroke="#bdd5fa" stroke-width="1.1"/>
+  <path d="M 454 188 Q 528 118, 604 134 T 764 126" fill="none" stroke="#2573d9" stroke-width="2.2" marker-end="url(#arr4-blue)"/>
+  <text x="610" y="118" font-size="7.8" font-weight="700" text-anchor="middle" fill="#154c99">Hypothetical Path 1: Edit &#x2192; Witnessed Pass &#x2192; ||P T E v<tspan baseline-shift="sub" font-size="74%">0</tspan>||&#x00B2; = 1</text>
+  <path d="M 454 188 Q 540 206, 624 184 T 764 192" fill="none" stroke="#d97706" stroke-width="2.0" stroke-dasharray="5,3" marker-end="url(#arr4-red)"/>
+  <text x="616" y="212" font-size="7.8" font-weight="700" text-anchor="middle" fill="#9a3412">Hypothetical Path 2: Pass &#x2192; Later Edit &#x2192; M<tspan baseline-shift="sub" font-size="74%">dirty</tspan> resets score to 0</text>
+
+  <text x="432" y="244" font-size="8.1" fill="#1f2937">&#x2022; Matched-fork causal credit isolates positive advantage on the</text>
+  <text x="432" y="258" font-size="8.1" fill="#1f2937">  valid implementation while withholding verification credit if unrun.</text>
+  <text x="432" y="274" font-size="8.1" fill="#1f2937">&#x2022; Non-unitary M<tspan baseline-shift="sub" font-size="74%">dirty</tspan> prevents E T E v<tspan baseline-shift="sub" font-size="74%">0</tspan> group cycling after a new write.</text>
+  <text x="432" y="290" font-size="8.1" font-weight="600" fill="#154c99">&#x2022; Target criterion (E3): &#x2264;1/120 social &amp; &#x2264;2/120 edit-only false triggers.</text>
+</svg>

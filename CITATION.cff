@@ -1,0 +1,55 @@
+cff-version: 1.2.0
+message: "If you reference or build upon this monograph, please cite it as below."
+title: "Training a Machine God: AI Alignment with Objective Ontologies in Concept Manifolds as Verifiable Rewards"
+authors:
+  - alias: "Nikoru"
+    name: "Nikoru"
+date-released: "2026-12-16"
+version: "1.2.0"
+repository-code: "https://github.com/NicoleKai/training-a-machine-god"
+url: "https://github.com/NicoleKai/training-a-machine-god"
+license: "CC-BY-4.0"
+type: report
+keywords:
+  - AI alignment
+  - verifiable rewards
+  - RLVR
+  - representation geometry
+  - Riemannian concept manifolds
+  - Sovereign Personhood Manifold
+  - Causal-Fisher metric
+  - Coifman-Lafon diffusion maps
+  - Discrete Exterior Calculus
+  - Helmholtz-Hodge decomposition
+  - Calculemus
+  - order-sensitive reset transport
+  - reachable agency volume
+  - Control Barrier Functions
+  - defensive prior art
+abstract: >-
+  Mathematical monograph and defensive prior-art preprint (v1.2.0, Dec 16, 2026
+  MST) investigating Two-Lock Ontological Manifold Reinforcement Learning with
+  Verifiable Rewards (OM-RLVR) and separating empirical measurements, algebraic
+  derivations, and pre-registered falsification protocols (E1-E6). Reports
+  offline measurements on Qwen2.5-3B (65,536 activations, spherical TwoNN ID
+  10-13 vs. 88-108 matched Gaussian null), Qwen/Qwen3.5-4B (32,768 states, 6-layer
+  218-probe Downstream Causal-Fisher JVP metric, Coifman-Lafon alpha=1 harmonics
+  doubling k=24 preservation from 9.71% to 20.63%, 10-seed k=8..32 stability
+  plateau at ARI=0.719-0.794 across k=12..28 peaking at k=20, 28/28 seams
+  clearing 500-draw size-matched pooled-permutation nulls at p<=0.004 alongside
+  a 100,000-pair isotropic R^48 5-frame baseline of 73.98 +/- 2.36 deg, exact
+  3-way simplicial Hodge split of 36.33% +d_0 V potential + 58.14% co-exact
+  2-simplex curl + 5.54% harmonic cohomology across 49,607 edges and 157,504
+  triangles calibrated against three 1,000-draw graph nulls, and 11-row
+  finite-difference MLP derivative probes), and 192 bit-verified 180B L23/L27
+  boundary prefixes (12/12 linear revision separation, 5/12 unanchored
+  signed-area parity collapse diagnosed via exact bilinear midpoint cross-terms,
+  and fixture shortcut controls). Formulates proposed Two-Lock parameter-nullspace
+  RLVR over the Sovereign Personhood Manifold with always-on calibrated
+  belief-vs-utterance honesty (V1), episodic Hermite potential shaping (V2),
+  feasible-covariance reachable agency volume with voluntary-commitment exemption
+  and additive discrete-time Consent CBF penalties (V3), stagnation-gated
+  pluralistic Arrow deferral (V4), fixed-vector post-write dirty-bit reset
+  transport, hinged quadratic-zero work waveguides, Matched-Fork GRPO, and
+  Fisher-ellipsoid SQP L-infinity KL consolidation with exact post-update KL
+  rechecks.

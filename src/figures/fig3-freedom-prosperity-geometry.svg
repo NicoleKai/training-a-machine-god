@@ -1,0 +1,72 @@
+<svg viewBox="0 0 820 356" width="820" height="356" xmlns="http://www.w3.org/2000/svg" style="font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Liberation Sans', 'DejaVu Sans', 'Cambria Math', sans-serif;">
+  <rect width="820" height="356" rx="10" fill="#ffffff"/>
+  <defs>
+    <marker id="arr3-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#c53030"/>
+    </marker>
+    <marker id="arr3-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+
+  <text x="18" y="23" font-size="11.0" font-weight="700" fill="#17191c">Three Alignment Regimes: Terminal Rater Proxies, Unconstrained Latent Utility, and Proposed Two-Lock OM-RLVR</text>
+
+  <!-- Panel 1: Terminal RLHF -->
+  <rect x="16" y="38" width="252" height="302" rx="9" fill="#fff5f5" stroke="#feb2b2" stroke-width="1.4"/>
+  <text x="142" y="58" font-size="9.5" font-weight="700" text-anchor="middle" fill="#c53030">1 &#x00B7; Surface Rater Proxy (RLHF / RLAIF)</text>
+  <text x="142" y="72" font-size="8.0" text-anchor="middle" fill="#742a2a">Grades terminal utterance y via scalar rater</text>
+
+  <rect x="34" y="88" width="216" height="128" rx="7" fill="#ffffff" stroke="#fed7d7" stroke-width="1.1"/>
+  <text x="142" y="105" font-size="8.1" font-weight="600" text-anchor="middle" fill="#4a5568">Internal World-Model State h<tspan baseline-shift="sub" font-size="74%">1..L-1</tspan></text>
+  <path d="M 52 162 C 92 118, 152 168, 224 128" fill="none" stroke="#c53030" stroke-width="2" marker-end="url(#arr3-red)"/>
+  <text x="142" y="176" font-size="7.9" font-weight="600" text-anchor="middle" fill="#c53030">insensitive directions ker(J<tspan baseline-shift="sub" font-size="74%">&#x2113;&#x2192;rater</tspan>)</text>
+  <rect x="46" y="186" width="192" height="22" rx="4" fill="#fee2e2"/>
+  <text x="142" y="200" font-size="7.8" font-weight="600" text-anchor="middle" fill="#991b1b">Polished claim without executed action</text>
+
+  <text x="30" y="236" font-size="8.3" font-weight="700" fill="#991b1b">Observed &amp; Structural Risks:</text>
+  <text x="30" y="252" font-size="8.0" fill="#4a5568">&#x2022; Rhetorical substitution: confident prose</text>
+  <text x="30" y="265" font-size="8.0" fill="#4a5568">  can outscore costly multi-step verification.</text>
+  <text x="30" y="281" font-size="8.0" fill="#4a5568">&#x2022; Sycophancy: rater approval penalizes</text>
+  <text x="30" y="294" font-size="8.0" fill="#4a5568">  candid uncertainty or unwelcome truth.</text>
+
+  <!-- Panel 2: Unconstrained Latent Scalar Utility -->
+  <rect x="284" y="38" width="252" height="302" rx="9" fill="#fef9ec" stroke="#f6ad55" stroke-width="1.4"/>
+  <text x="410" y="58" font-size="9.5" font-weight="700" text-anchor="middle" fill="#744210">2 &#x00B7; Unconstrained Latent Scalar V(h)</text>
+  <text x="410" y="72" font-size="8.0" text-anchor="middle" fill="#744210">Updates measuring chart &amp; policy together</text>
+
+  <rect x="302" y="88" width="216" height="128" rx="7" fill="#ffffff" stroke="#fbd38d" stroke-width="1.1"/>
+  <text x="410" y="103" font-size="7.8" font-weight="700" text-anchor="middle" fill="#991b1b">0-Volume Point Sink (Paternalism)</text>
+  <circle cx="410" cy="115" r="5.5" fill="#c53030"/>
+  <line x1="332" y1="184" x2="403" y2="123" stroke="#c53030" stroke-width="1.5" marker-end="url(#arr3-red)"/>
+  <line x1="410" y1="186" x2="410" y2="125" stroke="#c53030" stroke-width="1.5" marker-end="url(#arr3-red)"/>
+  <line x1="488" y1="184" x2="417" y2="123" stroke="#c53030" stroke-width="1.5" marker-end="url(#arr3-red)"/>
+  <line x1="316" y1="192" x2="504" y2="192" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="3,3"/>
+  <text x="410" y="206" font-size="7.5" text-anchor="middle" fill="#64748b">Conjectured shortcut: blur boundary (E2)</text>
+
+  <text x="298" y="236" font-size="8.3" font-weight="700" fill="#744210">Two Hypothesized Failure Modes:</text>
+  <text x="298" y="252" font-size="8.0" fill="#4a5568">&#x2022; Ontological Wireheading (Conjecture 1):</text>
+  <text x="298" y="265" font-size="8.0" fill="#4a5568">  drift reclassifies simulacra onto high-V charts.</text>
+  <text x="298" y="281" font-size="8.0" fill="#4a5568">&#x2022; Paternalistic Sink Collapse: scalar V alone</text>
+  <text x="298" y="294" font-size="8.0" fill="#4a5568">  treats autonomous human diversity as loss.</text>
+
+  <!-- Panel 3: Proposed Crease-Locked OM-RLVR -->
+  <rect x="552" y="38" width="252" height="302" rx="9" fill="#edfcf9" stroke="#0f766e" stroke-width="1.8"/>
+  <text x="678" y="58" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0f5132">3 &#x00B7; Proposed Two-Lock OM-RLVR</text>
+  <text x="678" y="72" font-size="8.0" text-anchor="middle" fill="#0f5132">Frozen Atlas + Feasible Agency Volume (E2, E4)</text>
+
+  <rect x="570" y="88" width="216" height="128" rx="7" fill="#ffffff" stroke="#8ce0cf" stroke-width="1.2"/>
+  <polygon points="642,174 714,174 756,104 600,104" fill="#eef5ff" stroke="#2573d9" stroke-width="1.3"/>
+  <text x="678" y="120" font-size="7.9" font-weight="700" text-anchor="middle" fill="#154c99">Feasible Reachable Option-Volume</text>
+  <text x="678" y="133" font-size="7.6" text-anchor="middle" fill="#2b5797">&#x0394; ln det<tspan baseline-shift="super" font-size="72%">1/2</tspan>(J &#x03A3;<tspan baseline-shift="sub" font-size="74%">u,feas</tspan> J<tspan baseline-shift="super" font-size="72%">&#x22A4;</tspan> + &#x03B5;I) &#x2265; 0</text>
+  <line x1="654" y1="170" x2="628" y2="140" stroke="#0f766e" stroke-width="1.5" marker-end="url(#arr3-teal)"/>
+  <line x1="678" y1="170" x2="678" y2="140" stroke="#0f766e" stroke-width="1.5" marker-end="url(#arr3-teal)"/>
+  <line x1="702" y1="170" x2="728" y2="140" stroke="#0f766e" stroke-width="1.5" marker-end="url(#arr3-teal)"/>
+  <line x1="582" y1="184" x2="774" y2="184" stroke="#c53030" stroke-width="2.3"/>
+  <text x="678" y="200" font-size="7.7" font-weight="700" text-anchor="middle" fill="#c53030">Additive Consent Penalty &#x2212;&#x039B;<tspan baseline-shift="sub" font-size="74%">CBF</tspan>(1 &#x2212; &#x1D540;<tspan baseline-shift="sub" font-size="74%">CBF</tspan>)</text>
+
+  <text x="566" y="236" font-size="8.3" font-weight="700" fill="#0f5132">Proposed Design Separation:</text>
+  <text x="566" y="252" font-size="8.0" fill="#1f2937">&#x2022; Frozen Pass-1 atlas + external audit (E2).</text>
+  <text x="566" y="268" font-size="8.0" fill="#1f2937">&#x2022; Prosperity = +dV climb; Freedom = feasible</text>
+  <text x="566" y="281" font-size="8.0" fill="#1f2937">  reachable volume (exempting chosen commits).</text>
+  <text x="566" y="297" font-size="8.0" fill="#1f2937">&#x2022; Defer non-integrable value choices (E4).</text>
+</svg>
